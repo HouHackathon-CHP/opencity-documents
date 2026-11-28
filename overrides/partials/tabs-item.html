@@ -1,0 +1,68 @@
+{% set is_en = page and page.url and page.url.startswith('en/') %}
+{% set en_titles = {
+  'Tổng quan': 'Overview',
+  'Bắt đầu nhanh': 'Quick Start',
+  'Kiến trúc & Bảo mật': 'Architecture & Security',
+  'Các Phân hệ OpenCity': 'OpenCity Modules',
+  'Vận hành & Cộng đồng': 'Operations & Community'
+} %}
+{% macro render_content(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  {% if nav_item == ref or "navigation.indexes" in features %}
+    {% if nav_item.is_index and nav_item.meta.icon %}
+      {% include ".icons/" ~ nav_item.meta.icon ~ ".svg" %}
+    {% endif %}
+  {% endif %}
+  {% if is_en and ref.title in en_titles %}
+    {{ en_titles[ref.title] }}
+  {% else %}
+    {{ ref.title }}
+  {% endif %}
+{% endmacro %}
+{% macro render(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  {% set class = "md-tabs__item" %}
+  {% set en_active = false %}
+  {% if is_en %}
+    {% if ref.title == 'Tổng quan' and page.url == 'en/' %}
+      {% set en_active = true %}
+    {% elif ref.title == 'Bắt đầu nhanh' and page.url.startswith('en/getting-started/') %}
+      {% set en_active = true %}
+    {% elif ref.title == 'Kiến trúc & Bảo mật' and (page.url.startswith('en/architecture/') or page.url.startswith('en/core/')) %}
+      {% set en_active = true %}
+    {% elif ref.title == 'Các Phân hệ OpenCity' and page.url.startswith('en/modules/') %}
+      {% set en_active = true %}
+    {% elif ref.title == 'Vận hành & Cộng đồng' and page.url.startswith('en/operations/') %}
+      {% set en_active = true %}
+    {% endif %}
+  {% endif %}
+  {% if ref.active or en_active %}
+    {% set class = class ~ " md-tabs__item--active" %}
+  {% endif %}
+  {% if nav_item.children %}
+    {% set first = nav_item.children | first %}
+    {% if first.children %}
+      {{ render(first, ref) }}
+    {% else %}
+      {% set target_url = first.url %}
+      {% if is_en and not target_url.startswith('en/') %}
+        {% set target_url = 'en/' ~ target_url %}
+      {% endif %}
+      <li class="{{ class }}">
+        <a href="{{ target_url | url }}" class="md-tabs__link">
+          {{ render_content(first, ref) }}
+        </a>
+      </li>
+    {% endif %}
+  {% else %}
+    {% set target_url = nav_item.url %}
+    {% if is_en and not target_url.startswith('en/') %}
+      {% set target_url = 'en/' ~ target_url %}
+    {% endif %}
+    <li class="{{ class }}">
+      <a href="{{ target_url | url }}" class="md-tabs__link">
+        {{ render_content(nav_item) }}
+      </a>
+    </li>
+  {% endif %}
+{% endmacro %}

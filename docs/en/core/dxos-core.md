@@ -1,0 +1,92 @@
+# DX-OS Core (`dxos-core`)
+
+<div class="oc-tldr" markdown="1">
+<div class="oc-tldr-title">30-Second Overview</div>
+Think of `dxos-core` as the **shared foundation engine** orchestrated by Docker Compose. It handles 5 essential capabilities every digital platform needs:
+1. **Keycloak (`identity`)**: Account management & SSO login.
+2. **API Gateway (`gateway`)**: Single security checkpoint.
+3. **Data Service + SeaweedFS (`data`)**: JSON record & media object storage.
+4. **Workflow Engine (`workflow`)**: State machine transitions (New → In Progress → Resolved).
+5. **Insight Service (`insight`)**: Fast text classification hints.
+</div>
+
+---
+
+## 1. Six Core Components in `dxos-core`
+
+| Service | Technology | Port | Storage | Responsibility |
+| --- | --- | --- | --- | --- |
+| **Identity (SSO)** | Keycloak `26.4.0` | Public `:8081` | PostgreSQL (`dxos_identity`) | Manages users, `dxos` realm, OIDC + PKCE, and role groups |
+| **API Gateway** | FastAPI + PyJWT | Public `:8000` | Stateless | Single entry point, `RS256` JWT verification, CORS, Public GET, `X-DXOS-*` injection |
+| **Data Service** | FastAPI + SQLAlchemy + boto3 | Internal `:8000` | PostgreSQL (`dxos_data`) + S3 | Tenant-isolated JSON records, audit logs, and file attachments |
+| **Object Storage** | SeaweedFS `4.48` | Internal `:8333` | Volume `seaweedfs_data` | Stores field photos and attachments in the `dxos-objects` bucket |
+| **Workflow Engine** | FastAPI + SQLAlchemy | Internal `:8000` | PostgreSQL (`dxos_workflow`) | Executes JSON-defined state machines (`definitions/report-handling.json`) |
+| **Insight Service** | FastAPI + Python stdlib | Internal `:8000` | Stateless | Fast triage hints via Naive Bayes + TF-IDF cosine similarity |
+
+---
+
+## 2. Attaching Domain Backends (`EXTRA_UPSTREAMS`)
+
+To route `/api/opencity/...` requests to `opencity-backend`, the Gateway uses `EXTRA_UPSTREAMS`:
+
+```yaml
+gateway:
+  environment:
+    EXTRA_UPSTREAMS: '{"opencity":"http://opencity-backend:8000"}'
+```
+
+- Service names must match `^[a-z][a-z0-9_-]{0,31}$` and cannot collide with `data` or `workflow`.
+- When a client calls `GET /api/opencity/wards`, the Gateway authenticates the request and forwards it to `GET http://opencity-backend:8000/wards`.
+
+---
+
+## 3. Public Route Configuration (`PUBLIC_GET_ROUTES`)
+
+The Gateway validates this configuration strictly on startup:
+- Applies only to services registered in `EXTRA_UPSTREAMS` (never allows public access to `data` or `workflow`).
+- Supports `{id}` path parameters (e.g., `bulletins/{id}`, `wards/{id}`).
+
+```json
+{
+  "opencity": {
+    "tenant": "demo",
+    "paths": [
+      "bulletins",
+      "bulletins/{id}",
+      "hotlines",
+      "air-quality/summary",
+      "air-quality/stations",
+      "air-quality/stations/{id}",
+      "bus/routes",
+      "bus/stops",
+      "bus/find",
+      "bus/walk-route",
+      "tourism",
+      "facilities",
+      "parking",
+      "wards",
+      "wards/{id}"
+    ]
+  }
+}
+```
+
+---
+
+## 4. Workflow Engine Lifecycle (`report-handling`)
+
+The diagram below shows the valid state transitions enforced by the `workflow` service:
+
+```mermaid
+stateDiagram-v2
+    [*] --> submitted: Citizen submits report
+    submitted --> assigned: Dispatcher assigns unit_id & due_at
+    assigned --> in_progress: Unit operator clicks Accept
+    in_progress --> transfer_requested: Request transfer to another unit
+    transfer_requested --> assigned: Dispatcher approves transfer
+    transfer_requested --> in_progress: Dispatcher rejects transfer
+    in_progress --> resolved: Resolution completed
+    resolved --> [*]
+```
+
+Every transition writes an immutable audit record to PostgreSQL (`dxos_workflow`) capturing actor, timestamp, and notes.

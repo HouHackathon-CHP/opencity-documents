@@ -1,0 +1,61 @@
+# Android App (`opencity-mobile`)
+
+`opencity-mobile` is the native Android application (Layer 3) built with **Kotlin** and **Jetpack Compose**, enabling citizens to interact with OpenCity anytime, anywhere.
+
+---
+
+## 1. Architecture & Tech Stack
+
+| Component | Technology | Role |
+| --- | --- | --- |
+| **Language & UI** | `Kotlin` + `Jetpack Compose` (Material 3) | Modern, responsive native UI |
+| **SSO Auth** | `AppAuth` (OIDC + PKCE `S256`) | Sign-in & citizen self-registration (`prompt=create`) via custom scheme `opencity://auth` |
+| **Token Security** | `Android Keystore` | Hardware-backed encryption for access & refresh tokens with automatic refresh |
+| **Maps** | `MapLibre Native` | Interactive map rendering, GPS pin selection for reports, and geo-tagged alerts |
+| **Build System** | `Gradle 8.11.1` (JDK 21) | Dependency management and APK/AAB builds |
+
+---
+
+## 2. Core Features
+
+1. **Citizen Sign-In & Registration**: Authenticates directly with Keycloak (`dxos-mobile`) without storing passwords on the device.
+2. **Field Report Submission**:
+   - Attach camera/gallery photos and pinpoint GPS coordinates on the map.
+   - Supports **local offline drafts (Draft)** when offline or before submission.
+3. **Progress Tracking & Inbox**: Track resolution status for each report and receive notifications in `/notifications`.
+4. **Civic Utilities**:
+   - View geo-tagged bulletins and area alerts on the map.
+   - Participate in community surveys, book citizen appointments, and submit administrative feedback.
+   - Browse the **hotline directory** with one-tap dialing.
+
+---
+
+## 3. Local Emulator Setup
+
+### Step 1: Forward Ports via `adb reverse`
+On the host running `dxos-core` and `opencity-backend`, forward ports so the Android Emulator can reach `localhost:8081` (Keycloak) and `localhost:8000` (Gateway):
+
+```powershell
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb reverse tcp:8081 tcp:8081
+& $adb reverse tcp:8000 tcp:8000
+```
+
+### Step 2: Build & Run
+1. Open `opencity-mobile` in **Android Studio** (ensure **JDK 21** is selected).
+2. Click **Run** (or run `./gradlew.bat :app:installDebug`).
+3. Sign in with the sample citizen account `dxos-citizen` (password `DEMO_CITIZEN_PASSWORD` in `dxos-core/.env`).
+
+---
+
+## 4. Build Variants (`debug` vs `release`)
+
+By default, `debug` builds connect to `http://localhost:8081` and `http://127.0.0.1:8000`. Override endpoints via `local.properties` (untracked):
+
+```properties
+OPENCITY_GATEWAY_URL=http://10.0.2.2:8000
+OPENCITY_ISSUER_URL=http://10.0.2.2:8081/realms/dxos
+```
+
+!!! warning "Note for `release` builds"
+    `release` builds strictly block cleartext HTTP traffic; configure a public HTTPS domain and matching OIDC redirect URIs in Keycloak before production release.

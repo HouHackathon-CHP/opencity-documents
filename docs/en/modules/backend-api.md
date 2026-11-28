@@ -1,0 +1,83 @@
+# Backend Domain API (`opencity-backend`)
+
+<div class="oc-tldr" markdown="1">
+<div class="oc-tldr-title">30-Second Overview</div>
+`opencity-backend` is the **civic domain orchestration hub** of OpenCity. It receives Gateway-verified requests and coordinates **DX-OS Core**, **Vietnamese AI**, **open geospatial data (GeoJSON)**, and **international WAQI air quality stations**.
+
+- Interactive local API docs (when running locally):
+  - **Swagger UI:** `http://localhost:8000/api/opencity/docs`
+  - **ReDoc:** `http://localhost:8000/api/opencity/redoc`
+</div>
+
+---
+
+## 1. 4-Layer Source Structure
+
+```text
+opencity-backend/
+├── app/
+│   ├── api/routes/       # HTTP request handlers & role enforcement
+│   ├── schemas/          # Request/response contracts (Pydantic v2)
+│   ├── services/         # Domain logic: SLA, WAQI sync, OSM bus routing
+│   ├── repositories/     # SQLite & DX-OS Core Data/Workflow clients
+│   └── main.py           # FastAPI bootstrap & startup data seeding
+├── data/
+│   ├── wards_boundaries.geojson  # 126 Hanoi ward/commune boundaries
+│   ├── bus_osm.geojson           # 184 routes & 5,052 OSM bus stops
+│   └── tourism_osm.geojson       # Tourism & heritage POI data
+├── scripts/              # 17-role provisioning, smoke tests & demo seeding
+└── tests/                # pytest suite
+```
+
+---
+
+## 2. Domain Modules in Detail
+
+=== "Field Reports & SLA"
+
+    1. **Citizen Report Submission**: Uploads up to `10 MB` images (validated JPEG/PNG/WebP) with GPS coordinates. Media is stored in SeaweedFS S3, records in `data`, and `report-handling` workflow is initialized.
+    2. **AI Triage Suggestions**: `/reports/{id}/triage-suggestion` combines `insight` and `opencity-ai` to rank target units (`infrastructure`, `environment`, `transport`, `intake`) and flag GPS duplicates.
+    3. **Dispatching & `unit_id` Isolation**:
+       - `reports_dispatcher` assigns the target unit and `due_at` SLA deadline.
+       - `reports_operator` sees only their unit's queue and executes `/accept`, `/progress`, `/transfer-request`, or `/actions/resolve`.
+    4. **SLA Dashboard (`/reports/dashboard`)**: Real-time breakdown of submitted, in-progress, due-within-24h, and overdue reports.
+
+=== "Air Quality Monitoring (WAQI)"
+
+    - **7 Default Hanoi Stations**: Automatically provisions `HN-CAUGIAY`, `HN-HADONG`, `HN-HOANKIEM`, `HN-KIMLIEN`, `HN-LONGBIEN`, `HN-MYDINH`, and `HN-TAYHO` for tenant `demo`.
+    - **Live Sync from `api.waqi.info`**:
+      - Queries WAQI by station GPS coordinates for VN-AQI, PM<sub>2.5</sub>, PM<sub>10</sub>, temperature, humidity, CO, NO<sub>2</sub>, O<sub>3</sub>, and SO<sub>2</sub>.
+      - Preserves `null` when a sensor metric is unavailable (never fabricates readings). Refreshes every 15 minutes or on demand via `POST /air-quality/sync`.
+    - **Station Governance & Alerts**: Environment operators can add stations, toggle status (`active`, `maintenance`, `hidden`), and broadcast pollution alerts.
+
+=== "126 Wards & OSM Transit"
+
+    - **126 Hanoi Wards (`/wards`)**: Automatically seeds GeoJSON polygons and metadata (area, estimated population, office address, hotline) from `data/wards_boundaries.geojson` into `wards.sqlite3`.
+    - **Bus & Walk Routing (`/bus/*`)**: Loads **184 routes and 5,052 stops** from `data/bus_osm.geojson`, supports direct/transfer route search (`/bus/find`), walk routing (`/bus/walk-route`), and CO<sub>2</sub> savings estimation.
+    - **Parking, Tourism & Public Facilities**: Capacity, fees, 24/7 availability, heritage sites, hospitals, pharmacies, and schools.
+
+=== "Civic Services & Community"
+
+    - **Notifications (`/notifications`)**: Personal inbox with automatic deduplicated SLA due-soon and overdue reminders.
+    - **Hotlines (`/hotlines`) & Bulletins (`/bulletins`)**: Support directory and geo-tagged public alerts.
+    - **Surveys (`/surveys`) & Appointments (`/appointments`)**: Single-vote citizen surveys and slot-based appointment booking.
+    - **Admin & Business Feedback**: Bidirectional tracking with full audit history.
+    - **Communications, Community & Governance**: `/communications`, `/community/groups`, `/social-feedback`, `/digital-ward`, and `/admin/overview`.
+
+---
+
+## 3. Core API Quick Reference (Prefix `/api/opencity`)
+
+| Group | Method & Path | Required Role | Description |
+| --- | --- | --- | --- |
+| **System** | <span class="oc-method oc-get">GET</span> `/health` | Public | Backend health check |
+| **Capabilities** | <span class="oc-method oc-get">GET</span> `/me/capabilities` | Authenticated | Returns roles, `unit_id`, and allowed menu capabilities |
+| **Reports** | <span class="oc-method oc-get">GET</span> <span class="oc-method oc-post">POST</span> `/reports` | Authenticated | List or create reports with photos & GPS |
+| **Dispatch** | <span class="oc-method oc-post">POST</span> `/reports/{id}/assign` | `reports_dispatcher` / `admin` | Assign `unit_id` and SLA `due_at` |
+| **Resolution** | <span class="oc-method oc-post">POST</span> `/reports/{id}/accept`, `/progress`, `/actions/resolve` | `reports_operator` | Update resolution progress scoped to `unit_id` |
+| **SLA** | <span class="oc-method oc-get">GET</span> `/reports/dashboard` | `reports_dispatcher` / `admin` | Real-time SLA & unit workload metrics |
+| **Air Quality** | <span class="oc-method oc-get">GET</span> `/air-quality/summary`, `/stations` | Public | Live VN-AQI & station telemetry |
+| **AQI Sync** | <span class="oc-method oc-post">POST</span> `/air-quality/sync` | `air_quality_operator` / `admin` | Pull latest telemetry from WAQI |
+| **Wards** | <span class="oc-method oc-get">GET</span> `/wards`, `/wards/{id}` | Public | 126 Hanoi ward metadata & GeoJSON boundaries |
+| **Bus** | <span class="oc-method oc-get">GET</span> `/bus/routes`, `/bus/stops`, `/bus/find`, `/bus/walk-route` | Public | Bus directory & optimal route finder |
+| **Civic** | <span class="oc-method oc-get">GET</span> <span class="oc-method oc-post">POST</span> `/appointments`, `/administrative-feedback`, `/business-feedback` | Authenticated | Appointments & civic/business feedback |

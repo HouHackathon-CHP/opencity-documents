@@ -1,0 +1,112 @@
+site_name: OpenCity & DX-OS Documentation
+site_description: Tài liệu kỹ thuật hệ sinh thái Chuyển đổi số Đô thị mở (DX-OS), Cổng Dịch vụ Công dân Thông minh (OpenCity) và Dịch vụ AI
+site_url: https://houhackathon-chp.github.io/opencity-documents/
+repo_url: https://github.com/HouHackathon-CHP
+repo_name: HouHackathon-CHP
+copyright: Copyright &copy; 2026 HouHackathon-CHP · Website <a href="https://opencity.id.vn/">opencity.id.vn</a> · Hỗ trợ <a href="mailto:hotro@opencity.id.vn">hotro@opencity.id.vn</a> (Apache-2.0)
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: vi
+  icon:
+    logo: material/city-variant-outline
+    repo: fontawesome/brands/github
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+    - content.tooltips
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Chuyển sang giao diện tối
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Chuyển sang giao diện sáng
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Tổng quan: index.md
+  - Bắt đầu nhanh:
+      - Khởi chạy Local Stack: getting-started/local-setup.md
+  - Kiến trúc & Bảo mật:
+      - Kiến trúc 3 tầng & AI: architecture/overview.md
+      - Xác thực OIDC & Phân quyền RBAC: architecture/auth-rbac.md
+      - Lõi DX-OS Core: core/dxos-core.md
+  - Các Phân hệ OpenCity:
+      - Backend Domain API: modules/backend-api.md
+      - Dịch vụ AI (PhoBERT & ASR): modules/ai-service.md
+      - Web Portal (React 19): modules/frontend-web.md
+      - Ứng dụng Android (Kotlin): modules/mobile-app.md
+  - Vận hành & Cộng đồng:
+      - Kiểm thử & CI/CD: operations/testing-cicd.md
+      - Đóng góp, Bảo mật & Liên hệ: operations/community.md
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  alternate:
+    - name: Tiếng Việt
+      link: /opencity-documents/
+      lang: vi
+    - name: English
+      link: /opencity-documents/en/
+      lang: en
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://opencity.id.vn/
+      name: Trang web chính thức OpenCity
+    - icon: fontawesome/solid/envelope
+      link: mailto:hotro@opencity.id.vn
+      name: Email hỗ trợ OpenCity
+    - icon: fontawesome/brands/github
+      link: https://github.com/HouHackathon-CHP
+      name: GitHub HouHackathon-CHP

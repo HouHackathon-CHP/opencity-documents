@@ -1,0 +1,476 @@
+{% extends "main.html" %}
+{% set is_en = page.url.startswith('en/') %}
+
+{% block tabs %}
+{{ super() }}
+<style>
+  html,
+  body {
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+  }
+
+  .md-container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .md-main {
+    display: none;
+  }
+
+  .md-header {
+    z-index: 10 !important;
+  }
+
+  .md-header:not(.oc-header--solid) {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .md-header.oc-header--solid {
+    background-color: rgba(18, 22, 32, 0.92) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  [data-md-color-primary] .md-tabs {
+    background-color: transparent !important;
+    position: absolute;
+    top: 2.4rem;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    transition: opacity 0.2s ease;
+  }
+
+  .oc-tabs-hidden .md-tabs {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+
+<div class="oc-parallax" id="ocParallax">
+  <!-- GROUP 1: 3D PERSPECTIVE PARALLAX HERO -->
+  <section class="oc-parallax__group oc-parallax__group--hero">
+    <div class="oc-parallax__layer oc-layer-city" style="--oc-depth: 4" aria-hidden="true">
+      <img src="{{ 'assets/images/hero-cityscape.jpg' | url }}" alt="" class="oc-parallax__image" draggable="false">
+    </div>
+
+    <div class="oc-parallax__layer oc-layer-clouds" style="--oc-depth: 3" aria-hidden="true">
+      <img src="{{ 'assets/images/layer-clouds.png' | url }}" alt="" class="oc-cloud oc-cloud--left" id="ocCloudL" draggable="false">
+      <img src="{{ 'assets/images/layer-clouds.png' | url }}" alt="" class="oc-cloud oc-cloud--right" id="ocCloudR" draggable="false">
+    </div>
+
+    <div class="oc-parallax__layer oc-layer-foliage-mid" style="--oc-depth: 2" aria-hidden="true">
+      <div class="oc-foliage-wrap">
+        <img src="{{ 'assets/images/layer-foliage.png' | url }}" alt="" class="oc-foliage-img" draggable="false">
+      </div>
+    </div>
+
+    <!-- Depth 1: Foreground Foliage + solid dark skirt -->
+    <div class="oc-parallax__layer oc-layer-foliage-front" style="--oc-depth: 1" aria-hidden="true">
+      <div class="oc-foliage-wrap">
+        <img src="{{ 'assets/images/layer-foliage.png' | url }}" alt="" class="oc-foliage-img" draggable="false">
+        <div class="oc-foliage-skirt"></div>
+      </div>
+    </div>
+
+    <div class="oc-parallax__blend" aria-hidden="true"></div>
+
+    <div class="oc-hero">
+      <div class="oc-hero__scrollwrap md-grid">
+        <div class="oc-hero__inner" id="ocHeroInner">
+          <div class="oc-hero__teaser md-typeset">
+            <h1>OpenCity &amp; DX-OS Platform</h1>
+            <p>
+              {% if is_en %}
+                An <strong>Open-Source Smart City Ecosystem</strong> built on a strict 3-layer architecture:
+                headless <strong>DX-OS Core</strong>, civic domain APIs &amp; <strong>Vietnamese AI</strong>, plus 2D/3D Web and Android apps.
+              {% else %}
+                Hệ sinh thái <strong>Đô thị Thông minh Mã nguồn mở</strong> với kiến trúc 3 tầng tách bạch:
+                Hạ tầng lõi <strong>DX-OS Core</strong>, API Nghiệp vụ &amp; <strong>AI Tiếng Việt</strong>, cùng Cổng Web 2D/3D và Ứng dụng Android.
+              {% endif %}
+            </p>
+            <a href="https://opencity.id.vn/" target="_blank" rel="noopener" class="md-button oc-btn-accent">
+              {% if is_en %}Open opencity.id.vn{% else %}Mở opencity.id.vn{% endif %}
+            </a>
+            <a href="{{ ('en/getting-started/local-setup/' if is_en else 'getting-started/local-setup/') | url }}" class="md-button oc-btn-ghost">
+              {% if is_en %}Local Setup Guide &rarr;{% else %}Khởi chạy Local Stack &rarr;{% endif %}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUP 2: MODERN BENTO GRID -->
+  <section class="oc-parallax__group oc-band oc-band--dark">
+    <div class="md-grid md-typeset">
+      <div class="oc-band__header oc-reveal">
+        <span class="oc-eyebrow">{% if is_en %}Open Urban Platform{% else %}Nền tảng Đô thị Mở{% endif %}</span>
+        <h2>{% if is_en %}Everything you need for a Smart City{% else %}Mọi thứ bạn cần cho Đô thị Thông minh{% endif %}</h2>
+        <p>{% if is_en %}Strict separation between core infrastructure, civic domain logic, and Vietnamese AI for rapid multi-city deployment.{% else %}Tách biệt rõ hạ tầng lõi, nghiệp vụ đô thị và trí tuệ nhân tạo để triển khai nhanh cho mọi địa phương.{% endif %}</p>
+      </div>
+
+      <div class="oc-bento">
+        <article class="oc-bento-card oc-bento-card--wide oc-reveal">
+          <div class="oc-bento-head">
+            <div class="oc-feature-icon">{% include ".icons/material/layers-triple-outline.svg" %}</div>
+            <span class="oc-bento-badge">Zero-Trust Architecture</span>
+          </div>
+          <h3>{% if is_en %}3-Layer Separation &amp; 17-Role SSO{% else %}Kiến trúc 3 tầng tách bạch &amp; SSO 17 vai trò{% endif %}</h3>
+          <p>
+            {% if is_en %}
+              Shared headless <code>dxos-core</code> with Keycloak 26.4 OIDC + PKCE S256;
+              the API Gateway verifies <code>RS256</code> JWTs and isolates data by <code>tenant_id</code> and <code>unit_id</code>.
+            {% else %}
+              Lõi <code>dxos-core</code> headless dùng chung với Keycloak 26.4 OIDC + PKCE S256;
+              API Gateway xác thực JWT <code>RS256</code> và cô lập dữ liệu theo <code>tenant_id</code>, <code>unit_id</code>.
+            {% endif %}
+          </p>
+          <div class="oc-bento-layers">
+            <span>{% if is_en %}Layer 3 &middot; Web &amp; Android{% else %}Lớp 3 &middot; Web &amp; Android{% endif %}</span>
+            <span>&rarr;</span>
+            <span>{% if is_en %}Layer 1 &middot; Gateway &amp; Keycloak{% else %}Lớp 1 &middot; Gateway &amp; Keycloak{% endif %}</span>
+            <span>&rarr;</span>
+            <span>{% if is_en %}Layer 2 &middot; Backend &amp; AI{% else %}Lớp 2 &middot; Backend &amp; AI{% endif %}</span>
+          </div>
+        </article>
+
+        <article class="oc-bento-card oc-reveal">
+          <div class="oc-bento-head">
+            <div class="oc-feature-icon">{% include ".icons/material/brain.svg" %}</div>
+            <span class="oc-bento-badge">Vietnamese NLP</span>
+          </div>
+          <h3>PhoBERT Multi-Task &amp; ASR</h3>
+          <p>{% if is_en %}Classifies 4 civic units, predicts 3 urgency levels, detects GPS duplicates, and transcribes Vietnamese speech to text.{% else %}Phân loại 4 đơn vị, dự đoán 3 mức độ khẩn cấp, phát hiện trùng lặp GPS và chuyển giọng nói tiếng Việt thành văn bản.{% endif %}</p>
+        </article>
+
+        <article class="oc-bento-card oc-reveal">
+          <div class="oc-bento-head">
+            <div class="oc-feature-icon">{% include ".icons/material/map-marker-radius-outline.svg" %}</div>
+            <span class="oc-bento-badge">GIS 2D / 3D</span>
+          </div>
+          <h3>{% if is_en %}126 Wards &amp; OSM Bus Network{% else %}126 Xã/Phường &amp; Xe buýt OSM{% endif %}</h3>
+          <p>{% if is_en %}Interactive 2D/3D MapLibre GL maps with 184 bus routes, 5,052 stops, walk routing, and CO<sub>2</sub> savings estimation.{% else %}Render bản đồ 2D/3D với MapLibre GL, nạp sẵn 184 tuyến cùng 5.052 điểm dừng xe buýt, tìm đường và ước tính CO<sub>2</sub>.{% endif %}</p>
+        </article>
+
+        <article class="oc-bento-card oc-bento-card--wide oc-reveal">
+          <div class="oc-bento-head">
+            <div class="oc-feature-icon">{% include ".icons/material/weather-windy.svg" %}</div>
+            <span class="oc-bento-badge">Live Telemetry &amp; SLA</span>
+          </div>
+          <h3>{% if is_en %}Real-Time WAQI Air Quality &amp; SLA Dispatching{% else %}Quan trắc Không khí WAQI &amp; Điều phối SLA Thời gian thực{% endif %}</h3>
+          <p>
+            {% if is_en %}
+              Syncs live VN-AQI, PM<sub>2.5</sub>, and PM<sub>10</sub> readings for 7 key Hanoi stations every 15 minutes;
+              the SLA Dashboard automatically flags reports due within 24h or overdue across Web and Android.
+            {% else %}
+              Đồng bộ trực tiếp chỉ số VN-AQI, PM<sub>2.5</sub>, PM<sub>10</sub> cho 7 trạm trọng điểm Hà Nội mỗi 15 phút;
+              SLA Dashboard tự động cảnh báo hồ sơ sắp đến hạn 24h và quá hạn trên cả Web lẫn Android.
+            {% endif %}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUP 3: LIGHT SPOTLIGHT & 5 REPOS -->
+  <section class="oc-parallax__group oc-band oc-band--light">
+    <div class="md-grid md-typeset">
+      <div class="oc-spotlight-row oc-reveal">
+        <div class="oc-spotlight-text">
+          <span class="oc-eyebrow">{% if is_en %}Extensible Architecture{% else %}Kiến trúc mở rộng{% endif %}</span>
+          <h2>{% if is_en %}More than a static portal{% else %}Không chỉ là một cổng thông tin tĩnh{% endif %}</h2>
+          <p>
+            {% if is_en %}
+              When a citizen submits a report with photos and GPS coordinates, the platform runs a
+              <strong>closed-loop 4-step pipeline</strong>: Gateway JWT verification, PhoBERT urgency &amp; unit triage,
+              SeaweedFS S3 media storage, and SLA workflow initialization for the assigned unit.
+            {% else %}
+              Khi công dân gửi một phản ánh kèm ảnh và GPS, hệ thống tự động đi qua
+              <strong>4 bước khép kín</strong>: xác thực danh tính tại Gateway, phân tích mức độ khẩn cấp bằng PhoBERT,
+              lưu ảnh vào SeaweedFS S3 và khởi tạo quy trình SLA cho đúng đơn vị phụ trách.
+            {% endif %}
+          </p>
+          <a href="{{ ('en/architecture/overview/' if is_en else 'architecture/overview/') | url }}" class="oc-text-link">
+            {% if is_en %}Explore the 3-layer architecture &rarr;{% else %}Tìm hiểu kiến trúc 3 tầng &rarr;{% endif %}
+          </a>
+        </div>
+        <div class="oc-spotlight-visual">
+          <img src="{{ 'assets/images/feature-architecture.jpg' | url }}" alt="OpenCity &amp; DX-OS 3-Layer Architecture">
+        </div>
+      </div>
+
+      <div class="oc-ecosystem oc-reveal">
+        <div class="oc-band__header">
+          <h2>{% if is_en %}5 Independent Repositories{% else %}Hệ sinh thái 5 Repository Độc lập{% endif %}</h2>
+          <p>{% if is_en %}Each component maintains its own test suite, Apache-2.0 license audit, and CI/CD pipeline.{% else %}Mỗi thành phần có chu trình kiểm thử, rà soát giấy phép Apache-2.0 và CI/CD riêng.{% endif %}</p>
+        </div>
+
+        <div class="oc-repo-grid">
+          <a href="{{ ('en/core/dxos-core/' if is_en else 'core/dxos-core/') | url }}" class="oc-repo-card">
+            <span class="oc-repo-tag">{% if is_en %}Layer 1 &middot; Core{% else %}Lớp 1 &middot; Core{% endif %}</span>
+            <h3>dxos-core</h3>
+            <p>{% if is_en %}Keycloak 26.4, API Gateway, Data Service (PostgreSQL + SeaweedFS S3), Workflow Engine &amp; Insight.{% else %}Keycloak 26.4, API Gateway, Data Service (PostgreSQL + SeaweedFS S3), Workflow Engine &amp; Insight.{% endif %}</p>
+          </a>
+          <a href="{{ ('en/modules/backend-api/' if is_en else 'modules/backend-api/') | url }}" class="oc-repo-card">
+            <span class="oc-repo-tag">{% if is_en %}Layer 2 &middot; Domain API{% else %}Lớp 2 &middot; Domain API{% endif %}</span>
+            <h3>opencity-backend</h3>
+            <p>{% if is_en %}FastAPI orchestrating SLA reports, WAQI sync, 126 wards GeoJSON, OSM buses &amp; civic services.{% else %}FastAPI điều phối phản ánh SLA, đồng bộ WAQI, 126 xã/phường GeoJSON, xe buýt OSM &amp; TTHC.{% endif %}</p>
+          </a>
+          <a href="{{ ('en/modules/ai-service/' if is_en else 'modules/ai-service/') | url }}" class="oc-repo-card">
+            <span class="oc-repo-tag">{% if is_en %}Layer 2 &middot; AI Engine{% else %}Lớp 2 &middot; AI Engine{% endif %}</span>
+            <h3>opencity-ai</h3>
+            <p>{% if is_en %}PhoBERT Multi-Task (triage, urgency, Haversine deduplication) and Wav2Vec2 Vietnamese ASR.{% else %}PhoBERT Multi-Task (phân loại, khẩn cấp, trùng lặp Haversine) và Wav2Vec2 Vietnamese ASR.{% endif %}</p>
+          </a>
+          <a href="{{ ('en/modules/frontend-web/' if is_en else 'modules/frontend-web/') | url }}" class="oc-repo-card">
+            <span class="oc-repo-tag">{% if is_en %}Layer 3 &middot; Web Portal{% else %}Lớp 3 &middot; Web Portal{% endif %}</span>
+            <h3>opencity-frontend</h3>
+            <p>{% if is_en %}React 19, TypeScript 5.7, Vite 6, MapLibre GL 2D/3D, 60 services &amp; SLA Dashboard.{% else %}React 19, TypeScript 5.7, Vite 6, MapLibre GL 2D/3D, 60 dịch vụ &amp; SLA Dashboard.{% endif %}</p>
+          </a>
+          <a href="{{ ('en/modules/mobile-app/' if is_en else 'modules/mobile-app/') | url }}" class="oc-repo-card">
+            <span class="oc-repo-tag">{% if is_en %}Layer 3 &middot; Mobile App{% else %}Lớp 3 &middot; Mobile App{% endif %}</span>
+            <h3>opencity-mobile</h3>
+            <p>{% if is_en %}Kotlin, Jetpack Compose, AppAuth PKCE (Android Keystore), MapLibre Native &amp; offline drafts.{% else %}Kotlin, Jetpack Compose, AppAuth PKCE (Android Keystore), MapLibre Native &amp; bản nháp offline.{% endif %}</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUP 4: ENGINEERING TEAM CARDS (HORIZONTAL LAYOUT) -->
+  <section class="oc-parallax__group oc-band oc-band--subtle">
+    <div class="md-grid md-typeset">
+      <div class="oc-band__header oc-reveal">
+        <span class="oc-eyebrow">HouHackathon-CHP</span>
+        <h2>{% if is_en %}Engineering Team{% else %}Đội ngũ Phát triển{% endif %}</h2>
+        <p>{% if is_en %}Built and maintained as open-source software under the Apache License 2.0.{% else %}Xây dựng và duy trì mã nguồn mở theo chuẩn Apache License 2.0.{% endif %}</p>
+      </div>
+
+      <div class="oc-team-cards oc-reveal">
+        <a href="https://github.com/hieutnago" target="_blank" rel="noopener" class="oc-member-card">
+          <div class="oc-member-top">
+            <img src="https://github.com/hieutnago.png" alt="Trương Ngọc Hiểu">
+            <div>
+              <h3>Trương Ngọc Hiểu</h3>
+              <span>@hieutnago</span>
+            </div>
+          </div>
+          <p>{% if is_en %}AI &amp; MLOps Engineer &mdash; Designed multi-task NLP models, Vietnamese speech recognition, and automated deployment pipelines.{% else %}Kỹ sư Trí tuệ Nhân tạo &amp; MLOps &mdash; Thiết kế mô hình NLP đa nhiệm, nhận dạng giọng nói tiếng Việt và hạ tầng triển khai tự động.{% endif %}</p>
+        </a>
+        <a href="https://github.com/blueMonkey23" target="_blank" rel="noopener" class="oc-member-card">
+          <div class="oc-member-top">
+            <img src="https://avatars.githubusercontent.com/u/168514215?v=4" alt="Trần Trọng Chiến">
+            <div>
+              <h3>Trần Trọng Chiến</h3>
+              <span>@blueMonkey23</span>
+            </div>
+          </div>
+          <p>{% if is_en %}Core &amp; Backend Architect &mdash; Built the headless core platform, domain API orchestration, real-time data sync, and multi-layer security.{% else %}Kiến trúc sư Hệ thống Lõi &amp; Backend &mdash; Thiết kế hạ tầng nền tảng headless, điều phối API nghiệp vụ, đồng bộ dữ liệu thời gian thực và bảo mật.{% endif %}</p>
+        </a>
+        <a href="https://github.com/ourstorycomic" target="_blank" rel="noopener" class="oc-member-card">
+          <div class="oc-member-top">
+            <img src="https://avatars.githubusercontent.com/u/100331812?v=4" alt="Nguyễn Hà Phương">
+            <div>
+              <h3>Nguyễn Hà Phương</h3>
+              <span>@ourstorycomic</span>
+            </div>
+          </div>
+          <p>{% if is_en %}Frontend &amp; Mobile Engineer &mdash; Built the 2D/3D Web Portal, native Android application, and interactive GIS mapping experiences.{% else %}Kỹ sư Giao diện &amp; Ứng dụng Di động &mdash; Phát triển cổng thông tin Web 2D/3D, ứng dụng Android bản địa và trải nghiệm bản đồ số GIS.{% endif %}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curved wave transition into Dark Closing CTA -->
+  <div class="oc-mist-divider oc-mist-divider--to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,45 Q220,5 460,42 T940,35 T1440,52 L1440,120 L0,120 Z" fill="currentColor" opacity="0.18" />
+      <path d="M0,72 Q260,32 520,68 T1040,62 T1440,76 L1440,120 L0,120 Z" fill="currentColor" opacity="0.45" />
+      <path d="M0,96 Q280,66 560,92 T1120,88 T1440,98 L1440,120 L0,120 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+  <!-- GROUP 5: DARK CLOSING CTA & FOOTER -->
+  <section class="oc-parallax__group oc-band oc-band--closing">
+    <div class="md-grid md-typeset">
+      <div class="oc-closing-grid oc-reveal">
+        <div class="oc-closing-lead">
+          <h2>{% if is_en %}Ready to explore OpenCity{% else %}Sẵn sàng trải nghiệm OpenCity{% endif %}</h2>
+          <p>
+            {% if is_en %}
+              Spin up the entire stack locally with a single Docker Compose command,
+              or visit the live production portal directly.
+            {% else %}
+              Dựng toàn bộ hệ thống trên máy cục bộ chỉ với một lệnh Docker Compose,
+              hoặc truy cập trực tiếp cổng dịch vụ chính thức đang vận hành.
+            {% endif %}
+          </p>
+          <div class="oc-closing-actions">
+            <a href="{{ ('en/getting-started/local-setup/' if is_en else 'getting-started/local-setup/') | url }}" class="md-button oc-btn-accent">
+              {% if is_en %}Local Setup Guide{% else %}Hướng dẫn Cài đặt Local{% endif %}
+            </a>
+            <a href="https://opencity.id.vn/" target="_blank" rel="noopener" class="md-button oc-btn-ghost">
+              {% if is_en %}Open opencity.id.vn &rarr;{% else %}Mở opencity.id.vn &rarr;{% endif %}
+            </a>
+          </div>
+        </div>
+        <div class="oc-closing-links">
+          <h3>{% if is_en %}Connect &amp; Support{% else %}Kết nối &amp; Hỗ trợ{% endif %}</h3>
+          <ul>
+            <li>
+              <a href="https://opencity.id.vn/" target="_blank" rel="noopener">
+                <span class="oc-link-ico">{% include ".icons/material/web.svg" %}</span>
+                <span>{% if is_en %}Official Web Portal{% else %}Cổng Web Chính thức{% endif %} &mdash; <strong>opencity.id.vn</strong></span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hotro@opencity.id.vn">
+                <span class="oc-link-ico">{% include ".icons/material/email-outline.svg" %}</span>
+                <span>{% if is_en %}Support Email{% else %}Email Hỗ trợ{% endif %} &mdash; <strong>hotro@opencity.id.vn</strong></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/HouHackathon-CHP" target="_blank" rel="noopener">
+                <span class="oc-link-ico">{% include ".icons/fontawesome/brands/github.svg" %}</span>
+                <span>{% if is_en %}GitHub Organization{% else %}Mã nguồn GitHub{% endif %} &mdash; <strong>HouHackathon-CHP</strong></span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ ('en/operations/community/' if is_en else 'operations/community/') | url }}">
+                <span class="oc-link-ico">{% include ".icons/material/shield-check-outline.svg" %}</span>
+                <span>{% if is_en %}Security Policy &amp; Contributing{% else %}Chính sách Bảo mật &amp; Đóng góp{% endif %}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="oc-parallax__group">
+    {% include "partials/footer.html" %}
+  </div>
+</div>
+
+<button class="oc-back-top" id="ocBackTop" type="button" aria-label="{% if is_en %}Back to top{% else %}Lên đầu trang{% endif %}" title="{% if is_en %}Back to top{% else %}Lên đầu trang{% endif %}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  (function () {
+    function initParallaxHome() {
+      var scroller = document.getElementById("ocParallax");
+      if (!scroller) return;
+      var header = document.querySelector(".md-header");
+      var heroInner = document.getElementById("ocHeroInner");
+      var cloudL = document.getElementById("ocCloudL");
+      var cloudR = document.getElementById("ocCloudR");
+      var backTop = document.getElementById("ocBackTop");
+      var ticking = false;
+
+      function onScroll() {
+        var y = scroller.scrollTop;
+        var vh = scroller.clientHeight || window.innerHeight || 700;
+        var p = Math.min(1, Math.max(0, y / (vh * 1.15)));
+
+        if (backTop) {
+          if (y > 420) {
+            backTop.classList.add("is-visible");
+          } else {
+            backTop.classList.remove("is-visible");
+          }
+        }
+
+        if (header) {
+          if (y > vh * 1.12) {
+            header.classList.add("oc-header--solid");
+            document.body.classList.add("oc-tabs-hidden");
+          } else {
+            header.classList.remove("oc-header--solid");
+            document.body.classList.remove("oc-tabs-hidden");
+          }
+        }
+
+        if (heroInner) {
+          heroInner.style.opacity = Math.max(0, 1 - p * 1.25).toFixed(2);
+          heroInner.style.transform = "translate3d(0," + (p * -32).toFixed(1) + "px,0)";
+        }
+
+        if (cloudL) {
+          cloudL.style.transform = "translate3d(" + (p * -120).toFixed(1) + "px,0,0)";
+        }
+        if (cloudR) {
+          cloudR.style.transform = "scaleX(-1) translate3d(" + (p * -120).toFixed(1) + "px,0,0)";
+        }
+
+        ticking = false;
+      }
+
+      onScroll();
+      scroller.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      if (backTop) {
+        backTop.addEventListener("click", function () {
+          var startY = scroller.scrollTop;
+          if (startY <= 0) return;
+          var duration = 680;
+          var startTime = null;
+          var prevBehavior = scroller.style.scrollBehavior;
+          scroller.style.scrollBehavior = "auto";
+
+          function step(ts) {
+            if (!startTime) startTime = ts;
+            var t = Math.min(1, (ts - startTime) / duration);
+            var ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            scroller.scrollTop = Math.round(startY * (1 - ease));
+            if (t < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              scroller.style.scrollBehavior = prevBehavior;
+            }
+          }
+          window.requestAnimationFrame(step);
+        });
+      }
+
+      var reveals = scroller.querySelectorAll(".oc-reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { root: scroller, threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    }
+
+    if (typeof document$ !== "undefined") {
+      document$.subscribe(initParallaxHome);
+    } else {
+      document.addEventListener("DOMContentLoaded", initParallaxHome);
+      initParallaxHome();
+    }
+  })();
+</script>
+{% endblock %}
+
+{% block content %}{% endblock %}
+{% block footer %}{% endblock %}

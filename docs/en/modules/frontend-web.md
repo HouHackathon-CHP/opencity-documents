@@ -1,0 +1,55 @@
+# OpenCity Web Portal (`opencity-frontend`)
+
+`opencity-frontend` is the Layer 3 Web UI for both **Citizens** and **Operations Officers**, live in production at **[https://opencity.id.vn/](https://opencity.id.vn/)**.
+
+---
+
+## 1. Core Stack
+
+| Technology | Version | Role |
+| --- | --- | --- |
+| **React** | `19` | Primary UI library |
+| **TypeScript** | `5.7` | End-to-end type safety for API contracts & GIS layers |
+| **Vite** | `6.0` | Bundler and dev server (`localhost:3000`) |
+| **MapLibre GL JS** | `6.16` | 2D & 3D vector/raster map rendering (pitch/tilt, 3D building extrusions) |
+| **oidc-client-ts** | Latest | OIDC Authorization Code + PKCE (`S256`) authentication with Keycloak `dxos-web` |
+
+---
+
+## 2. 60-Service Catalog & Interactive Maps
+
+### Service Catalog (`services/catalog.json`)
+- Contains **60 civic service concepts** organized into **12 smart-city groups**.
+- Supports accent-insensitive Vietnamese search, category filtering, and local favorites (`localStorage`).
+- **23 services are connected end-to-end** with `opencity-backend` and `dxos-core`.
+
+### 2D / 3D Map System (MapLibre GL JS)
+
+| Page / Route | Core Functionality |
+| --- | --- |
+| **Air Quality (`/air-quality`)** | Displays live VN-AQI across 7 Hanoi stations, 24-hour history charts, QCVN health advisories, and WAQI sync controls for officers |
+| **126 Wards Map (`/ward-map`)** | 2D/3D view toggle, ward boundary highlighting, district/ward search, office/population metadata, and inline editing for admins |
+| **Bus Finder (`/bus-search`)** | Searches 184 routes and 5,052 stops, renders bus corridors & walk-routing paths |
+| **Parking (`/parking`)** | Displays capacity, fee structure, 24/7 status, security, and OpenStreetMap directions |
+| **Reports Map (`/reports/map`)** | Visualizes field report hotspots filtered by status & urgency |
+| **Tourism, Heritage, Health & Education** | Interactive lookup maps at `/tourism`, `/heritage`, `/healthcare`, `/education` |
+
+---
+
+## 3. Officer Governance UI & RBAC
+
+- On sign-in, the Web Portal calls `GET /api/opencity/me/capabilities` to retrieve the user's real roles and `unit_id` from Gateway/Backend.
+- The navigation menu dynamically shows or hides governance routes (`/admin`, `/reports/dashboard`, `/digital-wards`, etc.) based on permissions (with API Gateway and Backend remaining the authoritative security boundary).
+- **SLA Dashboard (`/reports/dashboard`)**: Real-time report resolution tracker highlighting cases due within 24h and overdue.
+
+---
+
+## 4. Verification & Build Commands
+
+```bash
+cd opencity-frontend
+npm ci
+npm run check:catalog    # Validate services/catalog.json integrity
+npm run check:licenses   # Audit all npm package licenses
+npm run build            # TypeScript check & production bundle (dist/)
+```
