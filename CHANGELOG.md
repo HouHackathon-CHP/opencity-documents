@@ -7,10 +7,18 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 
 ## Chưa phát hành
 
+### Bảo trì
+- **license**: add license - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [33f221c](https://github.com/HouHackathon-CHP/opencity-documents/commit/33f221cb6c8e8bc8206074d05b3fab6a4b859bb8)
+
+### Các thay đổi khác
+- Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [c2f6092](https://github.com/HouHackathon-CHP/opencity-documents/commit/c2f6092b59f5b30e3a20adb25eb64a299eb0186a)
+## [1.0.0] - 2026-11-28
+
 ### Các thay đổi khác
 - Initial commit - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [492ef92](https://github.com/HouHackathon-CHP/opencity-documents/commit/492ef92a8e642946a1de9b8a36d41370fb193a99)
 
 ### Tài liệu
+- **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [4fe6616](https://github.com/HouHackathon-CHP/opencity-documents/commit/4fe661676d6be49c87b0056c72c3c554921c78ef)
 - **readme**: thêm huy hiệu và liên kết tài liệu cho OpenCity & DX-OS - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [2cb3b61](https://github.com/HouHackathon-CHP/opencity-documents/commit/2cb3b616e475f18edff977ee61b38fe3cb759e7b)
 
 ### Đã thêm
