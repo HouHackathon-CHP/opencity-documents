@@ -78,8 +78,10 @@ opencity-documents/
 ├── mkdocs.yml             # Cấu hình site, menu điều hướng, theme & plugins
 ├── requirements.txt       # Danh sách phụ thuộc Python (MkDocs & extensions)
 ├── CHANGELOG.md           # Lịch sử phiên bản tài liệu
+├── CODE_OF_CONDUCT.md     # Quy tắc ứng xử cộng đồng
 ├── CONTRIBUTING.md        # Hướng dẫn đóng góp
 ├── SECURITY.md            # Chính sách báo cáo lỗ hổng bảo mật
+├── NOTICE                 # Thông báo bản quyền Apache-2.0 & bên thứ 3
 └── LICENSE                # Giấy phép Apache License 2.0
 ```
 
@@ -125,13 +127,13 @@ Mở trình duyệt tại `http://127.0.0.1:8000` (hoặc dùng `--dev-addr 127.
       </a>
     </td>
     <td align="center">
-      <a href="https://github.com/HouHackathon-CHP">
+      <a href="https://github.com/blueMonkey23">
         <img src="https://avatars.githubusercontent.com/u/168514215?v=4" width="96px" alt="Trần Trọng Chiến"/><br>
         <sub><b>Trần Trọng Chiến</b></sub>
       </a>
     </td>
     <td align="center">
-      <a href="https://github.com/HouHackathon-CHP">
+      <a href="https://github.com/ourstorycomic">
         <img src="https://avatars.githubusercontent.com/u/100331812?v=4" width="96px" alt="Nguyễn Hà Phương"/><br>
         <sub><b>Nguyễn Hà Phương</b></sub>
       </a>
@@ -139,10 +141,10 @@ Mở trình duyệt tại `http://127.0.0.1:8000` (hoặc dùng `--dev-addr 127.
   </tr>
 </table>
 
-1. Fork repository và tạo nhánh mới từ `main`: `git checkout -b docs/ten-cap-nhat`.
+1. Fork repository và tạo nhánh mới từ `dev` (hoặc `main`): `git checkout -b docs/ten-cap-nhat`.
 2. Chạy `.venv\Scripts\python -m mkdocs build --strict` để đảm bảo không có link hỏng hoặc cảnh báo build trước khi gửi Pull Request.
 
-Phát hành theo giấy phép **Apache License 2.0** — xem [LICENSE](LICENSE), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) và [CHANGELOG.md](CHANGELOG.md).
+Phát hành theo giấy phép **Apache License 2.0** — xem [LICENSE](LICENSE), [NOTICE](NOTICE), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) và [CHANGELOG.md](CHANGELOG.md).
 
 - **Trang web chính thức:** [https://opencity.id.vn/](https://opencity.id.vn/)
 - **Tài liệu trực tuyến:** [https://houhackathon-chp.github.io/opencity-documents/](https://houhackathon-chp.github.io/opencity-documents/)
