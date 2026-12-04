@@ -12,6 +12,12 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Các thay đổi khác
 - Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [c2f6092](https://github.com/HouHackathon-CHP/opencity-documents/commit/c2f6092b59f5b30e3a20adb25eb64a299eb0186a)
+
+### Tài liệu
+- **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [d241eaa](https://github.com/HouHackathon-CHP/opencity-documents/commit/d241eaa45ea96f7f64f585e00530f88ec0749228)
+
+### Đã sửa
+- fixed(readme) - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [fdf02fd](https://github.com/HouHackathon-CHP/opencity-documents/commit/fdf02fd7a642b7324ae59c70621ee1a147231661)
 ## [1.0.0] - 2026-11-28
 
 ### Các thay đổi khác
