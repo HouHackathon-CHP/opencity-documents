@@ -1,0 +1,11 @@
+OpenCity & DX-OS Documentation (opencity-documents)
+Copyright 2026 HouHackathon-CHP
+
+This product includes documentation and templates developed at
+HouHackathon-CHP (https://github.com/HouHackathon-CHP).
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Components & Attributions:
+- MkDocs — BSD-2-Clause
+- Material for MkDocs — MIT
+- PyMdown Extensions — MIT
