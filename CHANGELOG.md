@@ -11,9 +11,12 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 - **license**: add license - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [33f221c](https://github.com/HouHackathon-CHP/opencity-documents/commit/33f221cb6c8e8bc8206074d05b3fab6a4b859bb8)
 
 ### Các thay đổi khác
+- Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [809e781](https://github.com/HouHackathon-CHP/opencity-documents/commit/809e7819b30bf24d65d0a5625a867b8026b9ae03)
 - Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [c2f6092](https://github.com/HouHackathon-CHP/opencity-documents/commit/c2f6092b59f5b30e3a20adb25eb64a299eb0186a)
 
 ### Tài liệu
+- **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [f61061c](https://github.com/HouHackathon-CHP/opencity-documents/commit/f61061cfa39304a7829055d15e69615ddee8fbbd)
+- **legal**: add Apache-2.0 NOTICE file - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [3142423](https://github.com/HouHackathon-CHP/opencity-documents/commit/31424232ec88d53a691c7aeaa9a14393dd5f0a94)
 - **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [d241eaa](https://github.com/HouHackathon-CHP/opencity-documents/commit/d241eaa45ea96f7f64f585e00530f88ec0749228)
 
 ### Đã sửa
