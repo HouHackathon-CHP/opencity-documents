@@ -69,3 +69,22 @@ npm run check:catalog    # Validate services/catalog.json integrity
 npm run check:licenses   # Audit all npm package licenses
 npm run build            # TypeScript check & production bundle (dist/)
 ```
+
+## 5. Read each screen by the job it does
+
+Each file in `src/pages/` is one counter. A resident never needs the file name. The person changing the code does.
+
+| The person wants to | Open | Sign-in? |
+| --- | --- | --- |
+| Find one of 60 services | `CatalogPage` | No. Favorites stay on the device |
+| See air, buses, parking, wards, tourism, schools, clinics | `AirQualityPage`, `BusSearchPage`, `ParkingPage`, `WardMapPage`, `TourismPage`, `EducationPage`, `HealthcarePage` | No |
+| Read news or call a hotline | `BulletinsPage`, `HotlinesPage` | No |
+| Send a report, including from the map | `ReportsPage`, `ReportsMapPage` | Yes |
+| Book a meeting, answer a survey, comment on a procedure or a business issue | `AppointmentsPage`, `SurveysPage`, `AdministrativeFeedbackPage`, `BusinessFeedbackPage` | Yes |
+| Open mail, groups, or community comments | `NotificationsPage`, `CommunityGroupsPage`, `SocialFeedbackPage` | Yes |
+| Watch deadlines | `ReportsDashboardPage` | Dispatcher or admin |
+| Edit ward data, administer, or publish | `DigitalWardPage`, `AdminPage`, `CommunicationsPage` | The matching officer role |
+
+The menu hides an item when the role is missing. That is only to keep the screen calm. Typing the URL directly is still refused by the gateway and the backend.
+
+The full path, from tapping send to an officer receiving the case, is in [Read the system, simply](../guide/plain-language.md).

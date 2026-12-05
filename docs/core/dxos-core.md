@@ -106,3 +106,18 @@ stateDiagram-v2
 ```
 
 Mọi thao tác chuyển trạng thái đều lưu lại vết bất biến trong PostgreSQL (`dxos_workflow`): ai thực hiện, vào lúc nào và ghi chú kèm theo.
+
+## 5. Đọc lõi như đang hỏi đường
+
+| Bạn đang bí | Nhìn vào |
+| --- | --- |
+| Đăng nhập được trên web nhưng app báo sai địa chỉ | Keycloak, realm `dxos`, cổng `8081`. Web phải là `localhost:3000`. App debug phải reverse `8081` |
+| API trả 401 | Thiếu hoặc hết hạn JWT. Việc xem công khai thì không cần thẻ. Việc gửi thì cần |
+| API trả 403 dù đã đăng nhập | Hoặc sai vai trò, hoặc request đi thẳng vào backend và thiếu `X-Internal-Secret` |
+| Ảnh phản ánh không hiện | SeaweedFS, bucket `dxos-objects`. File nằm ở object store, hồ sơ chỉ giữ đường dẫn |
+| Cán bộ không thấy hồ sơ | Workflow và `unit_id`. Đội không được giao thì không được xem |
+| Muốn thêm một service mới vào cùng cổng 8000 | Thêm khóa trong `EXTRA_UPSTREAMS`, rồi chỉ gọi qua `/api/<khóa>/...` |
+
+Lõi không biết "cột điện" hay "xe buýt" là gì. Nó biết người, tệp, và trạng thái. Phần đô thị nằm ở backend.
+
+[Đọc hệ thống dễ hiểu](../guide/plain-language.md) đặt lõi này vào đúng chỗ trong năm kho mã.

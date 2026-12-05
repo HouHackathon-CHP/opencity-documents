@@ -974,3 +974,324 @@ body {
   width: 1.2rem;
   height: 1.2rem;
 }
+
+/* ------------------------------------------------------------------ */
+/* Responsive: phone, tablet, desktop, wide, short landscape          */
+/* ------------------------------------------------------------------ */
+
+.oc-parallax {
+  height: 100dvh;
+  max-width: 100%;
+}
+
+.md-typeset img,
+.md-typeset svg,
+.md-typeset video,
+.oc-spotlight-visual img,
+.oc-spotlight-media img {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset .mermaid,
+.md-typeset__scrollwrap,
+.md-typeset .highlight,
+.md-typeset .tabbed-labels {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-typeset pre {
+  max-width: 100%;
+}
+
+.md-typeset .tabbed-labels {
+  scrollbar-width: none;
+}
+
+.md-header__inner,
+.md-tabs__list {
+  max-width: 100%;
+}
+
+.md-tabs__item,
+.md-tabs__link {
+  flex-shrink: 0;
+}
+
+.oc-bento-head,
+.oc-hero__cta-row,
+.oc-closing-actions,
+.oc-member-top {
+  min-width: 0;
+}
+
+.oc-bento-badge,
+.oc-hero__kicker {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 76.25em) {
+  .md-header__topic {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .md-header__title .md-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .md-sidebar--primary,
+  .md-sidebar--primary[hidden] {
+    display: block !important;
+    visibility: visible !important;
+    z-index: 40;
+    width: min(19rem, calc(100vw - 3.5rem));
+    background-color: var(--md-default-bg-color);
+    color: var(--md-default-fg-color);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.32s;
+  }
+
+  [dir="ltr"] .md-sidebar--primary {
+    left: calc(-1 * min(19rem, 100vw - 3.5rem));
+    transform: translate3d(0, 0, 0);
+  }
+
+  [dir="ltr"] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translate3d(min(19rem, calc(100vw - 3.5rem)), 0, 0);
+    box-shadow: var(--md-shadow-z3);
+  }
+
+  .md-sidebar--primary .md-nav__link,
+  .md-sidebar--primary .md-nav__item {
+    color: var(--md-default-fg-color);
+  }
+
+  .md-sidebar--primary .md-nav__title[for="__drawer"] {
+    color: var(--md-primary-bg-color);
+    background-color: var(--md-primary-fg-color);
+  }
+}
+
+@media screen and (min-width: 48em) and (max-width: 76.25em) {
+  .oc-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oc-bento-card--wide {
+    grid-column: span 2;
+  }
+
+  .oc-team-cards,
+  .oc-feature-grid,
+  .oc-closing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oc-team-cards > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .oc-spotlight-row {
+    gap: 2rem;
+  }
+}
+
+@media screen and (max-width: 47.99em) {
+  .md-typeset {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .md-typeset h1 {
+    font-size: 1.45rem;
+    overflow-wrap: anywhere;
+  }
+
+  .md-typeset h2 {
+    font-size: 1.15rem;
+    margin-top: 1.8rem;
+  }
+
+  .oc-band {
+    padding: 2.6rem 0;
+  }
+
+  .oc-band--dark {
+    padding-top: 3.2rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .oc-band--closing {
+    padding-top: 2.4rem;
+  }
+
+  .oc-band .md-grid,
+  .oc-hero__teaser,
+  .oc-hero__teaser--centered {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .oc-band__header h2,
+  .oc-spotlight-text h2,
+  .oc-closing-lead h2,
+  .oc-hero__teaser h1 {
+    font-size: 1.35rem;
+  }
+
+  .oc-hero__inner {
+    bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.8rem));
+  }
+
+  .oc-hero__teaser {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+  }
+
+  .oc-hero__teaser p {
+    font-size: 0.9rem;
+  }
+
+  .oc-hero__cta-row,
+  .oc-hero__teaser .md-button {
+    width: 100%;
+    margin-right: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .oc-hero__teaser .md-button + .md-button {
+    margin-top: 0.45rem;
+  }
+
+  .oc-cloud {
+    width: 78vw;
+  }
+
+  .oc-parallax__group--hero {
+    height: 150vh;
+    height: 150dvh;
+  }
+
+  .oc-layer-foliage-mid,
+  .oc-layer-foliage-front {
+    height: 150vh;
+    height: 150dvh;
+  }
+
+  .oc-bento-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .oc-bento-layers {
+    gap: 0.35rem;
+  }
+
+  .oc-repo-grid,
+  .oc-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-closing-links a {
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+  }
+
+  .oc-back-top {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .md-footer-meta__inner {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
+
+@media screen and (max-width: 22.5em) {
+  .oc-hero__teaser h1,
+  .oc-band__header h2 {
+    font-size: 1.2rem;
+  }
+
+  .oc-hero__teaser p {
+    font-size: 0.84rem;
+  }
+
+  .oc-member-top img {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+@media screen and (max-height: 34rem) and (orientation: landscape) {
+  .oc-parallax__group--hero {
+    height: 180vh;
+    height: 180dvh;
+  }
+
+  .oc-hero__teaser h1 {
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .oc-hero__teaser p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.55rem;
+  }
+
+  .oc-hero__inner {
+    bottom: 0.7rem;
+  }
+
+  .oc-hero__teaser .md-button {
+    width: auto;
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+}
+
+@media screen and (min-width: 100em) {
+  .md-grid {
+    max-width: 76rem;
+  }
+
+  .oc-hero__teaser h1 {
+    font-size: 2.15rem;
+  }
+
+  .oc-hero__teaser p,
+  .md-typeset {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-parallax {
+    scroll-behavior: auto;
+  }
+
+  .md-sidebar--primary {
+    transition: none !important;
+  }
+
+  .oc-reveal,
+  .oc-repo-card,
+  .oc-member-card,
+  .oc-bento-card,
+  .oc-back-top {
+    transition: none;
+  }
+}
