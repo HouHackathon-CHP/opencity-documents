@@ -97,3 +97,34 @@ opencity-backend/
 | **Wards** | <span class="oc-method oc-get">GET</span> `/wards`, `/wards/{id}` | Public | 126 Hanoi ward metadata & GeoJSON boundaries |
 | **Bus** | <span class="oc-method oc-get">GET</span> `/bus/routes`, `/bus/stops`, `/bus/find`, `/bus/walk-route` | Public | Bus directory & optimal route finder |
 | **Civic** | <span class="oc-method oc-get">GET</span> <span class="oc-method oc-post">POST</span> `/appointments`, `/administrative-feedback`, `/business-feedback` | Authenticated | Appointments & civic/business feedback |
+
+## 4. Read the API by file, not from memory
+
+Each row above is one job. Each job lives in one file under `app/api/routes/`. If Swagger and this page disagree, **trust the file and the running Swagger**, then fix this page.
+
+| File | The question a person is asking |
+| --- | --- |
+| `reports.py` | "I just sent this. Who has it, and is it late?" |
+| `bulletins.py` | "What did the ward announce today?" |
+| `hotlines.py` | "Who do I call?" |
+| `air_quality.py` | "How is the air here?" |
+| `bus_search.py` | "Which bus, and how far is the walk to the stop?" |
+| `parking.py` | "Can I park nearby?" |
+| `ward.py` | "Which ward am I standing in?" |
+| `facilities.py` | "Where are the nearest school and clinic?" |
+| `tourism.py` | "What is worth a stop nearby?" |
+| `appointments.py` | "Can I book time with an officer?" |
+| `administrative_feedback.py` | "This procedure was hard to finish." |
+| `business_feedback.py` | "My business needs to petition." |
+| `surveys.py` | "How do I answer this form?" |
+| `community.py` | "What did the neighborhood group post?" |
+| `social_feedback.py` | "What are people discussing?" |
+| `notifications.py` | "Is there new mail for me?" |
+| `admin.py` | "I am an admin. What can I change?" |
+| `digital_ward.py` | "Where do the ward records live?" |
+| `communications.py` | "Which channel publishes outward?" |
+| `system.py` | "Is the backend still up?" |
+
+The backend does not open a port for the browser. It only hears calls the gateway has already checked. When trying an API by hand, call `http://localhost:8000/api/opencity/...`. Do not call the container's private port.
+
+How the five repositories split the work: [Read the system, simply](../guide/plain-language.md).

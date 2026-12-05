@@ -89,6 +89,7 @@ markdown_extensions:
 nav:
   - Tổng quan: index.md
   - Bắt đầu nhanh:
+      - Đọc hệ thống dễ hiểu: guide/plain-language.md
       - Khởi chạy Local Stack: getting-started/local-setup.md
   - Kiến trúc & Bảo mật:
       - Kiến trúc 3 tầng & AI: architecture/overview.md

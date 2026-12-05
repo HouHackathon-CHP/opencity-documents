@@ -97,3 +97,34 @@ opencity-backend/
 | **Xã/Phường** | <span class="oc-method oc-get">GET</span> `/wards`, `/wards/{id}` | Công khai | Danh sách & GeoJSON ranh giới 126 xã/phường |
 | **Xe buýt** | <span class="oc-method oc-get">GET</span> `/bus/routes`, `/bus/stops`, `/bus/find`, `/bus/walk-route` | Công khai | Tra cứu tuyến buýt & tìm lộ trình tối ưu |
 | **Hành chính** | <span class="oc-method oc-get">GET</span> <span class="oc-method oc-post">POST</span> `/appointments`, `/administrative-feedback`, `/business-feedback` | Đã đăng nhập | Đặt lịch hẹn & gửi phản ánh TTHC / doanh nghiệp |
+
+## 4. Đọc API theo file, không theo trí nhớ
+
+Mỗi dòng trên là một việc. Mỗi việc nằm trong một file `app/api/routes/`. Khi Swagger và trang này lệch nhau, **tin file và Swagger đang chạy**, rồi sửa trang này.
+
+| File | Câu người dùng đang hỏi |
+| --- | --- |
+| `reports.py` | "Tôi vừa gửi, ai nhận, đến hạn chưa?" |
+| `bulletins.py` | "Hôm nay phường báo gì?" |
+| `hotlines.py` | "Gọi ai?" |
+| `air_quality.py` | "Không khí chỗ này thế nào?" |
+| `bus_search.py` | "Đi buýt nào, đi bộ bao xa tới trạm?" |
+| `parking.py` | "Đỗ gần đây được không?" |
+| `ward.py` | "Tôi đang đứng ở xã/phường nào?" |
+| `facilities.py` | "Trường và bệnh viện gần đây?" |
+| `tourism.py` | "Gần đây có điểm nào đáng ghé?" |
+| `appointments.py` | "Tôi đặt được lịch gặp cán bộ không?" |
+| `administrative_feedback.py` | "Thủ tục này làm khó quá." |
+| `business_feedback.py` | "Doanh nghiệp tôi cần kiến nghị." |
+| `surveys.py` | "Phiếu hỏi này trả lời thế nào?" |
+| `community.py` | "Nhóm tổ dân phố đăng gì?" |
+| `social_feedback.py` | "Mọi người đang bàn việc gì?" |
+| `notifications.py` | "Có thư mới cho tôi không?" |
+| `admin.py` | "Tôi là quản trị, tôi sửa được gì?" |
+| `digital_ward.py` | "Hồ sơ xã/phường nằm ở đâu?" |
+| `communications.py` | "Kênh thông báo ra ngoài là gì?" |
+| `system.py` | "Backend còn sống không?" |
+
+Backend không mở cổng cho trình duyệt. Nó chỉ nghe lời Gateway đã kiểm tra thẻ. Vì vậy khi thử API bằng tay, hãy gọi `http://localhost:8000/api/opencity/...`, đừng gọi thẳng cổng nội bộ của container.
+
+Cách năm kho mã chia việc: [Đọc hệ thống dễ hiểu](../guide/plain-language.md).

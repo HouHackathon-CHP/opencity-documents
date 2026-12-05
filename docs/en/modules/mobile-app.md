@@ -75,3 +75,21 @@ OPENCITY_ISSUER_URL=http://10.0.2.2:8081/realms/dxos
 
 !!! warning "Note for `release` builds"
     `release` builds strictly block cleartext HTTP traffic; configure a public HTTPS domain and matching OIDC redirect URIs in Keycloak before production release.
+
+## 5. What the phone does in someone's hand
+
+The five items along the bottom: **Explore**, **Reports**, **News**, **Map**, **Account**.
+
+| Item | What the person does | Main file |
+| --- | --- | --- |
+| Explore | Open air, buses, parking, tourism, schools, clinics, wards, appointments, surveys, groups, hotlines | `AirQualityScreen`, `BusNetworkScreen`, `ParkingScreen`, `TourismScreen`, `EducationScreen`, `HealthcareScreen`, `DigitalWardScreen`, `AppointmentsScreen`, `CommunityGroupsScreen`, `HotlinesScreen` |
+| Reports | Write, photograph, speak, or keep a draft when the network drops | `NewReportScreen`, `SocialFeedbackScreen`, `AdministrativeFeedbackScreen`, `BusinessFeedbackScreen` |
+| News | Read bulletins and the inbox | `NotificationsScreen` and the news screen |
+| Map | Type an origin and a destination, pick a suggestion under the field you are typing in, or drop a pin and drag the map. Once a route exists, the camera frames the line between the two points. Buildings extrude in 3D when you zoom in | `MapScreen`, `GreenRouteScreen` |
+| Account | Sign in with Keycloak and see your own roles | the account screen in `Screens.kt` |
+
+The two origin and destination fields belong to the map work on the directions feature branch. `dev` may not include that part yet. After it is merged, the behavior above is what a person sees.
+
+The app does not decide which unit handles a report. It sends text, a photo, and coordinates. The backend and the AI suggest, and an officer assigns.
+
+[Read the system, simply](../guide/plain-language.md) continues the path after the app has sent the request.

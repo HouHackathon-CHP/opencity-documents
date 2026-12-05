@@ -106,3 +106,18 @@ stateDiagram-v2
 ```
 
 Every transition writes an immutable audit record to PostgreSQL (`dxos_workflow`) capturing actor, timestamp, and notes.
+
+## 5. Read the core like you are asking for directions
+
+| You are stuck | Look at |
+| --- | --- |
+| Sign-in works on the web but the app has the wrong address | Keycloak, realm `dxos`, port `8081`. The web must be `localhost:3000`. A debug app must reverse `8081` |
+| The API returns 401 | The JWT is missing or expired. Looking at public data needs no token. Sending does |
+| The API returns 403 even after sign-in | The role is wrong, or the call skipped the gateway and has no `X-Internal-Secret` |
+| A report photo does not show | SeaweedFS, bucket `dxos-objects`. The file lives in the object store. The record only keeps the path |
+| An officer cannot see a case | The workflow and `unit_id`. A unit that was not assigned cannot read it |
+| You want another service on the same port 8000 | Add a key in `EXTRA_UPSTREAMS`, then call only `/api/<key>/...` |
+
+The core does not know what a power pole or a bus is. It knows people, files, and status. The city-specific part lives in the backend.
+
+[Read the system, simply](../guide/plain-language.md) puts this core in its place among the five repositories.

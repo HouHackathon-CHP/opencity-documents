@@ -17,6 +17,7 @@
 {% set en_titles = {
   'Tổng quan': 'Overview',
   'Bắt đầu nhanh': 'Quick Start',
+  'Đọc hệ thống dễ hiểu': 'Read the system, simply',
   'Kiến trúc & Bảo mật': 'Architecture & Security',
   'Các Phân hệ OpenCity': 'OpenCity Modules',
   'Vận hành & Cộng đồng': 'Operations & Community'
@@ -41,7 +42,7 @@
   {% if is_en %}
     {% if ref.title == 'Tổng quan' and page.url == 'en/' %}
       {% set en_active = true %}
-    {% elif ref.title == 'Bắt đầu nhanh' and page.url.startswith('en/getting-started/') %}
+    {% elif ref.title == 'Bắt đầu nhanh' and (page.url.startswith('en/getting-started/') or page.url.startswith('en/guide/')) %}
       {% set en_active = true %}
     {% elif ref.title == 'Kiến trúc & Bảo mật' and (page.url.startswith('en/architecture/') or page.url.startswith('en/core/')) %}
       {% set en_active = true %}
