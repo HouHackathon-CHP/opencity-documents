@@ -75,3 +75,21 @@ OPENCITY_ISSUER_URL=http://10.0.2.2:8081/realms/dxos
 
 !!! warning "Lưu ý cho bản phát hành (`release`)"
     Bản `release` chặn hoàn toàn HTTP cleartext; trước khi phát hành chính thức cần cấu hình domain HTTPS công khai và redirect URI OIDC tương ứng trên Keycloak.
+
+## 5. Điện thoại làm gì khi người dân cầm máy
+
+Năm mục dưới cùng của app: **Khám phá**, **Phản ánh**, **Tin tức**, **Bản đồ**, **Tài khoản**.
+
+| Mục | Người dân làm gì | File chính |
+| --- | --- | --- |
+| Khám phá | Mở không khí, xe buýt, đỗ xe, du lịch, trường, bệnh viện, xã/phường, lịch hẹn, khảo sát, nhóm, đường dây nóng | `AirQualityScreen`, `BusNetworkScreen`, `ParkingScreen`, `TourismScreen`, `EducationScreen`, `HealthcareScreen`, `DigitalWardScreen`, `AppointmentsScreen`, `CommunityGroupsScreen`, `HotlinesScreen` |
+| Phản ánh | Viết, chụp, nói, hoặc lưu nháp khi mất mạng | `NewReportScreen`, `SocialFeedbackScreen`, `AdministrativeFeedbackScreen`, `BusinessFeedbackScreen` |
+| Tin tức | Đọc bản tin và hộp thư | `NotificationsScreen` và màn tin |
+| Bản đồ | Gõ điểm đi và điểm đến, chọn gợi ý ngay dưới ô đang gõ, hoặc ghim rồi kéo bản đồ. Có đường thì camera căn vào đoạn nối hai điểm. Nhà được đùn 3D khi zoom gần | `MapScreen`, `GreenRouteScreen` |
+| Tài khoản | Đăng nhập Keycloak, xem quyền của mình | màn tài khoản trong `Screens.kt` |
+
+Hai ô điểm đi và điểm đến thuộc bản đồ đang phát triển trên nhánh tính năng chỉ đường. Nhánh `dev` có thể chưa gộp phần này. Khi đã gộp, hành vi trên là hành vi người dùng thấy.
+
+App không tự quyết đội nào xử lý phản ánh. Nó gửi chữ, ảnh và tọa độ. Backend và AI mới đưa ra gợi ý, cán bộ mới giao việc.
+
+[Đọc hệ thống dễ hiểu](../guide/plain-language.md) kể nốt đoạn đường sau khi app đã gửi.

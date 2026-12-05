@@ -101,6 +101,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -115,6 +116,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -150,7 +152,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";
