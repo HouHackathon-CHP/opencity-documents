@@ -58,20 +58,35 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 ```
 
 ### Step 2: Build & Run
-1. Open `opencity-mobile` in **Android Studio** (ensure **JDK 21** is selected).
-2. Click **Run** (or run `./gradlew.bat :app:installDebug`).
-3. Sign in with the sample citizen account `dxos-citizen` (password `DEMO_CITIZEN_PASSWORD` in `dxos-core/.env`).
+1. Install **Android Studio** with **JDK 21** (Temurin 21 or JBR 21). In Android Studio: **Settings → Build Tools → Gradle → Gradle JDK = 21**.
+2. Open the `opencity-mobile` folder. Android Studio creates `local.properties` with your machine's `sdk.dir`. That file is **not committed**.
+3. Do **not** put `org.gradle.java.home=C:\\Users\\...` in the repo `gradle.properties`. If your machine needs a private JDK path, put it in `%USERPROFILE%\.gradle\gradle.properties` (Windows) or `~/.gradle/gradle.properties` (macOS/Linux).
+4. Click **Run**, or run:
+   ```powershell
+   .\gradlew.bat :app:installDebug
+   ```
+   The APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
+5. Sign in with `dxos-citizen` (password `DEMO_CITIZEN_PASSWORD` in `dxos-core/.env`).
+
+Other people cloning the repo do **not** need your `gradle.properties`. The repo only keeps shared settings (`android.useAndroidX`, Gradle memory). Each machine picks its own JDK 21 and SDK.
 
 ---
 
 ## 4. Build Variants (`debug` vs `release`)
 
-By default, `debug` builds connect to `http://localhost:8081` and `http://127.0.0.1:8000`. Override endpoints via `local.properties` (untracked):
+By default, `debug` builds connect to `http://localhost:8081` (Keycloak) and `http://127.0.0.1:8000` (Gateway). Override them in `local.properties` (untracked). Names must match `app/build.gradle.kts`:
 
 ```properties
-OPENCITY_GATEWAY_URL=http://10.0.2.2:8000
-OPENCITY_ISSUER_URL=http://10.0.2.2:8081/realms/dxos
+# Local machine + emulator
+GATEWAY_URL=http://127.0.0.1:8000
+IDENTITY_URL=http://localhost:8081
+
+# Or the live server (HTTPS)
+# GATEWAY_URL=https://opencity.id.vn
+# IDENTITY_URL=https://opencity.id.vn/kc
 ```
+
+The app appends `/api/opencity/...` and `/realms/dxos/...` itself. Do not paste the full web login URL (`client_id=dxos-web&redirect_uri=...`) here. The app client is `dxos-mobile` with redirect `opencity://auth`.
 
 !!! warning "Note for `release` builds"
     `release` builds strictly block cleartext HTTP traffic; configure a public HTTPS domain and matching OIDC redirect URIs in Keycloak before production release.

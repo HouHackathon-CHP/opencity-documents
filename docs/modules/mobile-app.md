@@ -58,20 +58,35 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 ```
 
 ### Bước 2: Build & Chạy ứng dụng
-1. Mở thư mục `opencity-mobile` trong **Android Studio** (đảm bảo dùng **JDK 21**).
-2. Bấm **Run** (hoặc chạy lệnh `./gradlew.bat :app:installDebug`).
-3. Đăng nhập bằng tài khoản công dân mẫu `dxos-citizen` (mật khẩu `DEMO_CITIZEN_PASSWORD` trong `dxos-core/.env`).
+1. Cài **Android Studio** kèm **JDK 21** (Temurin 21 hoặc JBR 21). Trong Android Studio: **Settings → Build Tools → Gradle → Gradle JDK = 21**.
+2. Mở thư mục `opencity-mobile`. Android Studio tự tạo `local.properties` với `sdk.dir` của máy bạn. File này **không commit**.
+3. **Không** ghi `org.gradle.java.home=C:\\Users\\...` vào `gradle.properties` của repo. Nếu máy bạn cần chỉ JDK riêng, ghi vào `%USERPROFILE%\.gradle\gradle.properties` (Windows) hoặc `~/.gradle/gradle.properties` (macOS/Linux).
+4. Bấm **Run**, hoặc chạy:
+   ```powershell
+   .\gradlew.bat :app:installDebug
+   ```
+   APK tự build nằm ở `app/build/outputs/apk/debug/app-debug.apk`.
+5. Đăng nhập thử bằng `dxos-citizen` (mật khẩu `DEMO_CITIZEN_PASSWORD` trong `dxos-core/.env`).
+
+Người khác tải repo về **không cần** `gradle.properties` của bạn. Repo chỉ giữ cấu hình chung (`android.useAndroidX`, bộ nhớ Gradle). Mỗi máy tự chọn JDK 21 và SDK của mình.
 
 ---
 
 ## 4. Cấu hình Biến thể Build (`debug` vs `release`)
 
-Mặc định bản `debug` kết nối tới `http://localhost:8081` và `http://127.0.0.1:8000`. Có thể ghi đè endpoint qua file `local.properties` (không commit):
+Mặc định bản `debug` kết nối tới `http://localhost:8081` (Keycloak) và `http://127.0.0.1:8000` (Gateway). Ghi đè trong `local.properties` (không commit). Tên biến đúng với `app/build.gradle.kts`:
 
 ```properties
-OPENCITY_GATEWAY_URL=http://10.0.2.2:8000
-OPENCITY_ISSUER_URL=http://10.0.2.2:8081/realms/dxos
+# Máy local + emulator
+GATEWAY_URL=http://127.0.0.1:8000
+IDENTITY_URL=http://localhost:8081
+
+# Hoặc server đang chạy (HTTPS)
+# GATEWAY_URL=https://opencity.id.vn
+# IDENTITY_URL=https://opencity.id.vn/kc
 ```
+
+App tự ghép `/api/opencity/...` và `/realms/dxos/...`. Không dán nguyên URL đăng nhập của web (`client_id=dxos-web&redirect_uri=...`) vào đây. Client app là `dxos-mobile`, redirect `opencity://auth`.
 
 !!! warning "Lưu ý cho bản phát hành (`release`)"
     Bản `release` chặn hoàn toàn HTTP cleartext; trước khi phát hành chính thức cần cấu hình domain HTTPS công khai và redirect URI OIDC tương ứng trên Keycloak.

@@ -23,8 +23,9 @@ theme:
   name: material
   custom_dir: overrides
   language: vi
+  logo: assets/images/logo.svg
+  favicon: assets/images/favicon.png
   icon:
-    logo: material/city-variant-outline
     repo: fontawesome/brands/github
   font:
     text: Roboto
