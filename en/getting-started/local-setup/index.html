@@ -97,8 +97,7 @@
   <nav class="md-header__inner md-grid" aria-label="Đầu trang">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -302,7 +301,7 @@
         
       
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../../guide/plain-language/" class="md-tabs__link">
           
   
   
@@ -438,8 +437,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     OpenCity & DX-OS Documentation
@@ -497,6 +495,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -549,6 +551,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../guide/plain-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../getting-started/local-setup/" class="md-nav__link">
         
   
@@ -557,6 +587,34 @@
     
   
     Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
   
 
     
@@ -832,7 +890,7 @@
   <span class="md-ellipsis">
     
   
-    Dịch vụ AI (PhoBERT & ASR)
+    Dịch vụ AI (E5 & PhoWhisper)
   
 
     
@@ -1087,6 +1145,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Start the Backend Stack (Docker Compose)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-verify-the-stack-is-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Verify the stack is ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1182,6 +1257,17 @@
 
 <h1 id="local-stack-setup">Local Stack Setup<a class="headerlink" href="#local-stack-setup" title="Permanent link">&para;</a></h1>
 <p>Step-by-step guide to running the complete ecosystem — <strong>DX-OS Core</strong>, <strong>OpenCity Backend</strong>, <strong>OpenCity AI</strong>, <strong>OpenCity Frontend</strong>, and <strong>OpenCity Mobile</strong> — on your local machine.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Summary: 6 steps (about 15–25 minutes; the first run downloads Docker images)</p>
+<ol>
+<li>Install Docker, Python 3.10+, Node.js 20+ (and Android Studio for the app) → section 1.</li>
+<li>Create <code>dxos-core/.env</code> from the template → section 2.</li>
+<li><code>docker compose ... up --build -d</code>, then run the two bootstrap scripts → section 3.</li>
+<li><strong>Verify the stack</strong> with the checklist → section 3.1.</li>
+<li><code>npm ci &amp;&amp; npm run dev</code> for the Web Portal → section 5.</li>
+<li>(Optional) <code>adb reverse</code>, then Run the Android app → section 6.</li>
+</ol>
+</div>
 <hr />
 <h2 id="1-system-requirements">1. System Requirements<a class="headerlink" href="#1-system-requirements" title="Permanent link">&para;</a></h2>
 <table>
@@ -1276,28 +1362,87 @@
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c"># 3. (Optional) Seed 5 sample SLA report records on the Hanoi map</span>
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_dashboard_demo</span><span class="p">.</span><span class="n">py</span>
 </code></pre></div>
+<h3 id="31-verify-the-stack-is-ready">3.1. Verify the stack is ready<a class="headerlink" href="#31-verify-the-stack-is-ready" title="Permanent link">&para;</a></h3>
+<p>Run <code>docker compose ... ps</code>. A correct result lists <strong>8 services</strong>, all <code>Up</code> (<code>postgres</code> also shows <code>(healthy)</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>NAME                           SERVICE            STATUS                 PORTS
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>dxos-core-data-1               data               Up
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000-&gt;8000/tcp
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>dxos-core-identity-1           identity           Up                     0.0.0.0:8081-&gt;8080/tcp
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>dxos-core-object-store-1       object-store       Up
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>dxos-core-opencity-ai-1        opencity-ai        Up
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>dxos-core-opencity-backend-1   opencity-backend   Up
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>dxos-core-postgres-1           postgres           Up (healthy)
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>dxos-core-workflow-1           workflow           Up
+</code></pre></div>
+<p>Then try these. The last column is the expected result:</p>
+<table>
+<thead>
+<tr>
+<th>Open / run</th>
+<th>Expected</th>
+<th>If different</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curl http://localhost:8000/health</code></td>
+<td><code>{"status":"ok","service":"gateway"}</code></td>
+<td>Gateway is down: <code>docker compose logs gateway</code></td>
+</tr>
+<tr>
+<td><code>curl http://localhost:8081/realms/dxos/.well-known/openid-configuration</code></td>
+<td>OIDC JSON, HTTP <code>200</code></td>
+<td>Keycloak is still starting (1–2 minutes on first run); wait and retry</td>
+</tr>
+<tr>
+<td>Open <code>http://localhost:8000/api/opencity/docs</code> in a browser</td>
+<td>The Swagger page below</td>
+<td>See <em>503 opencity is unavailable</em> under Troubleshooting</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><img alt="OpenCity Domain API Swagger" src="../../../assets/screens/api-swagger.jpg" />
+  </p>
+<figcaption>The backend Swagger page. Use **Authorize** (top right) to paste an access token for endpoints that need sign-in.</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title"><code>401 Bearer token required</code> is normal</p>
+<p>Calling <code>GET /api/opencity/health</code> without a token returns <code>{"detail":"Bearer token required"}</code>. That is the Gateway protecting the API as designed, <strong>not an error</strong>.</p>
+</div>
 <hr />
 <h2 id="4-start-the-ai-service-opencity-ai-optional-standalone">4. Start the AI Service (<code>opencity-ai</code>) — Optional Standalone<a class="headerlink" href="#4-start-the-ai-service-opencity-ai-optional-standalone" title="Permanent link">&para;</a></h2>
 <p>When running via <code>compose.stack.yaml</code>, <code>opencity-ai</code> can attach to the internal Docker network or run standalone for local development:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-ai
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Or .venv\Scripts\activate on Windows</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--reload
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-ai
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Or .venv\Scripts\activate on Windows</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--reload
 </code></pre></div>
 <hr />
 <h2 id="5-start-the-web-portal-opencity-frontend">5. Start the Web Portal (<code>opencity-frontend</code>)<a class="headerlink" href="#5-start-the-web-portal-opencity-frontend" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">opencity-frontend</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">npm</span> <span class="n">ci</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">catalog</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">licenses</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">opencity-frontend</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">npm</span> <span class="n">ci</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">catalog</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">licenses</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
 </code></pre></div>
 <p>Access the local endpoints:
 - <strong>Web Portal:</strong> <code>http://localhost:3000</code> (Official production portal at <a href="https://opencity.id.vn/">https://opencity.id.vn/</a>)
 - <strong>API Gateway &amp; Swagger Docs:</strong> <code>http://localhost:8000/api/opencity/docs</code>
 - <strong>Keycloak Admin Console:</strong> <code>http://localhost:8081</code></p>
+<figure>
+<p><img alt="Web Portal running locally" src="../../../assets/screens/web-dashboard.jpg" />
+  </p>
+<figcaption>The Web Portal at `localhost:3000`. If you see this, the frontend and backend are connected.</figcaption>
+</figure>
+<p>Click <strong>Đăng nhập</strong> (Sign in, top right) to reach Keycloak, then use an account from <a href="#7-17-test-accounts-by-role">section 7</a>:</p>
+<figure>
+<p><img alt="DX-OS sign-in page" src="../../../assets/screens/keycloak-login.jpg" />
+  </p>
+<figcaption>The DX-OS sign-in page. No account yet? Click **Register**.</figcaption>
+</figure>
 <div class="admonition warning">
 <p class="admonition-title">OIDC Login Hostname Note</p>
 <p>Always access the portal via <code>http://localhost:3000</code> (do not use <code>127.0.0.1</code>) because <code>localhost:3000</code> is the registered origin in Keycloak <code>dxos-web</code> and Gateway <code>CORS_ORIGINS</code>.</p>
@@ -1305,9 +1450,9 @@
 <hr />
 <h2 id="6-connect-the-android-emulator-opencity-mobile">6. Connect the Android Emulator (<code>opencity-mobile</code>)<a class="headerlink" href="#6-connect-the-android-emulator-opencity-mobile" title="Permanent link">&para;</a></h2>
 <p>Forward host ports so the Android device or Emulator can reach Keycloak (<code>:8081</code>) and API Gateway (<code>:8000</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$adb</span> <span class="p">=</span> <span class="s2">"$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">$adb</span> <span class="p">=</span> <span class="s2">"$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span>
 </code></pre></div>
 <p>Then open <code>opencity-mobile</code> in Android Studio and click <strong>Run</strong> (or run <code>./gradlew.bat :app:installDebug</code>).</p>
 <hr />
@@ -1452,6 +1597,46 @@
 <li>On the first request to <code>GET /api/opencity/wards</code> or <code>GET /api/opencity/bus/stops</code>, the backend automatically seeds the data into SQLite.</li>
 </ul>
 </details>
+<details class="question">
+<summary>The page spins on "Đang tải dữ liệu đô thị…" forever</summary>
+<ul>
+<li>The first <code>npm run dev</code> load compiles many modules and can take 20–40 seconds. Wait, or use <code>npm run build &amp;&amp; npm run preview</code>.</li>
+<li>Open DevTools (F12) → <em>Network</em>. Red requests to <code>localhost:8000</code> or <code>localhost:8081</code> mean the stack is not ready; recheck section 3.1.</li>
+</ul>
+</details>
+<details class="question">
+<summary>Keycloak says <code>Invalid parameter: redirect_uri</code></summary>
+<ul>
+<li>You opened the web app on an origin other than <code>http://localhost:3000</code> (for example port 4173 from <code>vite preview</code>, or <code>127.0.0.1</code>). The <code>dxos-web</code> client only accepts registered redirects.</li>
+<li>Re-run <code>python ..\dxos-core\scripts\smoke.py</code>, or add the origin under <em>Valid redirect URIs</em> of client <code>dxos-web</code> in Keycloak Admin (<code>http://localhost:8081</code>).</li>
+</ul>
+</details>
+<details class="question">
+<summary>The Android app cannot connect, or sign-in loops</summary>
+<ul>
+<li>Re-run <code>adb reverse tcp:8081 tcp:8081</code> and <code>adb reverse tcp:8000 tcp:8000</code>. Both must be repeated after every emulator restart.</li>
+<li>Check <code>GATEWAY_URL</code> and <code>IDENTITY_URL</code> in <code>local.properties</code> (see <a href="../../modules/mobile-app/">Android app</a>).</li>
+</ul>
+</details>
+<details class="question">
+<summary>Gradle fails with only <code>What went wrong: 25.0.2</code></summary>
+<p>Gradle <code>8.11.1</code> cannot run on JDK 25. Point <code>JAVA_HOME</code> to JDK 21 for that session:
+<code>$env:JAVA_HOME = "C:\Users\&lt;you&gt;\.jdks\jbr-21.0.11"</code> then <code>.\gradlew.bat assembleDebug</code>.</p>
+</details>
+<details class="question">
+<summary>The map does not zoom to my location</summary>
+<ul>
+<li>Browsers only allow geolocation on <code>https://</code> or <code>localhost</code>; allow the permission prompt.</li>
+<li>Desktops have no GPS; wifi positioning can be tens to hundreds of metres off. Try a phone, or Chrome DevTools → <em>More tools → Sensors → Location</em>.</li>
+</ul>
+</details>
+<details class="question">
+<summary>Port 3000, 8000 or 8081 is already in use</summary>
+<ul>
+<li>Windows: <code>netstat -ano | findstr :3000</code>, then <code>taskkill /PID &lt;pid&gt; /F</code>.</li>
+<li>Linux/macOS: <code>lsof -i :3000</code>, then <code>kill &lt;pid&gt;</code>.</li>
+</ul>
+</details>
 
 
 
@@ -1550,6 +1735,8 @@
 
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
+        <script src="../../../javascripts/zoom.js"></script>
+      
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
     
@@ -1637,6 +1824,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -1651,6 +1839,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -1658,7 +1847,7 @@
         "Lõi DX-OS Core": "DX-OS Core",
         "Các Phân hệ OpenCity": "OpenCity Modules",
         "Backend Domain API": "Backend Domain API",
-        "Dịch vụ AI (PhoBERT & ASR)": "AI Service (PhoBERT & ASR)",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
         "Web Portal (React 19)": "Web Portal (React 19)",
         "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
         "Vận hành & Cộng đồng": "Operations & Community",
@@ -1686,7 +1875,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";

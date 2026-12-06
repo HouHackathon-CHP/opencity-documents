@@ -97,8 +97,7 @@
   <nav class="md-header__inner md-grid" aria-label="Đầu trang">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -298,7 +297,7 @@
         
       
       <li class="md-tabs__item">
-        <a href="../../getting-started/local-setup/" class="md-tabs__link">
+        <a href="../../guide/plain-language/" class="md-tabs__link">
           
   
   
@@ -438,8 +437,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     OpenCity & DX-OS Documentation
@@ -497,6 +495,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -549,6 +551,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../guide/plain-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../getting-started/local-setup/" class="md-nav__link">
         
   
@@ -557,6 +587,34 @@
     
   
     Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
   
 
     
@@ -832,7 +890,7 @@
   <span class="md-ellipsis">
     
   
-    Dịch vụ AI (PhoBERT & ASR)
+    Dịch vụ AI (E5 & PhoWhisper)
   
 
     
@@ -1128,6 +1186,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-what-the-phone-does-in-someones-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What the phone does in someone's hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Screenshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Screenshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#map-directions-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map directions behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1227,19 +1324,118 @@
 </code></pre></div>
 <h3 id="step-2-build-run">Step 2: Build &amp; Run<a class="headerlink" href="#step-2-build-run" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Open <code>opencity-mobile</code> in <strong>Android Studio</strong> (ensure <strong>JDK 21</strong> is selected).</li>
-<li>Click <strong>Run</strong> (or run <code>./gradlew.bat :app:installDebug</code>).</li>
-<li>Sign in with the sample citizen account <code>dxos-citizen</code> (password <code>DEMO_CITIZEN_PASSWORD</code> in <code>dxos-core/.env</code>).</li>
+<li>Install <strong>Android Studio</strong> with <strong>JDK 21</strong> (Temurin 21 or JBR 21). In Android Studio: <strong>Settings → Build Tools → Gradle → Gradle JDK = 21</strong>.</li>
+<li>Open the <code>opencity-mobile</code> folder. Android Studio creates <code>local.properties</code> with your machine's <code>sdk.dir</code>. That file is <strong>not committed</strong>.</li>
+<li>Do <strong>not</strong> put <code>org.gradle.java.home=C:\\Users\\...</code> in the repo <code>gradle.properties</code>. If your machine needs a private JDK path, put it in <code>%USERPROFILE%\.gradle\gradle.properties</code> (Windows) or <code>~/.gradle/gradle.properties</code> (macOS/Linux).</li>
+<li>Click <strong>Run</strong>, or run:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">.\</span><span class="n">gradlew</span><span class="p">.</span><span class="n">bat</span> <span class="p">:</span><span class="n">app</span><span class="p">:</span><span class="n">installDebug</span>
+</code></pre></div>
+   The APK lands at <code>app/build/outputs/apk/debug/app-debug.apk</code>.</li>
+<li>Sign in with <code>dxos-citizen</code> (password <code>DEMO_CITIZEN_PASSWORD</code> in <code>dxos-core/.env</code>).</li>
 </ol>
+<p>Other people cloning the repo do <strong>not</strong> need your <code>gradle.properties</code>. The repo only keeps shared settings (<code>android.useAndroidX</code>, Gradle memory). Each machine picks its own JDK 21 and SDK.</p>
 <hr />
 <h2 id="4-build-variants-debug-vs-release">4. Build Variants (<code>debug</code> vs <code>release</code>)<a class="headerlink" href="#4-build-variants-debug-vs-release" title="Permanent link">&para;</a></h2>
-<p>By default, <code>debug</code> builds connect to <code>http://localhost:8081</code> and <code>http://127.0.0.1:8000</code>. Override endpoints via <code>local.properties</code> (untracked):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">OPENCITY_GATEWAY_URL</span><span class="o">=</span><span class="s">http://10.0.2.2:8000</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OPENCITY_ISSUER_URL</span><span class="o">=</span><span class="s">http://10.0.2.2:8081/realms/dxos</span>
+<p>By default, <code>debug</code> builds connect to <code>http://localhost:8081</code> (Keycloak) and <code>http://127.0.0.1:8000</code> (Gateway). Override them in <code>local.properties</code> (untracked). Names must match <code>app/build.gradle.kts</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Local machine + emulator</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">GATEWAY_URL</span><span class="o">=</span><span class="s">http://127.0.0.1:8000</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">IDENTITY_URL</span><span class="o">=</span><span class="s">http://localhost:8081</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Or the live server (HTTPS)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># GATEWAY_URL=https://opencity.id.vn</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># IDENTITY_URL=https://opencity.id.vn/kc</span>
 </code></pre></div>
+<p>The app appends <code>/api/opencity/...</code> and <code>/realms/dxos/...</code> itself. Do not paste the full web login URL (<code>client_id=dxos-web&amp;redirect_uri=...</code>) here. The app client is <code>dxos-mobile</code> with redirect <code>opencity://auth</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Note for <code>release</code> builds</p>
 <p><code>release</code> builds strictly block cleartext HTTP traffic; configure a public HTTPS domain and matching OIDC redirect URIs in Keycloak before production release.</p>
+</div>
+<h2 id="5-what-the-phone-does-in-someones-hand">5. What the phone does in someone's hand<a class="headerlink" href="#5-what-the-phone-does-in-someones-hand" title="Permanent link">&para;</a></h2>
+<p>The five items along the bottom: <strong>Explore</strong>, <strong>Reports</strong>, <strong>News</strong>, <strong>Map</strong>, <strong>Account</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What the person does</th>
+<th>Main file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explore</td>
+<td>Open air, buses, parking, tourism, schools, clinics, wards, appointments, surveys, groups, hotlines</td>
+<td><code>AirQualityScreen</code>, <code>BusNetworkScreen</code>, <code>ParkingScreen</code>, <code>TourismScreen</code>, <code>EducationScreen</code>, <code>HealthcareScreen</code>, <code>DigitalWardScreen</code>, <code>AppointmentsScreen</code>, <code>CommunityGroupsScreen</code>, <code>HotlinesScreen</code></td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Write, photograph, speak, or keep a draft when the network drops</td>
+<td><code>NewReportScreen</code>, <code>SocialFeedbackScreen</code>, <code>AdministrativeFeedbackScreen</code>, <code>BusinessFeedbackScreen</code></td>
+</tr>
+<tr>
+<td>News</td>
+<td>Read bulletins and the inbox</td>
+<td><code>NotificationsScreen</code> and the news screen</td>
+</tr>
+<tr>
+<td>Map</td>
+<td>Type an origin and a destination, pick a suggestion under the field you are typing in, or drop a pin and drag the map. Once a route exists, the camera frames the line between the two points. Buildings extrude in 3D when you zoom in</td>
+<td><code>MapScreen</code>, <code>GreenRouteScreen</code></td>
+</tr>
+<tr>
+<td>Account</td>
+<td>Sign in with Keycloak and see your own roles</td>
+<td>the account screen in <code>Screens.kt</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two origin and destination fields belong to the map work on the directions feature branch. <code>dev</code> may not include that part yet. After it is merged, the behavior above is what a person sees.</p>
+<p>The app does not decide which unit handles a report. It sends text, a photo, and coordinates. The backend and the AI suggest, and an officer assigns.</p>
+<p><a href="../../guide/plain-language/">Read the system, simply</a> continues the path after the app has sent the request.</p>
+<h2 id="6-screenshots">6. Screenshots<a class="headerlink" href="#6-screenshots" title="Permanent link">&para;</a></h2>
+<p>Captured on a <strong>Pixel 6a</strong> emulator against the local stack. Per-screen walkthrough: <a href="../../guide/user-guide/#part-b-android-app">illustrated user guide</a>.</p>
+<div class="phone-grid">
+<figure>
+<p><img alt="Explore" src="../../../assets/screens/app-home.jpg" />
+  </p>
+<figcaption>Explore</figcaption>
+</figure>
+<figure>
+<p><img alt="Map" src="../../../assets/screens/app-map.jpg" />
+  </p>
+<figcaption>Map</figcaption>
+</figure>
+<figure>
+<p><img alt="Bus" src="../../../assets/screens/app-bus-pick.jpg" />
+  </p>
+<figcaption>Bus trip planner</figcaption>
+</figure>
+</div>
+<div class="phone-grid">
+<figure>
+<p><img alt="Healthcare" src="../../../assets/screens/app-healthcare.jpg" />
+  </p>
+<figcaption>Healthcare &amp; emergency</figcaption>
+</figure>
+<figure>
+<p><img alt="Detail" src="../../../assets/screens/app-facility-detail.jpg" />
+  </p>
+<figcaption>Facility detail</figcaption>
+</figure>
+<figure>
+<p><img alt="Route" src="../../../assets/screens/app-route.jpg" />
+  </p>
+<figcaption>Route</figcaption>
+</figure>
+</div>
+<h3 id="map-directions-behaviour">Map directions behaviour<a class="headerlink" href="#map-directions-behaviour" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mode order in the directions card is <strong>Bus</strong>, <strong>Walk</strong>, <strong>Drive</strong>; the default is bus.</li>
+<li>After you pick a destination, the camera <strong>zooms to the start point</strong> (your position) instead of fitting the whole route; use <code>+</code>/<code>−</code> or gestures to zoom out.</li>
+<li>While a bus journey is shown, the zoom, locate and refresh buttons stay visible just above the journey card.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Build error <code>25.0.2</code></p>
+<p>Gradle 8.11.1 cannot run on JDK 25. Set <code>JAVA_HOME</code> to JDK 21 (see <a href="../../getting-started/local-setup/">Local Stack Setup</a>).</p>
 </div>
 
 
@@ -1339,6 +1535,8 @@
 
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
+        <script src="../../../javascripts/zoom.js"></script>
+      
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
     
@@ -1426,6 +1624,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -1440,6 +1639,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -1447,7 +1647,7 @@
         "Lõi DX-OS Core": "DX-OS Core",
         "Các Phân hệ OpenCity": "OpenCity Modules",
         "Backend Domain API": "Backend Domain API",
-        "Dịch vụ AI (PhoBERT & ASR)": "AI Service (PhoBERT & ASR)",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
         "Web Portal (React 19)": "Web Portal (React 19)",
         "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
         "Vận hành & Cộng đồng": "Operations & Community",
@@ -1475,7 +1675,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";

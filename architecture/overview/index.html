@@ -14,7 +14,7 @@
         <link rel="canonical" href="https://houhackathon-chp.github.io/opencity-documents/architecture/overview/">
       
       
-        <link rel="prev" href="../../getting-started/local-setup/">
+        <link rel="prev" href="../../guide/user-guide/">
       
       
         <link rel="next" href="../auth-rbac/">
@@ -101,8 +101,7 @@
   <nav class="md-header__inner md-grid" aria-label="Đầu trang">
     <a href="../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -294,7 +293,7 @@
       
       
       <li class="md-tabs__item">
-        <a href="../../getting-started/local-setup/" class="md-tabs__link">
+        <a href="../../guide/plain-language/" class="md-tabs__link">
           
   
   
@@ -420,8 +419,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../assets/images/logo.svg" alt="logo">
 
     </a>
     OpenCity & DX-OS Documentation
@@ -479,6 +477,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -531,6 +533,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/plain-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../getting-started/local-setup/" class="md-nav__link">
         
   
@@ -539,6 +569,34 @@
     
   
     Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
   
 
     
@@ -949,7 +1007,7 @@
   <span class="md-ellipsis">
     
   
-    Dịch vụ AI (PhoBERT & ASR)
+    Dịch vụ AI (E5 & PhoWhisper)
   
 
     
@@ -1316,7 +1374,7 @@
 
     subgraph Domain["Lớp 2 — Nghiệp vụ Đô thị &amp; AI (Chỉ chạy mạng nội bộ)"]
         API["opencity-backend\nFastAPI + SQLite + WAQI / OSM"]
-        AI["opencity-ai\nPhoBERT Multi-Task + Wav2Vec2 ASR"]
+        AI["opencity-ai\nE5 + PhoWhisper ASR + VieNeu TTS"]
     end
 
     subgraph Core["Lớp 1 — Dịch vụ Lõi Nội bộ (Chỉ chạy mạng nội bộ)"]
@@ -1425,7 +1483,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Chân trang" >
         
           
-          <a href="../../getting-started/local-setup/" class="md-footer__link md-footer__link--prev" aria-label="Trước: Khởi chạy Local Stack">
+          <a href="../../guide/user-guide/" class="md-footer__link md-footer__link--prev" aria-label="Trước: Hướng dẫn sử dụng">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1435,7 +1493,7 @@
                 Trước
               </span>
               <div class="md-ellipsis">
-                Khởi chạy Local Stack
+                Hướng dẫn sử dụng
               </div>
             </div>
           </a>
@@ -1524,6 +1582,8 @@
 
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
+        <script src="../../javascripts/zoom.js"></script>
+      
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
     
@@ -1611,6 +1671,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -1625,6 +1686,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -1632,7 +1694,7 @@
         "Lõi DX-OS Core": "DX-OS Core",
         "Các Phân hệ OpenCity": "OpenCity Modules",
         "Backend Domain API": "Backend Domain API",
-        "Dịch vụ AI (PhoBERT & ASR)": "AI Service (PhoBERT & ASR)",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
         "Web Portal (React 19)": "Web Portal (React 19)",
         "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
         "Vận hành & Cộng đồng": "Operations & Community",
@@ -1660,7 +1722,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";

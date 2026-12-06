@@ -97,8 +97,7 @@
   <nav class="md-header__inner md-grid" aria-label="Đầu trang">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -298,7 +297,7 @@
         
       
       <li class="md-tabs__item">
-        <a href="../../getting-started/local-setup/" class="md-tabs__link">
+        <a href="../../guide/plain-language/" class="md-tabs__link">
           
   
   
@@ -438,8 +437,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     OpenCity & DX-OS Documentation
@@ -497,6 +495,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -549,6 +551,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../guide/plain-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../getting-started/local-setup/" class="md-nav__link">
         
   
@@ -557,6 +587,34 @@
     
   
     Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
   
 
     
@@ -832,7 +890,7 @@
   <span class="md-ellipsis">
     
   
-    Dịch vụ AI (PhoBERT & ASR)
+    Dịch vụ AI (E5 & PhoWhisper)
   
 
     
@@ -1128,6 +1186,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-read-each-screen-by-the-job-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Read each screen by the job it does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Screenshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Screenshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-page-directions-directionspanel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-page directions (DirectionsPanel)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1262,6 +1359,117 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>npm<span class="w"> </span>run<span class="w"> </span>check:licenses<span class="w">   </span><span class="c1"># Audit all npm package licenses</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">            </span><span class="c1"># TypeScript check &amp; production bundle (dist/)</span>
 </code></pre></div>
+<h2 id="5-read-each-screen-by-the-job-it-does">5. Read each screen by the job it does<a class="headerlink" href="#5-read-each-screen-by-the-job-it-does" title="Permanent link">&para;</a></h2>
+<p>Each file in <code>src/pages/</code> is one counter. A resident never needs the file name. The person changing the code does.</p>
+<table>
+<thead>
+<tr>
+<th>The person wants to</th>
+<th>Open</th>
+<th>Sign-in?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find one of 60 services</td>
+<td><code>CatalogPage</code></td>
+<td>No. Favorites stay on the device</td>
+</tr>
+<tr>
+<td>See air, buses, parking, wards, tourism, schools, clinics</td>
+<td><code>AirQualityPage</code>, <code>BusSearchPage</code>, <code>ParkingPage</code>, <code>WardMapPage</code>, <code>TourismPage</code>, <code>EducationPage</code>, <code>HealthcarePage</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Read news or call a hotline</td>
+<td><code>BulletinsPage</code>, <code>HotlinesPage</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Send a report, including from the map</td>
+<td><code>ReportsPage</code>, <code>ReportsMapPage</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Book a meeting, answer a survey, comment on a procedure or a business issue</td>
+<td><code>AppointmentsPage</code>, <code>SurveysPage</code>, <code>AdministrativeFeedbackPage</code>, <code>BusinessFeedbackPage</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Open mail, groups, or community comments</td>
+<td><code>NotificationsPage</code>, <code>CommunityGroupsPage</code>, <code>SocialFeedbackPage</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Watch deadlines</td>
+<td><code>ReportsDashboardPage</code></td>
+<td>Dispatcher or admin</td>
+</tr>
+<tr>
+<td>Edit ward data, administer, or publish</td>
+<td><code>DigitalWardPage</code>, <code>AdminPage</code>, <code>CommunicationsPage</code></td>
+<td>The matching officer role</td>
+</tr>
+</tbody>
+</table>
+<p>The menu hides an item when the role is missing. That is only to keep the screen calm. Typing the URL directly is still refused by the gateway and the backend.</p>
+<p>The full path, from tapping send to an officer receiving the case, is in <a href="../../guide/plain-language/">Read the system, simply</a>.</p>
+<h2 id="6-screenshots">6. Screenshots<a class="headerlink" href="#6-screenshots" title="Permanent link">&para;</a></h2>
+<p>A step-by-step walkthrough is in the <a href="../../guide/user-guide/">illustrated user guide</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Urban Center dashboard</td>
+</tr>
+<tr>
+<td><code>/bus-search</code></td>
+<td>Bus route lookup, trip planner, stops</td>
+</tr>
+<tr>
+<td><code>/healthcare</code>, <code>/education</code>, <code>/tourism</code>, <code>/parking</code></td>
+<td>Lookups with in-map directions</td>
+</tr>
+<tr>
+<td><code>/air-quality</code></td>
+<td>VN-AQI air quality</td>
+</tr>
+<tr>
+<td><code>/ward-map</code></td>
+<td>126-ward map</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><img alt="Urban Center dashboard" src="../../../assets/screens/web-dashboard.jpg" />
+  </p>
+<figcaption>Route `/`: Urban Center dashboard.</figcaption>
+</figure>
+<figure>
+<p><img alt="Bus trip result" src="../../../assets/screens/web-bus-result.jpg" />
+  </p>
+<figcaption>Route `/bus-search?tab=find`: trip result; the walking leg is a dashed line that follows streets.</figcaption>
+</figure>
+<figure>
+<p><img alt="In-page directions" src="../../../assets/screens/web-directions.jpg" />
+  </p>
+<figcaption>Walking directions on the map of the healthcare page (`DirectionsPanel`).</figcaption>
+</figure>
+<h3 id="in-page-directions-directionspanel">In-page directions (<code>DirectionsPanel</code>)<a class="headerlink" href="#in-page-directions-directionspanel" title="Permanent link">&para;</a></h3>
+<p><code>src/components/DirectionsPanel.tsx</code> is shared by the healthcare, education, tourism, parking and bus pages:</p>
+<ul>
+<li>Three buttons: <strong>Bus</strong> (first, emphasised), <strong>Walk</strong>, <strong>Drive</strong>. Bus opens <code>/bus-search?tab=find&amp;to_lat=…&amp;to_lng=…&amp;to_name=…</code>.</li>
+<li>Walking and driving routes come from <code>routing.openstreetmap.de</code> (<code>routed-foot</code>, <code>routed-car</code>); if the service fails, a straight line is drawn and labelled as an estimate.</li>
+<li>While you move, <code>watchUser()</code> follows your position. If you stray more than <strong>45 m</strong> from the route on 2 consecutive fixes (accuracy better than 80 m, at least 8 s since the last reroute), the route is recomputed from your current position.</li>
+<li>The heading arrow uses GPS heading while moving or the device compass when still. Desktops without a compass show a faint arrow for the camera direction.</li>
+<li>The <code>useLiveUser</code> hook (<code>src/lib/useLiveUser.ts</code>) shows the position dot and zooms to the user on the first fix on map pages.</li>
+</ul>
 
 
 
@@ -1360,6 +1568,8 @@
 
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
+        <script src="../../../javascripts/zoom.js"></script>
+      
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
     
@@ -1447,6 +1657,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -1461,6 +1672,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -1468,7 +1680,7 @@
         "Lõi DX-OS Core": "DX-OS Core",
         "Các Phân hệ OpenCity": "OpenCity Modules",
         "Backend Domain API": "Backend Domain API",
-        "Dịch vụ AI (PhoBERT & ASR)": "AI Service (PhoBERT & ASR)",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
         "Web Portal (React 19)": "Web Portal (React 19)",
         "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
         "Vận hành & Cộng đồng": "Operations & Community",
@@ -1496,7 +1708,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";

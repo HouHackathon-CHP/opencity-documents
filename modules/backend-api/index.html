@@ -101,8 +101,7 @@
   <nav class="md-header__inner md-grid" aria-label="Đầu trang">
     <a href="../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -294,7 +293,7 @@
       
       
       <li class="md-tabs__item">
-        <a href="../../getting-started/local-setup/" class="md-tabs__link">
+        <a href="../../guide/plain-language/" class="md-tabs__link">
           
   
   
@@ -420,8 +419,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../assets/images/logo.svg" alt="logo">
 
     </a>
     OpenCity & DX-OS Documentation
@@ -479,6 +477,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -531,6 +533,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/plain-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../getting-started/local-setup/" class="md-nav__link">
         
   
@@ -539,6 +569,34 @@
     
   
     Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
   
 
     
@@ -876,6 +934,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#4-oc-api-theo-file-khong-theo-tri-nho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Đọc API theo file, không theo trí nhớ
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -899,7 +968,7 @@
   <span class="md-ellipsis">
     
   
-    Dịch vụ AI (PhoBERT & ASR)
+    Dịch vụ AI (E5 & PhoWhisper)
   
 
     
@@ -1156,6 +1225,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#4-oc-api-theo-file-khong-theo-tri-nho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Đọc API theo file, không theo trí nhớ
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1339,6 +1419,100 @@
 </tr>
 </tbody>
 </table>
+<h2 id="4-oc-api-theo-file-khong-theo-tri-nho">4. Đọc API theo file, không theo trí nhớ<a class="headerlink" href="#4-oc-api-theo-file-khong-theo-tri-nho" title="Permanent link">&para;</a></h2>
+<p>Mỗi dòng trên là một việc. Mỗi việc nằm trong một file <code>app/api/routes/</code>. Khi Swagger và trang này lệch nhau, <strong>tin file và Swagger đang chạy</strong>, rồi sửa trang này.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Câu người dùng đang hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reports.py</code></td>
+<td>"Tôi vừa gửi, ai nhận, đến hạn chưa?"</td>
+</tr>
+<tr>
+<td><code>bulletins.py</code></td>
+<td>"Hôm nay phường báo gì?"</td>
+</tr>
+<tr>
+<td><code>hotlines.py</code></td>
+<td>"Gọi ai?"</td>
+</tr>
+<tr>
+<td><code>air_quality.py</code></td>
+<td>"Không khí chỗ này thế nào?"</td>
+</tr>
+<tr>
+<td><code>bus_search.py</code></td>
+<td>"Đi buýt nào, đi bộ bao xa tới trạm?"</td>
+</tr>
+<tr>
+<td><code>parking.py</code></td>
+<td>"Đỗ gần đây được không?"</td>
+</tr>
+<tr>
+<td><code>ward.py</code></td>
+<td>"Tôi đang đứng ở xã/phường nào?"</td>
+</tr>
+<tr>
+<td><code>facilities.py</code></td>
+<td>"Trường và bệnh viện gần đây?"</td>
+</tr>
+<tr>
+<td><code>tourism.py</code></td>
+<td>"Gần đây có điểm nào đáng ghé?"</td>
+</tr>
+<tr>
+<td><code>appointments.py</code></td>
+<td>"Tôi đặt được lịch gặp cán bộ không?"</td>
+</tr>
+<tr>
+<td><code>administrative_feedback.py</code></td>
+<td>"Thủ tục này làm khó quá."</td>
+</tr>
+<tr>
+<td><code>business_feedback.py</code></td>
+<td>"Doanh nghiệp tôi cần kiến nghị."</td>
+</tr>
+<tr>
+<td><code>surveys.py</code></td>
+<td>"Phiếu hỏi này trả lời thế nào?"</td>
+</tr>
+<tr>
+<td><code>community.py</code></td>
+<td>"Nhóm tổ dân phố đăng gì?"</td>
+</tr>
+<tr>
+<td><code>social_feedback.py</code></td>
+<td>"Mọi người đang bàn việc gì?"</td>
+</tr>
+<tr>
+<td><code>notifications.py</code></td>
+<td>"Có thư mới cho tôi không?"</td>
+</tr>
+<tr>
+<td><code>admin.py</code></td>
+<td>"Tôi là quản trị, tôi sửa được gì?"</td>
+</tr>
+<tr>
+<td><code>digital_ward.py</code></td>
+<td>"Hồ sơ xã/phường nằm ở đâu?"</td>
+</tr>
+<tr>
+<td><code>communications.py</code></td>
+<td>"Kênh thông báo ra ngoài là gì?"</td>
+</tr>
+<tr>
+<td><code>system.py</code></td>
+<td>"Backend còn sống không?"</td>
+</tr>
+</tbody>
+</table>
+<p>Backend không mở cổng cho trình duyệt. Nó chỉ nghe lời Gateway đã kiểm tra thẻ. Vì vậy khi thử API bằng tay, hãy gọi <code>http://localhost:8000/api/opencity/...</code>, đừng gọi thẳng cổng nội bộ của container.</p>
+<p>Cách năm kho mã chia việc: <a href="../../guide/plain-language/">Đọc hệ thống dễ hiểu</a>.</p>
 
 
 
@@ -1393,13 +1567,13 @@
         
         
           
-          <a href="../ai-service/" class="md-footer__link md-footer__link--next" aria-label="Sau: Dịch vụ AI (PhoBERT &amp; ASR)">
+          <a href="../ai-service/" class="md-footer__link md-footer__link--next" aria-label="Sau: Dịch vụ AI (E5 &amp; PhoWhisper)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Sau
               </span>
               <div class="md-ellipsis">
-                Dịch vụ AI (PhoBERT & ASR)
+                Dịch vụ AI (E5 & PhoWhisper)
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1474,6 +1648,8 @@
     
 
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
       
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
@@ -1562,6 +1738,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -1576,6 +1753,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -1583,7 +1761,7 @@
         "Lõi DX-OS Core": "DX-OS Core",
         "Các Phân hệ OpenCity": "OpenCity Modules",
         "Backend Domain API": "Backend Domain API",
-        "Dịch vụ AI (PhoBERT & ASR)": "AI Service (PhoBERT & ASR)",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
         "Web Portal (React 19)": "Web Portal (React 19)",
         "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
         "Vận hành & Cộng đồng": "Operations & Community",
@@ -1611,7 +1789,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";

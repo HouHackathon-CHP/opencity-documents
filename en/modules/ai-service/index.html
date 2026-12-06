@@ -97,8 +97,7 @@
   <nav class="md-header__inner md-grid" aria-label="Đầu trang">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -298,7 +297,7 @@
         
       
       <li class="md-tabs__item">
-        <a href="../../getting-started/local-setup/" class="md-tabs__link">
+        <a href="../../guide/plain-language/" class="md-tabs__link">
           
   
   
@@ -438,8 +437,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 23h-2v-2h2zm4-2h-2v2h2zm-4-4h-2v2h2zm-8 4H5v2h2zm0-4H5v2h2zm12 0h-2v2h2zm-4-4h-2v2h2zm4 0h-2v2h2zm2-4a2 2 0 0 1 2 2v12h-2V11H11v12H9v-8H3v8H1v-8a2 2 0 0 1 2-2h6v-2a2 2 0 0 1 2-2V7a2 2 0 0 1 2-2h2V1h2v4h2a2 2 0 0 1 2 2zm-2 0V7h-6v2z"/></svg>
+  <img src="../../../assets/images/logo.svg" alt="logo">
 
     </a>
     OpenCity & DX-OS Documentation
@@ -497,6 +495,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -549,6 +551,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../guide/plain-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../getting-started/local-setup/" class="md-nav__link">
         
   
@@ -557,6 +587,34 @@
     
   
     Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
   
 
     
@@ -832,7 +890,7 @@
   <span class="md-ellipsis">
     
   
-    Dịch vụ AI (PhoBERT & ASR)
+    Dịch vụ AI (E5 & PhoWhisper)
   
 
     
@@ -1057,22 +1115,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-two-core-ai-engines" class="md-nav__link">
+  <a href="#1-the-three-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Two Core AI Engines
+        1. The three models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Two Core AI Engines">
+    <nav class="md-nav" aria-label="1. The three models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11-phobert-multi-task-vinaiphobert-base-v2" class="md-nav__link">
+  <a href="#11-multilingual-e5-small-intfloatmultilingual-e5-small-mit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1. PhoBERT Multi-Task (vinai/phobert-base-v2)
+        1.1. Multilingual E5 Small (intfloat/multilingual-e5-small, MIT)
       
     </span>
   </a>
@@ -1080,10 +1138,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-vietnamese-speech-recognition-wav2vec2-vietnamese-asr" class="md-nav__link">
+  <a href="#12-speech-recognition-vinaiphowhisper-tiny-bsd-3-clause" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.2. Vietnamese Speech Recognition (Wav2Vec2 Vietnamese ASR)
+        1.2. Speech recognition (vinai/PhoWhisper-tiny, BSD-3-Clause)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-speech-synthesis-vieneu-tts-v3-nano-apache-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Speech synthesis (VieNeu-TTS v3 Nano, Apache-2.0)
       
     </span>
   </a>
@@ -1096,15 +1165,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-api-endpoints-in-detail" class="md-nav__link">
+  <a href="#2-api-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. API Endpoints in Detail
+        2. API Endpoints
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. API Endpoints in Detail">
+    <nav class="md-nav" aria-label="2. API Endpoints">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1130,10 +1199,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#post-apiopencityreportsvoice-transcribe" class="md-nav__link">
+  <a href="#post-transcribe" class="md-nav__link">
     <span class="md-ellipsis">
       
-        POST /api/opencity/reports/voice-transcribe
+        POST /transcribe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-synthesize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /synthesize
       
     </span>
   </a>
@@ -1150,6 +1230,17 @@
     <span class="md-ellipsis">
       
         3. Standalone Run &amp; Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-model-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Model licenses
       
     </span>
   </a>
@@ -1196,55 +1287,59 @@
 <div class="oc-tldr">
 <div class="oc-tldr-title">30-Second Overview</div>
 <p><code>opencity-ai</code> gives the platform <strong>automated Vietnamese reading and speech understanding</strong>:
-1. <strong>Report Triage (PhoBERT Multi-Task)</strong>: Reads citizen reports to immediately determine the responsible unit (<em>Infrastructure</em>, <em>Environment</em>, <em>Transport</em>...), urgency level, and nearby GPS duplicates.
-2. <strong>Voice Recognition (Wav2Vec2 ASR)</strong>: Citizens simply tap the mic and speak; AI transcribes Vietnamese speech to text and pre-fills the report title and category.</p>
+1. <strong>Report triage (Multilingual E5 Small)</strong>: Reads citizen reports to determine the responsible unit (<em>Infrastructure</em>, <em>Environment</em>, <em>Transport</em>...), attention level, and nearby GPS duplicates.
+2. <strong>Speech recognition (PhoWhisper Tiny)</strong>: Citizens tap the mic and speak; the AI transcribes Vietnamese speech and suggests a title and category.
+3. <strong>Spoken receipts (VieNeu-TTS Nano)</strong>: On GPU hosts, the service reads receipts aloud in Vietnamese.</p>
 </div>
 <hr />
-<h2 id="1-two-core-ai-engines">1. Two Core AI Engines<a class="headerlink" href="#1-two-core-ai-engines" title="Permanent link">&para;</a></h2>
-<h3 id="11-phobert-multi-task-vinaiphobert-base-v2">1.1. PhoBERT Multi-Task (<code>vinai/phobert-base-v2</code>)<a class="headerlink" href="#11-phobert-multi-task-vinaiphobert-base-v2" title="Permanent link">&para;</a></h3>
-<p>Instead of running 3 separate models that consume extra RAM/GPU, the service runs <strong>1 shared PhoBERT backbone</strong> (pre-trained on 20GB of Vietnamese text) attached to <strong>3 parallel output heads</strong>:</p>
+<h2 id="1-the-three-models">1. The three models<a class="headerlink" href="#1-the-three-models" title="Permanent link">&para;</a></h2>
+<h3 id="11-multilingual-e5-small-intfloatmultilingual-e5-small-mit">1.1. Multilingual E5 Small (<code>intfloat/multilingual-e5-small</code>, MIT)<a class="headerlink" href="#11-multilingual-e5-small-intfloatmultilingual-e5-small-mit" title="Permanent link">&para;</a></h3>
+<p>Runs on CPU through ONNX Runtime, with a pinned revision and SHA-256 check. It encodes Vietnamese text into embeddings used for:</p>
 <table>
 <thead>
 <tr>
-<th>Output Head</th>
-<th>Task</th>
-<th>Returned Output</th>
+<th>Job</th>
+<th>How</th>
+<th>Returned</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Head 1 · Unit Triage</strong></td>
-<td>Classifies 12 civic incident categories and maps them to 4 units</td>
-<td><code>infrastructure</code> (Infrastructure &amp; lighting), <code>environment</code> (Environment &amp; trees), <code>transport</code> (Traffic), <code>intake</code> (General intake)</td>
+<td><strong>Unit ranking</strong></td>
+<td>Matches the report embedding against labels and reference examples</td>
+<td><code>ranked_labels</code>: units with scores</td>
 </tr>
 <tr>
-<td><strong>Head 2 · Urgency Level</strong></td>
-<td>Detects hazardous incidents (collapse, fire/explosion, flooding, safety risks)</td>
-<td><code>high</code> (Urgent), <code>normal</code> (Normal), <code>low</code> (Low)</td>
+<td><strong>Attention level</strong></td>
+<td>Based on signals found in the text (<code>signals</code>)</td>
+<td>Suggested priority for the dispatcher</td>
 </tr>
 <tr>
-<td><strong>Head 3 · Duplicate Detection</strong></td>
-<td>Compares semantic similarity combined with GPS <strong>Haversine</strong> distance &amp; timestamp</td>
-<td>Ranked list of similar nearby reports with <code>similarity</code> scores</td>
+<td><strong>Duplicate detection</strong></td>
+<td>Semantic similarity combined with GPS distance (<strong>Haversine</strong>) and time</td>
+<td><code>similar</code>: earlier reports with <code>similarity</code></td>
 </tr>
 </tbody>
 </table>
-<h3 id="12-vietnamese-speech-recognition-wav2vec2-vietnamese-asr">1.2. Vietnamese Speech Recognition (<code>Wav2Vec2 Vietnamese ASR</code>)<a class="headerlink" href="#12-vietnamese-speech-recognition-wav2vec2-vietnamese-asr" title="Permanent link">&para;</a></h3>
+<h3 id="12-speech-recognition-vinaiphowhisper-tiny-bsd-3-clause">1.2. Speech recognition (<code>vinai/PhoWhisper-tiny</code>, BSD-3-Clause)<a class="headerlink" href="#12-speech-recognition-vinaiphowhisper-tiny-bsd-3-clause" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Powered by <strong>Wav2Vec2 Vietnamese</strong> (pre-trained on 13,000 hours of Vietnamese speech, <strong>Apache 2.0</strong> license).</li>
-<li>Supports common audio formats: <code>WebM</code>, <code>WAV</code>, <code>MP3</code>, <code>OGG</code>, <code>M4A</code>.</li>
-<li>Includes an interactive built-in test page at the microservice root <code>GET /</code>.</li>
+<li>VinAI's PhoWhisper Tiny, tuned for Vietnamese, running on CPU.</li>
+<li>Accepts a <strong>WAV PCM</strong> file (<code>audio</code>) and returns the transcript plus a suggested title, domain, unit and priority (computed by E5).</li>
+<li>A demo page is served at <code>GET /</code> of the microservice.</li>
 </ul>
+<h3 id="13-speech-synthesis-vieneu-tts-v3-nano-apache-20">1.3. Speech synthesis (VieNeu-TTS v3 Nano, Apache-2.0)<a class="headerlink" href="#13-speech-synthesis-vieneu-tts-v3-nano-apache-20" title="Permanent link">&para;</a></h3>
+<p>GPU configuration only. Takes up to 120 characters of text and returns a 24 kHz WAV.</p>
 <hr />
-<h2 id="2-api-endpoints-in-detail">2. API Endpoints in Detail<a class="headerlink" href="#2-api-endpoints-in-detail" title="Permanent link">&para;</a></h2>
+<h2 id="2-api-endpoints">2. API Endpoints<a class="headerlink" href="#2-api-endpoints" title="Permanent link">&para;</a></h2>
 <h3 id="get-health"><span class="oc-method oc-get">GET</span> <code>/health</code><a class="headerlink" href="#get-health" title="Permanent link">&para;</a></h3>
-<p>Checks whether models are loaded and whether inference runs on <code>cuda</code> (GPU) or <code>cpu</code>.</p>
+<p>Checks that the text and voice models are loaded and whether the service runs on <code>cuda</code> or <code>cpu</code>. Returns 503 if a file is missing or a SHA-256 does not match.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"opencity-ai"</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"ai_model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phobert-base-v2-multitask"</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"model_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phobert-base-v2-multitask-civic"</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"model_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"multilingual-e5-small-&lt;revision&gt;-v1"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">"voice_model_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phowhisper-tiny-&lt;revision&gt;"</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
 </code></pre></div>
 <h3 id="post-analyze"><span class="oc-method oc-post">POST</span> <code>/analyze</code><a class="headerlink" href="#post-analyze" title="Permanent link">&para;</a></h3>
 <p>Analyzes report text, ranks target units, and checks nearby GPS candidates for duplicates.</p>
@@ -1272,7 +1367,7 @@
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"model_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phobert-base-v2-multitask-civic"</span><span class="p">,</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"model_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"multilingual-e5-small-&lt;revision&gt;-v1"</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"ranked_labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"infrastructure"</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.985</span><span class="w"> </span><span class="p">},</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"transport"</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.012</span><span class="w"> </span><span class="p">},</span>
@@ -1288,33 +1383,72 @@
 </div>
 </div>
 </div>
-<h3 id="post-apiopencityreportsvoice-transcribe"><span class="oc-method oc-post">POST</span> <code>/api/opencity/reports/voice-transcribe</code><a class="headerlink" href="#post-apiopencityreportsvoice-transcribe" title="Permanent link">&para;</a></h3>
-<p>Accepts an <code>audio</code> file and returns the transcribed Vietnamese text along with a suggested short title, category, and urgency level.</p>
+<h3 id="post-transcribe"><span class="oc-method oc-post">POST</span> <code>/transcribe</code><a class="headerlink" href="#post-transcribe" title="Permanent link">&para;</a></h3>
+<p>Accepts a WAV PCM file (<code>audio</code>) and returns the transcribed Vietnamese text with a suggested short title, category, and priority.</p>
+<h3 id="post-synthesize"><span class="oc-method oc-post">POST</span> <code>/synthesize</code><a class="headerlink" href="#post-synthesize" title="Permanent link">&para;</a></h3>
+<p>Takes JSON with <code>text</code> (max 120 characters) and returns a Vietnamese WAV when the GPU image has loaded VieNeu Nano.</p>
+<p>The backend calls the service with <code>X-Internal-Secret</code> and <code>X-DXOS-Tenant</code>; keep it on the internal network.</p>
 <hr />
 <h2 id="3-standalone-run-testing">3. Standalone Run &amp; Testing<a class="headerlink" href="#3-standalone-run-testing" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python (GPU CUDA / CPU)</label><label for="__tabbed_2_2">Docker</label><label for="__tabbed_2_3">Tests &amp; License Audit</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python (CPU)</label><label for="__tabbed_2_2">Docker</label><label for="__tabbed_2_3">Tests &amp; license check</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
+<p>Requires Python 3.10+. The service ships without weights; download them (SHA-256 verified) before starting.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-ai
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Or .venv\Scripts\activate on Windows</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--reload
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Windows: .venv\Scripts\Activate.ps1</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>python<span class="w"> </span>-m<span class="w"> </span>scripts.fetch_embedding_model<span class="w">   </span><span class="c1"># E5 Small</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>python<span class="w"> </span>-m<span class="w"> </span>scripts.fetch_voice_model<span class="w">       </span><span class="c1"># PhoWhisper Tiny</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8090</span>
 </code></pre></div>
+<p>Port <strong>8090</strong> avoids a clash with the DX-OS gateway (8000). Set <code>OPENCITY_MODEL_DIR</code> and <code>OPENCITY_VOICE_MODEL_DIR</code> before downloading to change where weights are stored; defaults are <code>~/.cache/opencity/e5-small</code> and <code>~/.cache/opencity/phowhisper-tiny</code>.</p>
 </div>
 <div class="tabbed-block">
+<p>The image downloads the pinned weights and verifies SHA-256 at build time. The default image runs E5 and PhoWhisper on CPU; <code>Dockerfile.gpu</code> adds VieNeu Nano on GPU.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-ai
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>opencity-ai<span class="w"> </span>.
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>--name<span class="w"> </span>opencity-ai<span class="w"> </span>opencity-ai
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8090</span>:8000<span class="w"> </span>--name<span class="w"> </span>opencity-ai<span class="w"> </span>opencity-ai
 </code></pre></div>
+<p>The DX-OS Compose stack already wires this service in; no manual run is needed there.</p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>scripts/check_direct_licenses.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>scripts/check_direct_licenses.py
 </code></pre></div>
 </div>
 </div>
 </div>
+<hr />
+<h2 id="4-model-licenses">4. Model licenses<a class="headerlink" href="#4-model-licenses" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Role</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/intfloat/multilingual-e5-small">Multilingual E5 Small</a></td>
+<td>Unit ranking, duplicates</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/vinai/PhoWhisper-tiny">PhoWhisper Tiny</a></td>
+<td>Speech to text</td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td>VieNeu-TTS v3 Nano</td>
+<td>Spoken receipts (GPU)</td>
+<td>Apache-2.0</td>
+</tr>
+</tbody>
+</table>
+<p>The service code is Apache-2.0. The team does not use PhoBERT because its AGPL license complicates distribution. Versions and checksums are in <code>docs/license-audit.md</code> of the <code>opencity-ai</code> repo.</p>
 
 
 
@@ -1413,6 +1547,8 @@
 
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
+        <script src="../../../javascripts/zoom.js"></script>
+      
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
     
@@ -1500,6 +1636,7 @@
       var basePrefix = "/opencity-documents/";
       var enExisting = {
         "": true,
+        "guide/plain-language/": true,
         "getting-started/local-setup/": true,
         "architecture/overview/": true,
         "architecture/auth-rbac/": true,
@@ -1514,6 +1651,7 @@
       var map = {
         "Tổng quan": "Overview",
         "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
         "Khởi chạy Local Stack": "Local Stack Setup",
         "Kiến trúc & Bảo mật": "Architecture & Security",
         "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
@@ -1521,7 +1659,7 @@
         "Lõi DX-OS Core": "DX-OS Core",
         "Các Phân hệ OpenCity": "OpenCity Modules",
         "Backend Domain API": "Backend Domain API",
-        "Dịch vụ AI (PhoBERT & ASR)": "AI Service (PhoBERT & ASR)",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
         "Web Portal (React 19)": "Web Portal (React 19)",
         "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
         "Vận hành & Cộng đồng": "Operations & Community",
@@ -1549,7 +1687,7 @@
 
       var curPath = window.location.pathname;
       var activeSection = null;
-      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0) activeSection = "Quick Start";
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
       else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
       else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
       else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";

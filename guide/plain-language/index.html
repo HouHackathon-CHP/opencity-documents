@@ -1,0 +1,2054 @@
+
+
+<!doctype html>
+<html lang="vi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Tài liệu kỹ thuật hệ sinh thái Chuyển đổi số Đô thị mở (DX-OS), Cổng Dịch vụ Công dân Thông minh (OpenCity) và Dịch vụ AI">
+      
+      
+      
+        <link rel="canonical" href="https://houhackathon-chp.github.io/opencity-documents/guide/plain-language/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../../getting-started/local-setup/">
+      
+      
+        
+          <link rel="alternate" href="/opencity-documents/" hreflang="vi">
+        
+          <link rel="alternate" href="/opencity-documents/en/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Đọc hệ thống dễ hiểu - OpenCity & DX-OS Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#oc-he-thong-de-hieu" class="md-skip">
+          Bỏ qua
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Đầu trang">
+    <a href="../.." title="OpenCity &amp; DX-OS Documentation" class="md-header__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenCity & DX-OS Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Đọc hệ thống dễ hiểu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Chuyển sang giao diện tối"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Chuyển sang giao diện tối" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Chuyển sang giao diện sáng"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Chuyển sang giao diện sáng" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Chọn ngôn ngữ">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/opencity-documents/" hreflang="vi" class="md-select__link">
+              Tiếng Việt
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/opencity-documents/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        
+
+
+
+
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Tìm kiếm" placeholder="Tìm kiếm" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Tìm kiếm">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Xoá" aria-label="Xoá" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/HouHackathon-CHP" title="Xem mã nguồn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    HouHackathon-CHP
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+  
+  
+    
+    
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  
+    Tổng quan
+  
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+  
+  
+    
+    
+      
+      
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  
+    Bắt đầu nhanh
+  
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+  
+    
+    
+      
+      
+      <li class="md-tabs__item">
+        <a href="../../architecture/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  
+    Kiến trúc & Bảo mật
+  
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+  
+    
+    
+      
+      
+      <li class="md-tabs__item">
+        <a href="../../modules/backend-api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  
+    Các Phân hệ OpenCity
+  
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+  
+    
+    
+      
+      
+      <li class="md-tabs__item">
+        <a href="../../operations/testing-cicd/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  
+    Vận hành & Cộng đồng
+  
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Thanh điều hướng" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenCity &amp; DX-OS Documentation" class="md-nav__button md-logo" aria-label="OpenCity & DX-OS Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    OpenCity & DX-OS Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/HouHackathon-CHP" title="Xem mã nguồn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    HouHackathon-CHP
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tổng quan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bắt đầu nhanh
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bắt đầu nhanh
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đọc hệ thống dễ hiểu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-nam-kho-ma-nam-viec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Năm kho mã, năm việc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mot-phan-anh-i-qua-he-thong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Một phản ánh đi qua hệ thống
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-viec-nao-can-ang-nhap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Việc nào cần đăng nhập?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-dxos-core-ang-giu-nhung-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. dxos-core đang giữ những gì
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-opencity-backend-lam-nhung-viec-nguoi-dan-thay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. opencity-backend làm những việc người dân thấy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-opencity-ai-tra-loi-hai-cau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. opencity-ai trả lời hai câu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-web-ang-co-nhung-man-hinh-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Web đang có những màn hình nào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-app-android-khac-web-o-cho-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. App Android khác web ở chỗ nào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-sua-mot-tinh-nang-thi-mo-repo-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Sửa một tính năng thì mở repo nào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-cau-hay-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Câu hay gặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/local-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Khởi chạy Local Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hướng dẫn sử dụng
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kiến trúc & Bảo mật
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kiến trúc & Bảo mật
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kiến trúc 3 tầng & AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/auth-rbac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xác thực OIDC & Phân quyền RBAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/dxos-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Các Phân hệ OpenCity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Các Phân hệ OpenCity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/backend-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend Domain API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/ai-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dịch vụ AI (E5 & PhoWhisper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/frontend-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Portal (React 19)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/mobile-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ứng dụng Android (Kotlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vận hành & Cộng đồng
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vận hành & Cộng đồng
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/testing-cicd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kiểm thử & CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/community/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Đóng góp, Bảo mật & Liên hệ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Mục lục">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Mục lục
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-nam-kho-ma-nam-viec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Năm kho mã, năm việc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mot-phan-anh-i-qua-he-thong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Một phản ánh đi qua hệ thống
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-viec-nao-can-ang-nhap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Việc nào cần đăng nhập?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-dxos-core-ang-giu-nhung-gi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. dxos-core đang giữ những gì
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-opencity-backend-lam-nhung-viec-nguoi-dan-thay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. opencity-backend làm những việc người dân thấy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-opencity-ai-tra-loi-hai-cau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. opencity-ai trả lời hai câu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-web-ang-co-nhung-man-hinh-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Web đang có những màn hình nào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-app-android-khac-web-o-cho-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. App Android khác web ở chỗ nào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-sua-mot-tinh-nang-thi-mo-repo-nao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Sửa một tính năng thì mở repo nào
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-cau-hay-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Câu hay gặp
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<!--
+  Copyright 2026 HouHackathon-CHP
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<h1 id="oc-he-thong-de-hieu">Đọc hệ thống dễ hiểu<a class="headerlink" href="#oc-he-thong-de-hieu" title="Permanent link">&para;</a></h1>
+<div class="oc-tldr">
+<div class="oc-tldr-title">Đọc trang này trước</div>
+<p>OpenCity không phải một app duy nhất. Đó là <strong>5 kho mã</strong> làm 5 việc khác nhau, nói chuyện với nhau qua một cổng duy nhất. Trang này kể hệ thống bằng việc người dùng đang làm, rồi mới gắn tên kỹ thuật. Muốn dựng máy, xem <a href="../../getting-started/local-setup/">Khởi chạy Local Stack</a>.</p>
+</div>
+<h2 id="1-nam-kho-ma-nam-viec">1. Năm kho mã, năm việc<a class="headerlink" href="#1-nam-kho-ma-nam-viec" title="Permanent link">&para;</a></h2>
+<p>Hãy tưởng tượng một ủy ban nhân dân có năm phòng. Mỗi phòng là một repository. Không phòng nào ôm việc của phòng kia.</p>
+<table>
+<thead>
+<tr>
+<th>Kho mã</th>
+<th>Tưởng tượng</th>
+<th>Việc thật</th>
+<th>Người dùng có thấy không?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../core/dxos-core/"><code>dxos-core</code></a></td>
+<td>Phòng bảo vệ + kho hồ sơ</td>
+<td>Đăng nhập, kiểm tra thẻ, lưu dữ liệu, lưu ảnh, theo dõi trạng thái</td>
+<td>Không. Chỉ mở hai cổng: đăng nhập <code>:8081</code> và cổng API <code>:8000</code></td>
+</tr>
+<tr>
+<td><a href="../../modules/backend-api/"><code>opencity-backend</code></a></td>
+<td>Phòng nghiệp vụ đô thị</td>
+<td>Phản ánh, không khí, xe buýt, đỗ xe, xã/phường, lịch hẹn, đường dây nóng</td>
+<td>Không trực tiếp. Mọi lời gọi đi qua cổng <code>:8000/api/opencity/...</code></td>
+</tr>
+<tr>
+<td><a href="../../modules/ai-service/"><code>opencity-ai</code></a></td>
+<td>Người đọc và người nghe tiếng Việt</td>
+<td>Xếp loại phản ánh, đoán mức khẩn, tìm hồ sơ trùng, chép giọng nói thành chữ</td>
+<td>Không. Chỉ backend gọi sang</td>
+</tr>
+<tr>
+<td><a href="../../modules/frontend-web/"><code>opencity-frontend</code></a></td>
+<td>Quầy giao dịch trên trình duyệt</td>
+<td>Màn hình cho dân và cho cán bộ, bản đồ 2D/3D</td>
+<td>Có. <a href="https://opencity.id.vn/">opencity.id.vn</a> hoặc <code>localhost:3000</code></td>
+</tr>
+<tr>
+<td><a href="../../modules/mobile-app/"><code>opencity-mobile</code></a></td>
+<td>Quầy giao dịch trên điện thoại</td>
+<td>Cùng việc với web, thêm bản nháp khi mất mạng và bản đồ cầm tay</td>
+<td>Có. Ứng dụng Android</td>
+</tr>
+</tbody>
+</table>
+<p>Ba tầng trong sơ đồ kiến trúc chỉ là cách gọi gọn:</p>
+<ul>
+<li><strong>Lớp 3</strong> là thứ người ta chạm: web và Android.</li>
+<li><strong>Lớp 1</strong> là khung dùng lại được cho thành phố khác: đăng nhập, cổng, kho, quy trình.</li>
+<li><strong>Lớp 2</strong> là việc riêng của OpenCity: phản ánh, bản đồ Hà Nội, AI tiếng Việt.</li>
+</ul>
+<p>Nếu ngày mai làm cổng cho một tỉnh khác, lớp 1 giữ nguyên. Lớp 2 và lớp 3 viết lại phần nghiệp vụ.</p>
+<h2 id="2-mot-phan-anh-i-qua-he-thong">2. Một phản ánh đi qua hệ thống<a class="headerlink" href="#2-mot-phan-anh-i-qua-he-thong" title="Permanent link">&para;</a></h2>
+<p>Một người thấy cột điện nghiêng, mở app hoặc web, chụp ảnh và bấm gửi. Phía sau xảy ra đúng thứ tự này:</p>
+<ol>
+<li>
+<p><strong>App hỏi "bạn là ai?"</strong><br />
+   Trình duyệt hoặc Android mở Keycloak (<code>dxos-core</code>, cổng <code>8081</code>). Người dùng đăng nhập. Keycloak trả một thẻ JWT. App không giữ mật khẩu.</p>
+</li>
+<li>
+<p><strong>App gửi hồ sơ vào đúng một cửa.</strong><br />
+   Ảnh, chữ và tọa độ đi tới <code>http://…:8000/api/opencity/reports</code>. Không có đường tắt vào database.</p>
+</li>
+<li>
+<p><strong>Cổng gác đọc thẻ.</strong><br />
+   Gateway kiểm tra chữ ký <code>RS256</code>. Đúng thì gắn thêm các dòng: bạn là ai (<code>X-DXOS-User</code>), thuộc địa phương nào (<code>X-DXOS-Tenant</code>), thuộc đội nào nếu là cán bộ (<code>X-DXOS-Unit</code>), có những quyền gì (<code>X-DXOS-Roles</code>). Rồi chuyển tiếp sang backend, bỏ tiền tố <code>/api/opencity</code>.</p>
+</li>
+<li>
+<p><strong>Backend cất hồ sơ và hỏi AI.</strong><br />
+   Ảnh vào SeaweedFS. Bản ghi vào Data Service. Quy trình <code>report-handling</code> bắt đầu ở trạng thái <code>submitted</code>. <code>opencity-ai</code> đọc câu chữ: việc này thuộc đội nào, có khẩn không, gần đó đã có ai báo chưa.</p>
+</li>
+<li>
+<p><strong>Cán bộ nhìn thấy việc của mình.</strong><br />
+   Điều phối viên thấy mọi hồ sơ trong địa phương và giao cho một đội (<code>unit_id</code>) cùng hạn <code>due_at</code>. Cán bộ đội đó mới thấy hồ sơ. Đội khác không thấy. Khi xong, trạng thái thành <code>resolved</code>. Mỗi lần đổi trạng thái đều được ghi lại: ai, lúc nào, ghi chú gì.</p>
+</li>
+</ol>
+<p>Muốn xem sơ đồ, mở <a href="../../architecture/overview/">Kiến trúc 3 tầng</a>. Muốn xem ai được làm gì, mở <a href="../../architecture/auth-rbac/">OIDC và RBAC</a>.</p>
+<h2 id="3-viec-nao-can-ang-nhap">3. Việc nào cần đăng nhập?<a class="headerlink" href="#3-viec-nao-can-ang-nhap" title="Permanent link">&para;</a></h2>
+<p>Người dân có thể <strong>xem</strong> mà chưa cần tài khoản:</p>
+<ul>
+<li>tin và cảnh báo (<code>/bulletins</code>)</li>
+<li>đường dây nóng (<code>/hotlines</code>)</li>
+<li>không khí (<code>/air-quality/...</code>)</li>
+<li>xe buýt (<code>/bus/...</code>)</li>
+<li>bãi đỗ (<code>/parking</code>)</li>
+<li>ranh giới xã/phường (<code>/wards</code>)</li>
+<li>điểm du lịch (<code>/tourism</code>)</li>
+<li>trường, bệnh viện và tiện ích (<code>/facilities</code>)</li>
+</ul>
+<p>Mọi việc <strong>ghi</strong> thì phải đăng nhập: gửi phản ánh, đặt lịch, khảo sát, thông báo của tôi, phản ánh thủ tục, kiến nghị doanh nghiệp.</p>
+<p>Xem bản đồ không cần tài khoản. Bấm "Gửi" thì cần.</p>
+<h2 id="4-dxos-core-ang-giu-nhung-gi">4. <code>dxos-core</code> đang giữ những gì<a class="headerlink" href="#4-dxos-core-ang-giu-nhung-gi" title="Permanent link">&para;</a></h2>
+<p>Chạy bằng Docker Compose. Năm việc, đừng trộn với nghiệp vụ OpenCity:</p>
+<table>
+<thead>
+<tr>
+<th>Tên trong Compose</th>
+<th>Nói thường</th>
+<th>Cổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identity</code></td>
+<td>Sổ tài khoản Keycloak, realm <code>dxos</code></td>
+<td>Máy bạn mở được: <code>8081</code></td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td>Cửa duy nhất của API</td>
+<td>Máy bạn mở được: <code>8000</code></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Tủ hồ sơ JSON theo từng địa phương, kèm nhật ký sửa</td>
+<td>Chỉ mạng Docker</td>
+</tr>
+<tr>
+<td><code>object-store</code></td>
+<td>Kho ảnh SeaweedFS, bucket <code>dxos-objects</code></td>
+<td>Chỉ mạng Docker, cổng S3 <code>8333</code></td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>Sổ trạng thái. Hồ sơ phản ánh đi theo file <code>report-handling.json</code></td>
+<td>Chỉ mạng Docker</td>
+</tr>
+</tbody>
+</table>
+<p>Trạng thái phản ánh, nói cho dễ nhớ:</p>
+<p><code>mới gửi</code> → <code>đã giao đội</code> → <code>đang làm</code> → <code>xong</code><br />
+Giữa chừng có nhánh "xin chuyển đội". Điều phối viên đồng ý thì hồ sơ sang đội mới và đội cũ hết quyền xem.</p>
+<p>Gateway biết backend nhờ biến <code>EXTRA_UPSTREAMS</code>: khóa <code>opencity</code> trỏ tới <code>http://opencity-backend:8000</code>. Vì vậy <code>GET /api/opencity/wards</code> thành <code>GET /wards</code> bên trong backend.</p>
+<p>Chi tiết cổng, route công khai và cách gắn thêm service: <a href="../../core/dxos-core/">Lõi DX-OS Core</a>.</p>
+<h2 id="5-opencity-backend-lam-nhung-viec-nguoi-dan-thay">5. <code>opencity-backend</code> làm những việc người dân thấy<a class="headerlink" href="#5-opencity-backend-lam-nhung-viec-nguoi-dan-thay" title="Permanent link">&para;</a></h2>
+<p>Mỗi nhóm việc là một file trong <code>app/api/routes/</code>. Đọc file đó khi muốn biết API nhận gì và trả gì.</p>
+<table>
+<thead>
+<tr>
+<th>Người dùng đang làm</th>
+<th>File route</th>
+<th>Ghi chú dễ nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gửi và theo dõi phản ánh</td>
+<td><code>reports.py</code></td>
+<td>Ảnh tối đa 10 MB, JPEG/PNG/WebP. Có gợi ý AI và bảng SLA</td>
+</tr>
+<tr>
+<td>Xem tin, cảnh báo</td>
+<td><code>bulletins.py</code></td>
+<td>Xem công khai. Đăng tin thì cần quyền</td>
+</tr>
+<tr>
+<td>Gọi đường dây nóng</td>
+<td><code>hotlines.py</code></td>
+<td>Danh bạ, app chỉ việc mở màn hình gọi</td>
+</tr>
+<tr>
+<td>Xem không khí</td>
+<td><code>air_quality.py</code></td>
+<td>Số công khai. Nút đồng bộ WAQI chỉ cán bộ bấm</td>
+</tr>
+<tr>
+<td>Tìm xe buýt, đi bộ tới trạm</td>
+<td><code>bus_search.py</code></td>
+<td>Dữ liệu OSM: tuyến và điểm dừng</td>
+</tr>
+<tr>
+<td>Tìm chỗ đỗ</td>
+<td><code>parking.py</code></td>
+<td>Điểm đỗ gần vị trí</td>
+</tr>
+<tr>
+<td>Xem xã/phường trên bản đồ</td>
+<td><code>ward.py</code></td>
+<td>GeoJSON ranh giới</td>
+</tr>
+<tr>
+<td>Trường, bệnh viện, tiện ích</td>
+<td><code>facilities.py</code></td>
+<td>Lọc theo loại cơ sở</td>
+</tr>
+<tr>
+<td>Điểm du lịch</td>
+<td><code>tourism.py</code></td>
+<td>Điểm OSM</td>
+</tr>
+<tr>
+<td>Đặt lịch tiếp dân</td>
+<td><code>appointments.py</code></td>
+<td>Phải đăng nhập</td>
+</tr>
+<tr>
+<td>Phản ánh thủ tục</td>
+<td><code>administrative_feedback.py</code></td>
+<td>Phải đăng nhập</td>
+</tr>
+<tr>
+<td>Kiến nghị doanh nghiệp</td>
+<td><code>business_feedback.py</code></td>
+<td>Phải đăng nhập</td>
+</tr>
+<tr>
+<td>Khảo sát</td>
+<td><code>surveys.py</code></td>
+<td>Phải đăng nhập để trả lời</td>
+</tr>
+<tr>
+<td>Nhóm cộng đồng</td>
+<td><code>community.py</code></td>
+<td>Vào nhóm, viết bài</td>
+</tr>
+<tr>
+<td>Phản ánh trên mạng xã hội</td>
+<td><code>social_feedback.py</code></td>
+<td>Ý kiến theo chủ đề</td>
+</tr>
+<tr>
+<td>Hộp thư</td>
+<td><code>notifications.py</code></td>
+<td>Của đúng người đang đăng nhập</td>
+</tr>
+<tr>
+<td>Trang quản trị</td>
+<td><code>admin.py</code></td>
+<td>Chỉ <code>admin</code></td>
+</tr>
+</tbody>
+</table>
+<p>Swagger khi máy đang chạy: <code>http://localhost:8000/api/opencity/docs</code>.</p>
+<p>Backend <strong>không</strong> tự kiểm tra JWT. Nó tin các header <code>X-DXOS-*</code> và chỉ nhận request có <code>X-Internal-Secret</code> đúng với Gateway. Gọi thẳng vào container backend sẽ bị từ chối.</p>
+<h2 id="6-opencity-ai-tra-loi-hai-cau">6. <code>opencity-ai</code> trả lời hai câu<a class="headerlink" href="#6-opencity-ai-tra-loi-hai-cau" title="Permanent link">&para;</a></h2>
+<p>Không có màn hình. Backend hỏi, AI trả JSON.</p>
+<p><strong>Đọc một phản ánh</strong> (E5, một mô hình, ba câu trả lời: đơn vị, mức cần chú ý, báo trùng):</p>
+<ul>
+<li>Việc này giao đội nào? Hạ tầng, môi trường, giao thông, hay tiếp nhận chung.</li>
+<li>Khẩn đến mức nào? Cao, bình thường, thấp.</li>
+<li>Có hồ sơ cũ nào cùng ý và ở gần không? Kèm điểm giống nhau.</li>
+</ul>
+<p><strong>Nghe một câu nói</strong> (PhoWhisper tiếng Việt): file âm thanh vào, chữ tiếng Việt ra. App dùng chữ đó để điền sẵn tiêu đề và nội dung phản ánh.</p>
+<p>Ví dụ người dân nói: "Cột điện trước cửa nhà tôi nghiêng, có dây điện chạm đất."<br />
+AI nên nghiêng về đội hạ tầng và mức khẩn cao, vì có dấu hiệu mất an toàn. Người điều phối vẫn là người bấm giao việc. AI chỉ gợi ý.</p>
+<p>Chi tiết mô hình và giấy phép: <a href="../../modules/ai-service/">Dịch vụ AI</a>.</p>
+<h2 id="7-web-ang-co-nhung-man-hinh-nao">7. Web đang có những màn hình nào<a class="headerlink" href="#7-web-ang-co-nhung-man-hinh-nao" title="Permanent link">&para;</a></h2>
+<p><code>opencity-frontend</code> là React. Mỗi màn hình là một file trong <code>src/pages/</code>.</p>
+<p><strong>Dân mở được ngay</strong></p>
+<ul>
+<li><code>CatalogPage</code> — 60 dịch vụ, 12 nhóm, tìm không dấu, ghim yêu thích trên máy</li>
+<li><code>AirQualityPage</code>, <code>BusSearchPage</code>, <code>ParkingPage</code>, <code>WardMapPage</code>, <code>TourismPage</code>, <code>EducationPage</code>, <code>HealthcarePage</code></li>
+<li><code>BulletinsPage</code>, <code>HotlinesPage</code></li>
+</ul>
+<p><strong>Phải đăng nhập</strong></p>
+<ul>
+<li><code>ReportsPage</code> và <code>ReportsMapPage</code> — gửi và xem phản ánh</li>
+<li><code>AppointmentsPage</code>, <code>SurveysPage</code>, <code>AdministrativeFeedbackPage</code>, <code>BusinessFeedbackPage</code></li>
+<li><code>NotificationsPage</code>, <code>CommunityGroupsPage</code>, <code>SocialFeedbackPage</code></li>
+</ul>
+<p><strong>Chỉ cán bộ, menu tự ẩn nếu không đủ quyền</strong></p>
+<ul>
+<li><code>ReportsDashboardPage</code> — SLA, việc sắp quá hạn 24 giờ và việc đã quá hạn</li>
+<li><code>DigitalWardPage</code> — hồ sơ xã/phường</li>
+<li><code>AdminPage</code> — quản trị</li>
+<li><code>CommunicationsPage</code> — kênh truyền thông</li>
+</ul>
+<p>Đăng nhập xong, Keycloak trả về <code>AuthCallback</code>. Menu nhìn vào <code>/me/capabilities</code> để biết hiện mục nào. Ẩn menu chỉ để đỡ rối. Chặn thật vẫn nằm ở Gateway và backend.</p>
+<h2 id="8-app-android-khac-web-o-cho-nao">8. App Android khác web ở chỗ nào<a class="headerlink" href="#8-app-android-khac-web-o-cho-nao" title="Permanent link">&para;</a></h2>
+<p>Cùng lớp 3, cùng cổng API, cùng kiểu đăng nhập PKCE. Token nằm trong Android Keystore.</p>
+<p>Phần app làm rõ hơn trên điện thoại:</p>
+<ul>
+<li><strong>Bản đồ một màn</strong> (<code>MapScreen</code>): điểm đi, điểm đến, gợi ý ngay dưới ô đang gõ, ghim để kéo bản đồ chọn chỗ, nhà 3D, và khi có đường thì camera zoom vào đúng đoạn nối hai điểm.</li>
+<li><strong>Lối đi</strong> (<code>GreenRouteScreen</code>): so sánh lộ trình ít ô nhiễm hơn với lộ trình ngắn nhất.</li>
+<li><strong>Mất mạng lúc đang viết phản ánh</strong>: bản nháp nằm trên máy, gửi sau.</li>
+<li><strong>Nói thay vì gõ</strong>: mic gửi tiếng nói sang AI, chữ điền lại vào form.</li>
+<li><strong>Đường dây nóng</strong>: bấm số là mở app gọi của máy.</li>
+</ul>
+<p>Các màn còn lại khớp với web: không khí, xe buýt, đỗ xe, du lịch, trường, bệnh viện, xã/phường, lịch hẹn, khảo sát, nhóm, thông báo.</p>
+<p>Bản debug gọi máy tính qua <code>adb reverse</code> tới <code>127.0.0.1:8000</code> và <code>localhost:8081</code>. Đừng commit <code>local.properties</code>.</p>
+<h2 id="9-sua-mot-tinh-nang-thi-mo-repo-nao">9. Sửa một tính năng thì mở repo nào<a class="headerlink" href="#9-sua-mot-tinh-nang-thi-mo-repo-nao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bạn muốn sửa</th>
+<th>Mở</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chữ trên nút, thứ tự màn hình web</td>
+<td><code>opencity-frontend</code></td>
+</tr>
+<tr>
+<td>Chữ trên app, bản đồ điện thoại</td>
+<td><code>opencity-mobile</code></td>
+</tr>
+<tr>
+<td>API trả thiếu trường, luật SLA, dữ liệu bản đồ</td>
+<td><code>opencity-backend</code></td>
+</tr>
+<tr>
+<td>Câu AI phân loại sai, giọng nói ra chữ sai</td>
+<td><code>opencity-ai</code></td>
+</tr>
+<tr>
+<td>Đăng nhập lỗi, CORS, route công khai, trạng thái hồ sơ</td>
+<td><code>dxos-core</code></td>
+</tr>
+<tr>
+<td>Trang bạn đang đọc</td>
+<td><code>opencity-documents</code></td>
+</tr>
+</tbody>
+</table>
+<p>Một tính năng hoàn chỉnh thường đụng hai repo: backend đổi API, web hoặc app đổi màn hình. Đừng nhét luật nghiệp vụ vào app. App chỉ hiển thị và gửi yêu cầu.</p>
+<h2 id="10-cau-hay-gap">10. Câu hay gặp<a class="headerlink" href="#10-cau-hay-gap" title="Permanent link">&para;</a></h2>
+<p><strong>Vì sao web mở được mà gửi phản ánh thì 401?</strong><br />
+Xem bản đồ là GET công khai. Gửi phản ánh cần JWT. Hãy đăng nhập, và luôn mở web bằng <code>http://localhost:3000</code>, không dùng <code>127.0.0.1</code>, vì Keycloak chỉ khai báo origin <code>localhost</code>.</p>
+<p><strong>Vì sao cán bộ không thấy hồ sơ vừa được giao cho đội khác?</strong><br />
+Đúng thiết kế. <code>reports_operator</code> chỉ thấy hồ sơ có <code>unit_id</code> của mình.</p>
+<p><strong>AI đã giao việc chưa?</strong><br />
+Chưa. AI ghi gợi ý. Điều phối viên bấm giao thì workflow mới chuyển trạng thái.</p>
+<p><strong>Tài liệu này bỏ sót endpoint?</strong><br />
+Danh sách đầy đủ và thử được nằm ở Swagger: <code>http://localhost:8000/api/opencity/docs</code> khi stack đang chạy. Trang này cố ý kể đường đi và chỗ sửa, không chép lại từng field.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Trở lại mục lục
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Chân trang" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Trước: Tổng quan">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Trước
+              </span>
+              <div class="md-ellipsis">
+                Tổng quan
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../getting-started/local-setup/" class="md-footer__link md-footer__link--next" aria-label="Sau: Khởi chạy Local Stack">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sau
+              </span>
+              <div class="md-ellipsis">
+                Khởi chạy Local Stack
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 HouHackathon-CHP · Website <a href="https://opencity.id.vn/">opencity.id.vn</a> · Hỗ trợ <a href="mailto:hotro@opencity.id.vn">hotro@opencity.id.vn</a> (Apache-2.0)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://opencity.id.vn/" target="_blank" rel="noopener" title="Trang web chính thức OpenCity" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:hotro@opencity.id.vn" target="_blank" rel="noopener" title="Email hỗ trợ OpenCity" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/HouHackathon-CHP" target="_blank" rel="noopener" title="GitHub HouHackathon-CHP" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.code.select", "content.tabs.link", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0110\u00e3 sao ch\u00e9p", "clipboard.copy": "Sao ch\u00e9p v\u00e0o b\u1ed9 nh\u1edb t\u1ea1m", "search.result.more.one": "1 t\u1eeb kh\u00e1c trong trang", "search.result.more.other": "# t\u1eeb kh\u00e1c trong trang", "search.result.none": "Kh\u00f4ng t\u00ecm th\u1ea5y t\u00e0i li\u1ec7u li\u00ean quan", "search.result.one": "1 t\u00e0i li\u1ec7u li\u00ean quan", "search.result.other": "# t\u00e0i li\u1ec7u li\u00ean quan", "search.result.placeholder": "Nh\u1eadp \u0111\u1ec3 b\u1eaft \u0111\u1ea7u t\u00ecm ki\u1ebfm", "search.result.term.missing": "Kh\u00f4ng", "select.version": "Ch\u1ecdn phi\u00ean b\u1ea3n"}, "version": null}</script>
+    
+    
+
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+    
+<script>
+  (function () {
+    function enhanceOrgSourceStats() {
+      var repoEl = document.querySelector(".md-source__repository");
+      if (!repoEl) return;
+
+      var cacheKey = "oc_org_stats_v1";
+      function renderStats(data) {
+        if (!data) return;
+        var facts = repoEl.querySelector(".md-source__facts");
+        if (!facts) {
+          facts = document.createElement("ul");
+          facts.className = "md-source__facts";
+          repoEl.appendChild(facts);
+        }
+        facts.innerHTML =
+          '<li class="md-source__fact md-source__fact--repositories">' + data.repos + "</li>" +
+          '<li class="md-source__fact md-source__fact--stars">' + data.stars + "</li>" +
+          '<li class="md-source__fact md-source__fact--forks">' + data.forks + "</li>";
+        repoEl.classList.add("md-source__repository--active");
+      }
+
+      try {
+        var cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          var parsed = JSON.parse(cached);
+          if (parsed && Date.now() - parsed.ts < 600000) {
+            setTimeout(function () { renderStats(parsed); }, 250);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      fetch("https://api.github.com/orgs/HouHackathon-CHP/repos?per_page=100")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (repos) {
+          if (!Array.isArray(repos)) return;
+          var stars = 0;
+          var forks = 0;
+          for (var i = 0; i < repos.length; i++) {
+            stars += repos[i].stargazers_count || 0;
+            forks += repos[i].forks_count || 0;
+          }
+          var payload = { repos: repos.length, stars: stars, forks: forks, ts: Date.now() };
+          try { sessionStorage.setItem(cacheKey, JSON.stringify(payload)); } catch (e) {}
+          renderStats(payload);
+        })
+        .catch(function () {});
+    }
+
+    function bindLanguageSwitcher() {
+      if (window.__ocLangBound) return;
+      window.__ocLangBound = true;
+      var basePrefix = "/opencity-documents/";
+      window.addEventListener("click", function (e) {
+        var link = e.target && e.target.closest ? e.target.closest(".md-select__link") : null;
+        if (!link) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        var targetLang = link.getAttribute("hreflang");
+        var path = window.location.pathname || basePrefix;
+        if (path.indexOf(basePrefix) !== 0) {
+          window.location.assign(link.href);
+          return;
+        }
+        var rel = path.slice(basePrefix.length);
+        var isCurrentlyEn = rel === "en" || rel.indexOf("en/") === 0;
+        var cleanRel = isCurrentlyEn ? rel.replace(/^en\/?/, "") : rel;
+        var nextPath;
+        if (targetLang === "en") {
+          nextPath = basePrefix + "en/" + cleanRel;
+        } else {
+          nextPath = basePrefix + cleanRel;
+        }
+        window.location.assign(nextPath + (window.location.hash || ""));
+      }, true);
+    }
+
+    function translateEnSidebar() {
+      if (window.location.pathname.indexOf("/en/") === -1) return;
+      var basePrefix = "/opencity-documents/";
+      var enExisting = {
+        "": true,
+        "guide/plain-language/": true,
+        "getting-started/local-setup/": true,
+        "architecture/overview/": true,
+        "architecture/auth-rbac/": true,
+        "core/dxos-core/": true,
+        "modules/backend-api/": true,
+        "modules/ai-service/": true,
+        "modules/frontend-web/": true,
+        "modules/mobile-app/": true,
+        "operations/testing-cicd/": true,
+        "operations/community/": true
+      };
+      var map = {
+        "Tổng quan": "Overview",
+        "Bắt đầu nhanh": "Quick Start",
+        "Đọc hệ thống dễ hiểu": "Read the system, simply",
+        "Khởi chạy Local Stack": "Local Stack Setup",
+        "Kiến trúc & Bảo mật": "Architecture & Security",
+        "Kiến trúc 3 tầng & AI": "3-Layer Architecture & AI",
+        "Xác thực OIDC & Phân quyền RBAC": "OIDC Auth & RBAC",
+        "Lõi DX-OS Core": "DX-OS Core",
+        "Các Phân hệ OpenCity": "OpenCity Modules",
+        "Backend Domain API": "Backend Domain API",
+        "Dịch vụ AI (E5 & PhoWhisper)": "AI Service (E5 & PhoWhisper)",
+        "Web Portal (React 19)": "Web Portal (React 19)",
+        "Ứng dụng Android (Kotlin)": "Android App (Kotlin)",
+        "Vận hành & Cộng đồng": "Operations & Community",
+        "Kiểm thử & CI/CD": "Testing & CI/CD",
+        "Đóng góp, Bảo mật & Liên hệ": "Contributing, Security & Contact",
+        "Mục lục": "Table of contents"
+      };
+      document.querySelectorAll(".md-nav__link .md-ellipsis, .md-nav__title").forEach(function (el) {
+        var txt = (el.textContent || "").trim();
+        if (map[txt]) {
+          el.textContent = map[txt];
+        }
+      });
+      document.querySelectorAll(".md-nav__link[href], .md-footer__link[href]").forEach(function (a) {
+        try {
+          var u = new URL(a.href, window.location.origin);
+          if (u.pathname.indexOf(basePrefix) === 0) {
+            var rel = u.pathname.slice(basePrefix.length);
+            if (rel.indexOf("en/") !== 0 && enExisting[rel]) {
+              a.setAttribute("href", basePrefix + "en/" + rel + (u.hash || ""));
+            }
+          }
+        } catch (e) {}
+      });
+
+      var curPath = window.location.pathname;
+      var activeSection = null;
+      if (curPath.indexOf(basePrefix + "en/getting-started/") === 0 || curPath.indexOf(basePrefix + "en/guide/") === 0) activeSection = "Quick Start";
+      else if (curPath.indexOf(basePrefix + "en/architecture/") === 0 || curPath.indexOf(basePrefix + "en/core/") === 0) activeSection = "Architecture & Security";
+      else if (curPath.indexOf(basePrefix + "en/modules/") === 0) activeSection = "OpenCity Modules";
+      else if (curPath.indexOf(basePrefix + "en/operations/") === 0) activeSection = "Operations & Community";
+
+      if (activeSection) {
+        document.querySelectorAll(".md-nav--primary > .md-nav__list > .md-nav__item").forEach(function (item) {
+          var label = item.querySelector(":scope > .md-nav__link .md-ellipsis, :scope > label .md-ellipsis");
+          if (label && (label.textContent || "").trim() === activeSection) {
+            item.classList.add("md-nav__item--active");
+            var toggle = item.querySelector(":scope > input.md-nav__toggle");
+            if (toggle) toggle.checked = true;
+            item.querySelectorAll(".md-nav__link[href]").forEach(function (lnk) {
+              try {
+                var lu = new URL(lnk.href, window.location.origin);
+                if (lu.pathname === curPath) {
+                  lnk.classList.add("md-nav__link--active");
+                  if (lnk.parentElement) lnk.parentElement.classList.add("md-nav__item--active");
+                }
+              } catch (e) {}
+            });
+          }
+        });
+      }
+    }
+
+    function onPageReady() {
+      enhanceOrgSourceStats();
+      bindLanguageSwitcher();
+      translateEnSidebar();
+    }
+
+    if (typeof document$ !== "undefined") {
+      document$.subscribe(onPageReady);
+    } else {
+      document.addEventListener("DOMContentLoaded", onPageReady);
+      onPageReady();
+    }
+  })();
+</script>
+
+  </body>
+</html>
