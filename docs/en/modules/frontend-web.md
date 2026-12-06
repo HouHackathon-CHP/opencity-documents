@@ -88,3 +88,40 @@ Each file in `src/pages/` is one counter. A resident never needs the file name. 
 The menu hides an item when the role is missing. That is only to keep the screen calm. Typing the URL directly is still refused by the gateway and the backend.
 
 The full path, from tapping send to an officer receiving the case, is in [Read the system, simply](../guide/plain-language.md).
+
+## 6. Screenshots
+
+A step-by-step walkthrough is in the [illustrated user guide](../guide/user-guide.md).
+
+| Route | Screen |
+| --- | --- |
+| `/` | Urban Center dashboard |
+| `/bus-search` | Bus route lookup, trip planner, stops |
+| `/healthcare`, `/education`, `/tourism`, `/parking` | Lookups with in-map directions |
+| `/air-quality` | VN-AQI air quality |
+| `/ward-map` | 126-ward map |
+
+<figure markdown>
+  ![Urban Center dashboard](../../assets/screens/web-dashboard.jpg)
+  <figcaption>Route `/`: Urban Center dashboard.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Bus trip result](../../assets/screens/web-bus-result.jpg)
+  <figcaption>Route `/bus-search?tab=find`: trip result; the walking leg is a dashed line that follows streets.</figcaption>
+</figure>
+
+<figure markdown>
+  ![In-page directions](../../assets/screens/web-directions.jpg)
+  <figcaption>Walking directions on the map of the healthcare page (`DirectionsPanel`).</figcaption>
+</figure>
+
+### In-page directions (`DirectionsPanel`)
+
+`src/components/DirectionsPanel.tsx` is shared by the healthcare, education, tourism, parking and bus pages:
+
+- Three buttons: **Bus** (first, emphasised), **Walk**, **Drive**. Bus opens `/bus-search?tab=find&to_lat=…&to_lng=…&to_name=…`.
+- Walking and driving routes come from `routing.openstreetmap.de` (`routed-foot`, `routed-car`); if the service fails, a straight line is drawn and labelled as an estimate.
+- While you move, `watchUser()` follows your position. If you stray more than **45 m** from the route on 2 consecutive fixes (accuracy better than 80 m, at least 8 s since the last reroute), the route is recomputed from your current position.
+- The heading arrow uses GPS heading while moving or the device compass when still. Desktops without a compass show a faint arrow for the camera direction.
+- The `useLiveUser` hook (`src/lib/useLiveUser.ts`) shows the position dot and zooms to the user on the first fix on map pages.

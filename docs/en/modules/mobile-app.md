@@ -108,3 +108,54 @@ The two origin and destination fields belong to the map work on the directions f
 The app does not decide which unit handles a report. It sends text, a photo, and coordinates. The backend and the AI suggest, and an officer assigns.
 
 [Read the system, simply](../guide/plain-language.md) continues the path after the app has sent the request.
+
+## 6. Screenshots
+
+Captured on a **Pixel 6a** emulator against the local stack. Per-screen walkthrough: [illustrated user guide](../guide/user-guide.md#part-b-android-app).
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Explore](../../assets/screens/app-home.jpg)
+  <figcaption>Explore</figcaption>
+</figure>
+
+<figure markdown>
+  ![Map](../../assets/screens/app-map.jpg)
+  <figcaption>Map</figcaption>
+</figure>
+
+<figure markdown>
+  ![Bus](../../assets/screens/app-bus-pick.jpg)
+  <figcaption>Bus trip planner</figcaption>
+</figure>
+
+</div>
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Healthcare](../../assets/screens/app-healthcare.jpg)
+  <figcaption>Healthcare & emergency</figcaption>
+</figure>
+
+<figure markdown>
+  ![Detail](../../assets/screens/app-facility-detail.jpg)
+  <figcaption>Facility detail</figcaption>
+</figure>
+
+<figure markdown>
+  ![Route](../../assets/screens/app-route.jpg)
+  <figcaption>Route</figcaption>
+</figure>
+
+</div>
+
+### Map directions behaviour
+
+- Mode order in the directions card is **Bus**, **Walk**, **Drive**; the default is bus.
+- After you pick a destination, the camera **zooms to the start point** (your position) instead of fitting the whole route; use `+`/`−` or gestures to zoom out.
+- While a bus journey is shown, the zoom, locate and refresh buttons stay visible just above the journey card.
+
+!!! warning "Build error `25.0.2`"
+    Gradle 8.11.1 cannot run on JDK 25. Set `JAVA_HOME` to JDK 21 (see [Local Stack Setup](../getting-started/local-setup.md)).

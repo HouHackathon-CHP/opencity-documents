@@ -133,13 +133,13 @@ Backend **không** tự kiểm tra JWT. Nó tin các header `X-DXOS-*` và chỉ
 
 Không có màn hình. Backend hỏi, AI trả JSON.
 
-**Đọc một phản ánh** (PhoBERT, một mô hình, ba câu trả lời cùng lúc):
+**Đọc một phản ánh** (E5, một mô hình, ba câu trả lời: đơn vị, mức cần chú ý, báo trùng):
 
 - Việc này giao đội nào? Hạ tầng, môi trường, giao thông, hay tiếp nhận chung.
 - Khẩn đến mức nào? Cao, bình thường, thấp.
 - Có hồ sơ cũ nào cùng ý và ở gần không? Kèm điểm giống nhau.
 
-**Nghe một câu nói** (Wav2Vec2 tiếng Việt): file âm thanh vào, chữ tiếng Việt ra. App dùng chữ đó để điền sẵn tiêu đề và nội dung phản ánh.
+**Nghe một câu nói** (PhoWhisper tiếng Việt): file âm thanh vào, chữ tiếng Việt ra. App dùng chữ đó để điền sẵn tiêu đề và nội dung phản ánh.
 
 Ví dụ người dân nói: "Cột điện trước cửa nhà tôi nghiêng, có dây điện chạm đất."  
 AI nên nghiêng về đội hạ tầng và mức khẩn cao, vì có dấu hiệu mất an toàn. Người điều phối vẫn là người bấm giao việc. AI chỉ gợi ý.

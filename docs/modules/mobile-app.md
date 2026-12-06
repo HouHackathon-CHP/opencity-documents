@@ -108,3 +108,54 @@ Hai ô điểm đi và điểm đến thuộc bản đồ đang phát triển tr
 App không tự quyết đội nào xử lý phản ánh. Nó gửi chữ, ảnh và tọa độ. Backend và AI mới đưa ra gợi ý, cán bộ mới giao việc.
 
 [Đọc hệ thống dễ hiểu](../guide/plain-language.md) kể nốt đoạn đường sau khi app đã gửi.
+
+## 6. Ảnh chụp màn hình
+
+Chụp trên Emulator **Pixel 6a**, dữ liệu từ stack local. Hướng dẫn từng màn hình có ở [Hướng dẫn sử dụng](../guide/user-guide.md#phan-b-ung-dung-android).
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Khám phá](../assets/screens/app-home.jpg)
+  <figcaption>Khám phá</figcaption>
+</figure>
+
+<figure markdown>
+  ![Bản đồ](../assets/screens/app-map.jpg)
+  <figcaption>Bản đồ</figcaption>
+</figure>
+
+<figure markdown>
+  ![Xe buýt](../assets/screens/app-bus-pick.jpg)
+  <figcaption>Tìm đường xe buýt</figcaption>
+</figure>
+
+</div>
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Y tế](../assets/screens/app-healthcare.jpg)
+  <figcaption>Y tế & Cấp cứu</figcaption>
+</figure>
+
+<figure markdown>
+  ![Chi tiết](../assets/screens/app-facility-detail.jpg)
+  <figcaption>Chi tiết cơ sở</figcaption>
+</figure>
+
+<figure markdown>
+  ![Lộ trình](../assets/screens/app-route.jpg)
+  <figcaption>Lộ trình</figcaption>
+</figure>
+
+</div>
+
+### Hành vi của bản đồ chỉ đường
+
+- Thứ tự chế độ trong thẻ chỉ đường là **Xe buýt**, **Đi bộ**, **Xe cộ**; mặc định là xe buýt.
+- Sau khi chọn đích, camera **phóng vào điểm xuất phát** (vị trí của bạn) thay vì thu nhỏ cả tuyến; dùng nút `+`/`−` hoặc cử chỉ để thu phóng.
+- Khi đang xem lộ trình xe buýt, các nút phóng to, thu nhỏ, định vị và tải lại vẫn hiện, nằm ngay trên thẻ lộ trình.
+
+!!! warning "Lỗi build `25.0.2`"
+    Gradle 8.11.1 chưa chạy trên JDK 25. Đặt `JAVA_HOME` về JDK 21 (xem [Khởi chạy Local Stack](../getting-started/local-setup.md#6-ket-noi-android-emulator-opencity-mobile)).

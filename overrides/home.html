@@ -187,8 +187,8 @@
             <div class="oc-feature-icon">{% include ".icons/material/brain.svg" %}</div>
             <span class="oc-bento-badge">Vietnamese NLP</span>
           </div>
-          <h3>PhoBERT Multi-Task &amp; ASR</h3>
-          <p>{% if is_en %}Classifies 4 civic units, predicts 3 urgency levels, detects GPS duplicates, and transcribes Vietnamese speech to text.{% else %}Phân loại 4 đơn vị, dự đoán 3 mức độ khẩn cấp, phát hiện trùng lặp GPS và chuyển giọng nói tiếng Việt thành văn bản.{% endif %}</p>
+          <h3>Multilingual E5 &amp; PhoWhisper</h3>
+          <p>{% if is_en %}Ranks civic units, suggests an attention level, detects GPS duplicates, and transcribes Vietnamese speech to text.{% else %}Xếp hạng đơn vị, gợi ý mức cần chú ý, phát hiện trùng lặp GPS và chuyển giọng nói tiếng Việt thành văn bản.{% endif %}</p>
         </article>
 
         <article class="oc-bento-card oc-reveal">
@@ -230,11 +230,11 @@
           <p>
             {% if is_en %}
               When a citizen submits a report with photos and GPS coordinates, the platform runs a
-              <strong>closed-loop 4-step pipeline</strong>: Gateway JWT verification, PhoBERT urgency &amp; unit triage,
+              <strong>closed-loop 4-step pipeline</strong>: Gateway JWT verification, E5 unit triage &amp; attention scoring,
               SeaweedFS S3 media storage, and SLA workflow initialization for the assigned unit.
             {% else %}
               Khi công dân gửi một phản ánh kèm ảnh và GPS, hệ thống tự động đi qua
-              <strong>4 bước khép kín</strong>: xác thực danh tính tại Gateway, phân tích mức độ khẩn cấp bằng PhoBERT,
+              <strong>4 bước khép kín</strong>: xác thực danh tính tại Gateway, phân luồng đơn vị và mức cần chú ý bằng E5,
               lưu ảnh vào SeaweedFS S3 và khởi tạo quy trình SLA cho đúng đơn vị phụ trách.
             {% endif %}
           </p>
@@ -267,7 +267,7 @@
           <a href="{{ ('en/modules/ai-service/' if is_en else 'modules/ai-service/') | url }}" class="oc-repo-card">
             <span class="oc-repo-tag">{% if is_en %}Layer 2 &middot; AI Engine{% else %}Lớp 2 &middot; AI Engine{% endif %}</span>
             <h3>opencity-ai</h3>
-            <p>{% if is_en %}PhoBERT Multi-Task (triage, urgency, Haversine deduplication) and Wav2Vec2 Vietnamese ASR.{% else %}PhoBERT Multi-Task (phân loại, khẩn cấp, trùng lặp Haversine) và Wav2Vec2 Vietnamese ASR.{% endif %}</p>
+            <p>{% if is_en %}Multilingual E5 (triage, attention level, Haversine deduplication) and PhoWhisper Vietnamese ASR.{% else %}Multilingual E5 (phân loại, mức cần chú ý, trùng lặp Haversine) và PhoWhisper Vietnamese ASR.{% endif %}</p>
           </a>
           <a href="{{ ('en/modules/frontend-web/' if is_en else 'modules/frontend-web/') | url }}" class="oc-repo-card">
             <span class="oc-repo-tag">{% if is_en %}Layer 3 &middot; Web Portal{% else %}Lớp 3 &middot; Web Portal{% endif %}</span>
