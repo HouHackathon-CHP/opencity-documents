@@ -18,6 +18,14 @@
 
 Step-by-step guide to running the complete ecosystem — **DX-OS Core**, **OpenCity Backend**, **OpenCity AI**, **OpenCity Frontend**, and **OpenCity Mobile** — on your local machine.
 
+!!! abstract "Summary: 6 steps (about 15–25 minutes; the first run downloads Docker images)"
+    1. Install Docker, Python 3.10+, Node.js 20+ (and Android Studio for the app) → section 1.
+    2. Create `dxos-core/.env` from the template → section 2.
+    3. `docker compose ... up --build -d`, then run the two bootstrap scripts → section 3.
+    4. **Verify the stack** with the checklist → section 3.1.
+    5. `npm ci && npm run dev` for the Web Portal → section 5.
+    6. (Optional) `adb reverse`, then Run the Android app → section 6.
+
 ---
 
 ## 1. System Requirements
@@ -107,6 +115,38 @@ python scripts\smoke_app.py
 python scripts\seed_dashboard_demo.py
 ```
 
+### 3.1. Verify the stack is ready
+
+Run `docker compose ... ps`. A correct result lists **8 services**, all `Up` (`postgres` also shows `(healthy)`):
+
+```text
+NAME                           SERVICE            STATUS                 PORTS
+dxos-core-data-1               data               Up
+dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000->8000/tcp
+dxos-core-identity-1           identity           Up                     0.0.0.0:8081->8080/tcp
+dxos-core-object-store-1       object-store       Up
+dxos-core-opencity-ai-1        opencity-ai        Up
+dxos-core-opencity-backend-1   opencity-backend   Up
+dxos-core-postgres-1           postgres           Up (healthy)
+dxos-core-workflow-1           workflow           Up
+```
+
+Then try these. The last column is the expected result:
+
+| Open / run | Expected | If different |
+| --- | --- | --- |
+| `curl http://localhost:8000/health` | `{"status":"ok","service":"gateway"}` | Gateway is down: `docker compose logs gateway` |
+| `curl http://localhost:8081/realms/dxos/.well-known/openid-configuration` | OIDC JSON, HTTP `200` | Keycloak is still starting (1–2 minutes on first run); wait and retry |
+| Open `http://localhost:8000/api/opencity/docs` in a browser | The Swagger page below | See *503 opencity is unavailable* under Troubleshooting |
+
+<figure markdown>
+  ![OpenCity Domain API Swagger](../../assets/screens/api-swagger.jpg)
+  <figcaption>The backend Swagger page. Use **Authorize** (top right) to paste an access token for endpoints that need sign-in.</figcaption>
+</figure>
+
+!!! note "`401 Bearer token required` is normal"
+    Calling `GET /api/opencity/health` without a token returns `{"detail":"Bearer token required"}`. That is the Gateway protecting the API as designed, **not an error**.
+
 ---
 
 ## 4. Start the AI Service (`opencity-ai`) — Optional Standalone
@@ -138,6 +178,18 @@ Access the local endpoints:
 - **Web Portal:** `http://localhost:3000` (Official production portal at [https://opencity.id.vn/](https://opencity.id.vn/))
 - **API Gateway & Swagger Docs:** `http://localhost:8000/api/opencity/docs`
 - **Keycloak Admin Console:** `http://localhost:8081`
+
+<figure markdown>
+  ![Web Portal running locally](../../assets/screens/web-dashboard.jpg)
+  <figcaption>The Web Portal at `localhost:3000`. If you see this, the frontend and backend are connected.</figcaption>
+</figure>
+
+Click **Đăng nhập** (Sign in, top right) to reach Keycloak, then use an account from [section 7](#7-17-test-accounts-by-role):
+
+<figure markdown>
+  ![DX-OS sign-in page](../../assets/screens/keycloak-login.jpg)
+  <figcaption>The DX-OS sign-in page. No account yet? Click **Register**.</figcaption>
+</figure>
 
 !!! warning "OIDC Login Hostname Note"
     Always access the portal via `http://localhost:3000` (do not use `127.0.0.1`) because `localhost:3000` is the registered origin in Keycloak `dxos-web` and Gateway `CORS_ORIGINS`.
@@ -199,3 +251,27 @@ Corresponding passwords are defined in `dxos-core/.env`:
 ??? question "126 wards or bus stops map has empty data"
     - Ensure `data/wards_boundaries.geojson` and `data/bus_osm.geojson` exist inside `opencity-backend` and are readable by the container.
     - On the first request to `GET /api/opencity/wards` or `GET /api/opencity/bus/stops`, the backend automatically seeds the data into SQLite.
+
+??? question "The page spins on "Đang tải dữ liệu đô thị…" forever"
+    - The first `npm run dev` load compiles many modules and can take 20–40 seconds. Wait, or use `npm run build && npm run preview`.
+    - Open DevTools (F12) → *Network*. Red requests to `localhost:8000` or `localhost:8081` mean the stack is not ready; recheck section 3.1.
+
+??? question "Keycloak says `Invalid parameter: redirect_uri`"
+    - You opened the web app on an origin other than `http://localhost:3000` (for example port 4173 from `vite preview`, or `127.0.0.1`). The `dxos-web` client only accepts registered redirects.
+    - Re-run `python ..\dxos-core\scripts\smoke.py`, or add the origin under *Valid redirect URIs* of client `dxos-web` in Keycloak Admin (`http://localhost:8081`).
+
+??? question "The Android app cannot connect, or sign-in loops"
+    - Re-run `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:8000 tcp:8000`. Both must be repeated after every emulator restart.
+    - Check `GATEWAY_URL` and `IDENTITY_URL` in `local.properties` (see [Android app](../modules/mobile-app.md)).
+
+??? question "Gradle fails with only `What went wrong: 25.0.2`"
+    Gradle `8.11.1` cannot run on JDK 25. Point `JAVA_HOME` to JDK 21 for that session:
+    `$env:JAVA_HOME = "C:\Users\<you>\.jdks\jbr-21.0.11"` then `.\gradlew.bat assembleDebug`.
+
+??? question "The map does not zoom to my location"
+    - Browsers only allow geolocation on `https://` or `localhost`; allow the permission prompt.
+    - Desktops have no GPS; wifi positioning can be tens to hundreds of metres off. Try a phone, or Chrome DevTools → *More tools → Sensors → Location*.
+
+??? question "Port 3000, 8000 or 8081 is already in use"
+    - Windows: `netstat -ano | findstr :3000`, then `taskkill /PID <pid> /F`.
+    - Linux/macOS: `lsof -i :3000`, then `kill <pid>`.

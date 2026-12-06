@@ -43,7 +43,7 @@ flowchart TB
 
     subgraph Domain["Lớp 2 — Nghiệp vụ Đô thị & AI (Chỉ chạy mạng nội bộ)"]
         API["opencity-backend\nFastAPI + SQLite + WAQI / OSM"]
-        AI["opencity-ai\nPhoBERT Multi-Task + Wav2Vec2 ASR"]
+        AI["opencity-ai\nE5 + PhoWhisper ASR + VieNeu TTS"]
     end
 
     subgraph Core["Lớp 1 — Dịch vụ Lõi Nội bộ (Chỉ chạy mạng nội bộ)"]

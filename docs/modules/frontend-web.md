@@ -69,3 +69,59 @@ npm run check:catalog    # Kiểm tra tính toàn vẹn services/catalog.json
 npm run check:licenses   # Kiểm tra giấy phép toàn bộ npm packages
 npm run build            # Kiểm tra TypeScript & đóng gói production (dist/)
 ```
+
+## 5. Đọc màn hình theo việc người dùng làm
+
+Mỗi file trong `src/pages/` là một quầy. Người dùng không cần biết tên file, nhưng người sửa code thì cần.
+
+| Người dùng muốn | Mở trang | Cần đăng nhập? |
+| --- | --- | --- |
+| Tìm một dịch vụ trong 60 mục | `CatalogPage` | Không. Yêu thích lưu trên máy |
+| Xem không khí, xe buýt, đỗ xe, xã/phường, du lịch, trường, bệnh viện | `AirQualityPage`, `BusSearchPage`, `ParkingPage`, `WardMapPage`, `TourismPage`, `EducationPage`, `HealthcarePage` | Không |
+| Đọc tin hoặc gọi đường dây nóng | `BulletinsPage`, `HotlinesPage` | Không |
+| Gửi phản ánh, kể cả trên bản đồ | `ReportsPage`, `ReportsMapPage` | Có |
+| Đặt lịch, làm khảo sát, góp ý thủ tục hoặc doanh nghiệp | `AppointmentsPage`, `SurveysPage`, `AdministrativeFeedbackPage`, `BusinessFeedbackPage` | Có |
+| Xem thông báo, nhóm, ý kiến cộng đồng | `NotificationsPage`, `CommunityGroupsPage`, `SocialFeedbackPage` | Có |
+| Theo dõi hạn xử lý | `ReportsDashboardPage` | Điều phối viên hoặc quản trị |
+| Sửa dữ liệu xã/phường, quản trị, truyền thông | `DigitalWardPage`, `AdminPage`, `CommunicationsPage` | Cán bộ đúng vai |
+
+Menu ẩn mục khi người dùng không có quyền. Đó chỉ là sự lịch sự trên giao diện. Nếu ai đó gõ thẳng URL, Gateway và backend vẫn từ chối.
+
+Đường kể đầy đủ, từ lúc bấm gửi đến lúc cán bộ nhận việc, nằm ở [Đọc hệ thống dễ hiểu](../guide/plain-language.md).
+
+## 6. Ảnh chụp màn hình
+
+Hướng dẫn thao tác từng bước có ở [Hướng dẫn sử dụng](../guide/user-guide.md). Dưới đây là các màn hình chính để đối chiếu với tên route:
+
+| Route | Màn hình |
+| --- | --- |
+| `/` | Trung tâm Đô thị (dashboard tổng quan) |
+| `/bus-search` | Tra cứu, tìm đường xe buýt, điểm dừng |
+| `/healthcare`, `/education`, `/tourism`, `/parking` | Tra cứu tiện ích kèm chỉ đường ngay trên bản đồ |
+| `/air-quality` | Chất lượng không khí VN-AQI |
+| `/ward-map` | Bản đồ 126 xã/phường |
+
+<figure markdown>
+  ![Trung tâm Đô thị](../assets/screens/web-dashboard.jpg)
+  <figcaption>Route `/`: Trung tâm Đô thị.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Kết quả tìm đường xe buýt](../assets/screens/web-bus-result.jpg)
+  <figcaption>Route `/bus-search?tab=find`: kết quả tìm đường xe buýt, đoạn đi bộ vẽ nét đứt theo đường phố.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Chỉ đường trong trang](../assets/screens/web-directions.jpg)
+  <figcaption>Chỉ đường đi bộ ngay trên bản đồ của trang Y tế (`DirectionsPanel`).</figcaption>
+</figure>
+
+### Chỉ đường trong trang (`DirectionsPanel`)
+
+Thành phần `src/components/DirectionsPanel.tsx` dùng chung cho Y tế, Giáo dục, Du lịch, Đỗ xe và trang xe buýt:
+
+- Ba nút **Xe buýt** (đầu tiên, nhấn mạnh), **Đi bộ**, **Xe cộ**. Xe buýt chuyển sang `/bus-search?tab=find&to_lat=…&to_lng=…&to_name=…`.
+- Đường đi bộ và đường xe lấy từ `routing.openstreetmap.de` (`routed-foot`, `routed-car`); nếu dịch vụ lỗi, vẽ đường thẳng và ghi chú *ước tính theo đường thẳng*.
+- Trong lúc đi, `watchUser()` theo dõi vị trí liên tục. Nếu vị trí cách lộ trình quá **45 m** trong 2 lần định vị liên tiếp (sai số dưới 80 m, cách lần trước tối thiểu 8 giây), lộ trình được tính lại từ vị trí hiện tại.
+- Mũi tên hướng nhìn lấy từ GPS khi di chuyển, hoặc la bàn của thiết bị khi đứng yên. Máy tính không có la bàn thì hiện mũi tên mờ chỉ hướng camera.
+- Hook `useLiveUser` (`src/lib/useLiveUser.ts`) hiện chấm vị trí và zoom vào người dùng ở lần định vị đầu tiên trên các trang bản đồ.

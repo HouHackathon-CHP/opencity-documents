@@ -19,41 +19,46 @@
 <div class="oc-tldr" markdown="1">
 <div class="oc-tldr-title">Hiểu nhanh trong 30 giây</div>
 `opencity-ai` giúp hệ thống **đọc hiểu và nghe hiểu tiếng Việt** tự động:
-1. **Đọc phản ánh (PhoBERT Multi-Task)**: Đọc câu chữ của người dân để biết ngay việc này thuộc đội nào (*Hạ tầng*, *Môi trường*, *Giao thông*...), có khẩn cấp không, và gần đó đã có ai báo trùng chưa.
-2. **Nghe giọng nói (Wav2Vec2 ASR)**: Người dân chỉ cần bấm mic nói, AI tự chuyển thành văn bản tiếng Việt và điền sẵn tiêu đề + danh mục.
+1. **Đọc phản ánh (Multilingual E5 Small)**: Đọc câu chữ của người dân để biết ngay việc này thuộc đội nào (*Hạ tầng*, *Môi trường*, *Giao thông*...), mức cần chú ý, và gần đó đã có ai báo trùng chưa.
+2. **Nghe giọng nói (PhoWhisper Tiny)**: Người dân bấm mic nói, AI chuyển thành văn bản tiếng Việt và gợi ý tiêu đề, danh mục.
+3. **Đọc to biên nhận (VieNeu-TTS Nano)**: Khi máy chủ có GPU, dịch vụ đọc biên nhận bằng giọng tiếng Việt.
 </div>
 
 ---
 
-## 1. Hai Động cơ AI Cốt lõi
+## 1. Ba mô hình sử dụng
 
-### 1.1. PhoBERT Multi-Task (`vinai/phobert-base-v2`)
-Thay vì phải chạy 3 mô hình riêng lẻ tốn RAM/GPU, dịch vụ chạy **1 mô hình xương sống PhoBERT** (đã học trên 20GB văn bản tiếng Việt) gắn với **3 đầu ra (Heads)** chạy song song:
+### 1.1. Multilingual E5 Small (`intfloat/multilingual-e5-small`, MIT)
+Chạy qua ONNX Runtime trên CPU, đã ghim revision và kiểm tra SHA-256. Mô hình mã hóa văn bản tiếng Việt thành vector (embedding) để làm ba việc:
 
-| Đầu ra (Head) | Nhiệm vụ | Kết quả trả về |
+| Việc | Cách làm | Kết quả trả về |
 | --- | --- | --- |
-| **Head 1 · Phân loại đơn vị** | Phân loại 12 nhóm sự cố dân sinh và ánh xạ về 4 đơn vị tiếp nhận | `infrastructure` (Hạ tầng & chiếu sáng), `environment` (Môi trường & cây xanh), `transport` (Giao thông), `intake` (Tiếp nhận chung) |
-| **Head 2 · Mức độ khẩn cấp** | Phát hiện tình huống nguy hiểm (sập đổ, cháy nổ, ngập lụt, mất an toàn) | `high` (Khẩn cấp), `normal` (Bình thường), `low` (Thấp) |
-| **Head 3 · Phát hiện trùng lặp** | So sánh ý nghĩa câu văn kết hợp khoảng cách GPS (**Haversine**) & thời gian | Danh sách các hồ sơ cũ gần giống nhất kèm điểm tương đồng (`similarity`) |
+| **Xếp hạng đơn vị** | So khớp embedding của phản ánh với nhãn và ví dụ tham chiếu | `ranked_labels`: danh sách đơn vị kèm điểm |
+| **Mức cần chú ý** | Dựa trên tín hiệu trong câu chữ (`signals`) | Mức ưu tiên gợi ý cho người điều phối |
+| **Phát hiện trùng lặp** | So sánh ý nghĩa câu văn, kết hợp khoảng cách GPS (**Haversine**) và thời gian | `similar`: các hồ sơ cũ gần giống kèm `similarity` |
 
-### 1.2. Nhận dạng Giọng nói Tiếng Việt (`Wav2Vec2 Vietnamese ASR`)
-- Sử dụng mô hình **Wav2Vec2 Vietnamese** (tiền huấn luyện trên 13.000 giờ giọng nói tiếng Việt, giấy phép **Apache 2.0**).
-- Hỗ trợ các định dạng âm thanh phổ biến: `WebM`, `WAV`, `MP3`, `OGG`, `M4A`.
-- Có sẵn trang thử nghiệm trực quan ngay tại đường dẫn gốc `GET /` của microservice.
+### 1.2. Nhận dạng giọng nói (`vinai/PhoWhisper-tiny`, BSD-3-Clause)
+- Mô hình PhoWhisper Tiny của VinAI, tinh chỉnh cho tiếng Việt, chạy trên CPU.
+- Nhận tệp **WAV PCM** (`audio`), trả về văn bản cùng gợi ý tiêu đề, lĩnh vực, đơn vị và mức ưu tiên (do E5 tính).
+- Có sẵn trang thử nghiệm tại đường dẫn gốc `GET /` của microservice.
+
+### 1.3. Tổng hợp giọng nói (VieNeu-TTS v3 Nano, Apache-2.0)
+Chỉ hoạt động với cấu hình GPU. Nhận văn bản tối đa 120 ký tự và trả WAV 24 kHz.
 
 ---
 
 ## 2. Chi tiết Các API Endpoint
 
 ### <span class="oc-method oc-get">GET</span> `/health`
-Kiểm tra dịch vụ đã nạp xong mô hình chưa và đang chạy bằng `cuda` (GPU) hay `cpu`.
+Kiểm tra dịch vụ đã nạp xong model văn bản và giọng nói chưa, đang chạy bằng `cuda` hay `cpu`. Trả về 503 nếu thiếu tệp hoặc sai SHA-256.
 
 ```json
 {
   "status": "ok",
   "service": "opencity-ai",
-  "ai_model": "phobert-base-v2-multitask",
-  "model_version": "phobert-base-v2-multitask-civic"
+  "device": "cpu",
+  "model_version": "multilingual-e5-small-<revision>-v1",
+  "voice_model_version": "phowhisper-tiny-<revision>"
 }
 ```
 
@@ -86,48 +91,76 @@ Phân tích nội dung văn bản phản ánh, xếp hạng đơn vị thụ lý
 
     ```json
     {
-      "model_version": "phobert-base-v2-multitask-civic",
+      "model_version": "multilingual-e5-small-<revision>-v1",
       "ranked_labels": [
         { "label": "infrastructure", "score": 0.985 },
         { "label": "transport", "score": 0.012 },
         { "label": "environment", "score": 0.002 },
         { "label": "intake", "score": 0.001 }
       ],
-      "signals": ["cột", "điện", "nguy_hiểm"],
+      "signals": ["cột điện", "nguy hiểm"],
       "similar": [
         { "id": "rep_123", "similarity": 0.92 }
       ]
     }
     ```
 
-### <span class="oc-method oc-post">POST</span> `/api/opencity/reports/voice-transcribe`
-Nhận file âm thanh (`audio`), trả về văn bản tiếng Việt đã giải mã cùng tiêu đề ngắn, danh mục và mức độ khẩn cấp gợi ý.
+### <span class="oc-method oc-post">POST</span> `/transcribe`
+Nhận tệp WAV PCM (`audio`), trả về văn bản tiếng Việt đã giải mã cùng tiêu đề ngắn, danh mục và mức ưu tiên gợi ý.
+
+### <span class="oc-method oc-post">POST</span> `/synthesize`
+Nhận JSON có `text` (tối đa 120 ký tự), trả WAV tiếng Việt khi image GPU đã nạp VieNeu Nano.
+
+Backend gọi dịch vụ với `X-Internal-Secret` và `X-DXOS-Tenant`; hãy giữ dịch vụ trong mạng nội bộ.
 
 ---
 
 ## 3. Khởi chạy & Kiểm thử Độc lập
 
-=== "Python (GPU CUDA / CPU)"
+=== "Python (CPU)"
+
+    Cần Python 3.10 trở lên. Dịch vụ không đi kèm trọng số, phải tải về và kiểm tra SHA-256 trước khi chạy.
 
     ```bash
     cd opencity-ai
     python -m venv .venv
-    source .venv/bin/activate  # Hoặc .venv\Scripts\activate trên Windows
-    pip install -r requirements.txt -r requirements-dev.txt
-    uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+    python -m pip install -r requirements.txt
+    python -m scripts.fetch_embedding_model   # E5 Small
+    python -m scripts.fetch_voice_model       # PhoWhisper Tiny
+    uvicorn app.main:app --host 127.0.0.1 --port 8090
     ```
 
+    Dùng cổng **8090** để không trùng gateway DX-OS (8000). Có thể đặt `OPENCITY_MODEL_DIR` và `OPENCITY_VOICE_MODEL_DIR` trước khi tải; mặc định lưu ở `~/.cache/opencity/e5-small` và `~/.cache/opencity/phowhisper-tiny`.
+
 === "Docker"
+
+    Image tự tải trọng số đã ghim và kiểm tra SHA-256 lúc build. Bản mặc định chạy E5 và PhoWhisper trên CPU; `Dockerfile.gpu` thêm VieNeu Nano trên GPU.
 
     ```bash
     cd opencity-ai
     docker build -t opencity-ai .
-    docker run -d -p 8000:8000 --name opencity-ai opencity-ai
+    docker run -d -p 8090:8000 --name opencity-ai opencity-ai
     ```
+
+    Trong stack Compose của DX-OS, dịch vụ này đã được nối sẵn, không cần chạy tay.
 
 === "Kiểm thử & Kiểm tra Giấy phép"
 
     ```bash
+    python -m pip install -r requirements-dev.txt
     python -m pytest -q
     python scripts/check_direct_licenses.py
     ```
+
+---
+
+## 4. Giấy phép mô hình
+
+| Mô hình | Vai trò | Giấy phép |
+| --- | --- | --- |
+| [Multilingual E5 Small](https://huggingface.co/intfloat/multilingual-e5-small) | Xếp hạng đơn vị, báo trùng | MIT |
+| [PhoWhisper Tiny](https://huggingface.co/vinai/PhoWhisper-tiny) | Giọng nói sang chữ | BSD-3-Clause |
+| VieNeu-TTS v3 Nano | Đọc biên nhận (GPU) | Apache-2.0 |
+
+Mã nguồn của dịch vụ theo Apache-2.0. Nhóm không dùng PhoBERT vì giấy phép AGPL gây vướng khi phân phối. Chi tiết phiên bản và checksum nằm trong `docs/license-audit.md` của repo `opencity-ai`.

@@ -58,20 +58,104 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 ```
 
 ### Step 2: Build & Run
-1. Open `opencity-mobile` in **Android Studio** (ensure **JDK 21** is selected).
-2. Click **Run** (or run `./gradlew.bat :app:installDebug`).
-3. Sign in with the sample citizen account `dxos-citizen` (password `DEMO_CITIZEN_PASSWORD` in `dxos-core/.env`).
+1. Install **Android Studio** with **JDK 21** (Temurin 21 or JBR 21). In Android Studio: **Settings → Build Tools → Gradle → Gradle JDK = 21**.
+2. Open the `opencity-mobile` folder. Android Studio creates `local.properties` with your machine's `sdk.dir`. That file is **not committed**.
+3. Do **not** put `org.gradle.java.home=C:\\Users\\...` in the repo `gradle.properties`. If your machine needs a private JDK path, put it in `%USERPROFILE%\.gradle\gradle.properties` (Windows) or `~/.gradle/gradle.properties` (macOS/Linux).
+4. Click **Run**, or run:
+   ```powershell
+   .\gradlew.bat :app:installDebug
+   ```
+   The APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
+5. Sign in with `dxos-citizen` (password `DEMO_CITIZEN_PASSWORD` in `dxos-core/.env`).
+
+Other people cloning the repo do **not** need your `gradle.properties`. The repo only keeps shared settings (`android.useAndroidX`, Gradle memory). Each machine picks its own JDK 21 and SDK.
 
 ---
 
 ## 4. Build Variants (`debug` vs `release`)
 
-By default, `debug` builds connect to `http://localhost:8081` and `http://127.0.0.1:8000`. Override endpoints via `local.properties` (untracked):
+By default, `debug` builds connect to `http://localhost:8081` (Keycloak) and `http://127.0.0.1:8000` (Gateway). Override them in `local.properties` (untracked). Names must match `app/build.gradle.kts`:
 
 ```properties
-OPENCITY_GATEWAY_URL=http://10.0.2.2:8000
-OPENCITY_ISSUER_URL=http://10.0.2.2:8081/realms/dxos
+# Local machine + emulator
+GATEWAY_URL=http://127.0.0.1:8000
+IDENTITY_URL=http://localhost:8081
+
+# Or the live server (HTTPS)
+# GATEWAY_URL=https://opencity.id.vn
+# IDENTITY_URL=https://opencity.id.vn/kc
 ```
+
+The app appends `/api/opencity/...` and `/realms/dxos/...` itself. Do not paste the full web login URL (`client_id=dxos-web&redirect_uri=...`) here. The app client is `dxos-mobile` with redirect `opencity://auth`.
 
 !!! warning "Note for `release` builds"
     `release` builds strictly block cleartext HTTP traffic; configure a public HTTPS domain and matching OIDC redirect URIs in Keycloak before production release.
+
+## 5. What the phone does in someone's hand
+
+The five items along the bottom: **Explore**, **Reports**, **News**, **Map**, **Account**.
+
+| Item | What the person does | Main file |
+| --- | --- | --- |
+| Explore | Open air, buses, parking, tourism, schools, clinics, wards, appointments, surveys, groups, hotlines | `AirQualityScreen`, `BusNetworkScreen`, `ParkingScreen`, `TourismScreen`, `EducationScreen`, `HealthcareScreen`, `DigitalWardScreen`, `AppointmentsScreen`, `CommunityGroupsScreen`, `HotlinesScreen` |
+| Reports | Write, photograph, speak, or keep a draft when the network drops | `NewReportScreen`, `SocialFeedbackScreen`, `AdministrativeFeedbackScreen`, `BusinessFeedbackScreen` |
+| News | Read bulletins and the inbox | `NotificationsScreen` and the news screen |
+| Map | Type an origin and a destination, pick a suggestion under the field you are typing in, or drop a pin and drag the map. Once a route exists, the camera frames the line between the two points. Buildings extrude in 3D when you zoom in | `MapScreen`, `GreenRouteScreen` |
+| Account | Sign in with Keycloak and see your own roles | the account screen in `Screens.kt` |
+
+The two origin and destination fields belong to the map work on the directions feature branch. `dev` may not include that part yet. After it is merged, the behavior above is what a person sees.
+
+The app does not decide which unit handles a report. It sends text, a photo, and coordinates. The backend and the AI suggest, and an officer assigns.
+
+[Read the system, simply](../guide/plain-language.md) continues the path after the app has sent the request.
+
+## 6. Screenshots
+
+Captured on a **Pixel 6a** emulator against the local stack. Per-screen walkthrough: [illustrated user guide](../guide/user-guide.md#part-b-android-app).
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Explore](../../assets/screens/app-home.jpg)
+  <figcaption>Explore</figcaption>
+</figure>
+
+<figure markdown>
+  ![Map](../../assets/screens/app-map.jpg)
+  <figcaption>Map</figcaption>
+</figure>
+
+<figure markdown>
+  ![Bus](../../assets/screens/app-bus-pick.jpg)
+  <figcaption>Bus trip planner</figcaption>
+</figure>
+
+</div>
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Healthcare](../../assets/screens/app-healthcare.jpg)
+  <figcaption>Healthcare & emergency</figcaption>
+</figure>
+
+<figure markdown>
+  ![Detail](../../assets/screens/app-facility-detail.jpg)
+  <figcaption>Facility detail</figcaption>
+</figure>
+
+<figure markdown>
+  ![Route](../../assets/screens/app-route.jpg)
+  <figcaption>Route</figcaption>
+</figure>
+
+</div>
+
+### Map directions behaviour
+
+- Mode order in the directions card is **Bus**, **Walk**, **Drive**; the default is bus.
+- After you pick a destination, the camera **zooms to the start point** (your position) instead of fitting the whole route; use `+`/`−` or gestures to zoom out.
+- While a bus journey is shown, the zoom, locate and refresh buttons stay visible just above the journey card.
+
+!!! warning "Build error `25.0.2`"
+    Gradle 8.11.1 cannot run on JDK 25. Set `JAVA_HOME` to JDK 21 (see [Local Stack Setup](../getting-started/local-setup.md)).

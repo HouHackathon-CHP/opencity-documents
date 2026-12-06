@@ -43,7 +43,7 @@ flowchart TB
 
     subgraph Domain["Layer 2 — Civic Domain & AI (Internal Network Only)"]
         API["opencity-backend\nFastAPI + SQLite + WAQI / OSM"]
-        AI["opencity-ai\nPhoBERT Multi-Task + Wav2Vec2 ASR"]
+        AI["opencity-ai\nE5 + PhoWhisper ASR + VieNeu TTS"]
     end
 
     subgraph Core["Layer 1 — Core Internal Services (Internal Network Only)"]
