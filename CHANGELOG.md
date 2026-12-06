@@ -8,14 +8,21 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 ## Chưa phát hành
 
 ### Bảo trì
+- **brand**: thiết kế logo - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [fc05c50](https://github.com/HouHackathon-CHP/opencity-documents/commit/fc05c5086718bee0f6aa0e61e023ec98028faac4)
 - **license**: add license - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [33f221c](https://github.com/HouHackathon-CHP/opencity-documents/commit/33f221cb6c8e8bc8206074d05b3fab6a4b859bb8)
 
 ### Các thay đổi khác
+- Merge pull request #3 from HouHackathon-CHP/dev - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [4508947](https://github.com/HouHackathon-CHP/opencity-documents/commit/4508947f069617ed91f6040316f9644a8417a52b)
+- Merge pull request #5 from HouHackathon-CHP/docs/responsive-layout - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [bf846fd](https://github.com/HouHackathon-CHP/opencity-documents/commit/bf846fd3cdd6e247c4072005c51be49846126746)
+- sidebar fix - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [e192c6d](https://github.com/HouHackathon-CHP/opencity-documents/commit/e192c6d7e66210ee1d1f2fb630ce17193855feac)
+- Merge pull request #2 from HouHackathon-CHP/docs/responsive-layout - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [ce42500](https://github.com/HouHackathon-CHP/opencity-documents/commit/ce42500251bf5dee57ea46adcca12ecb3044bf71)
 - Merge pull request #1 from HouHackathon-CHP/dev - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [8875cf9](https://github.com/HouHackathon-CHP/opencity-documents/commit/8875cf9153680a25f08ebacd4967ee3f7a222d03)
 - Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [809e781](https://github.com/HouHackathon-CHP/opencity-documents/commit/809e7819b30bf24d65d0a5625a867b8026b9ae03)
 - Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [c2f6092](https://github.com/HouHackathon-CHP/opencity-documents/commit/c2f6092b59f5b30e3a20adb25eb64a299eb0186a)
 
 ### Tài liệu
+- **layout**: responsive & bổ sung thêm thông tin cho docs - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [5a689d0](https://github.com/HouHackathon-CHP/opencity-documents/commit/5a689d08cb408b381b60aaaf46a023a2c6cbad02)
+- **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [a97681b](https://github.com/HouHackathon-CHP/opencity-documents/commit/a97681b6b426deab78dd01af855684c244238de7)
 - **readme**: add NOTICE, CODE_OF_CONDUCT and member links - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [08c391c](https://github.com/HouHackathon-CHP/opencity-documents/commit/08c391c9aeeea585d88821a3fc9b270dffeed93a)
 - **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [145e7c6](https://github.com/HouHackathon-CHP/opencity-documents/commit/145e7c65521259e20fb05daa74f273bbad2dacbc)
 - **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [f61061c](https://github.com/HouHackathon-CHP/opencity-documents/commit/f61061cfa39304a7829055d15e69615ddee8fbbd)
@@ -24,6 +31,9 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Đã sửa
 - fixed(readme) - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [fdf02fd](https://github.com/HouHackathon-CHP/opencity-documents/commit/fdf02fd7a642b7324ae59c70621ee1a147231661)
+
+### Đã thêm
+- **docs**: add image & change AI model - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [eff9e99](https://github.com/HouHackathon-CHP/opencity-documents/commit/eff9e991e883eb70735da0c6f3e9d6439059ffaa)
 ## [1.0.0] - 2026-11-28
 
 ### Các thay đổi khác
