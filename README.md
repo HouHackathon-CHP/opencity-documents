@@ -1,4 +1,19 @@
+<!-- Copyright 2026 HouHackathon-CHP
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License. -->
 <div align="center">
+
+<img src="docs/assets/brand/logo-3d.png" alt="OpenCity" width="140">
 
 # OpenCity & DX-OS Documentation
 
@@ -43,7 +58,7 @@ Tài liệu được xây dựng bằng **MkDocs** và **Material for MkDocs**, 
 | **Tổng quan** | [docs/index.md](docs/index.md) | Giới thiệu hệ sinh thái OpenCity & DX-OS, tầm nhìn và bản đồ phân hệ. |
 | **Bắt đầu nhanh** | [Khởi chạy Local Stack](docs/getting-started/local-setup.md) | Hướng dẫn dựng toàn bộ Docker stack, smoke test và chạy Web/Mobile cục bộ. |
 | **Kiến trúc & Bảo mật** | [Kiến trúc 3 tầng & AI](docs/architecture/overview.md)<br>[Xác thực OIDC & Phân quyền RBAC](docs/architecture/auth-rbac.md)<br>[Lõi DX-OS Core](docs/core/dxos-core.md) | Mô hình 3 tầng Headless, luồng OIDC + PKCE qua Keycloak, Gateway, Data, Workflow & Object Store. |
-| **Các Phân hệ OpenCity** | [Backend Domain API](docs/modules/backend-api.md)<br>[Dịch vụ AI (PhoBERT & ASR)](docs/modules/ai-service.md)<br>[Web Portal (React 19)](docs/modules/frontend-web.md)<br>[Ứng dụng Android (Kotlin)](docs/modules/mobile-app.md) | Đặc tả API, mô hình AI tiếng Việt, kiến trúc giao diện Web & ứng dụng Android bản địa. |
+| **Các Phân hệ OpenCity** | [Backend Domain API](docs/modules/backend-api.md)<br>[Dịch vụ AI (E5, PhoWhisper & VieNeu)](docs/modules/ai-service.md)<br>[Web Portal (React 19)](docs/modules/frontend-web.md)<br>[Ứng dụng Android (Kotlin)](docs/modules/mobile-app.md) | Đặc tả API, mô hình AI tiếng Việt, kiến trúc giao diện Web & ứng dụng Android bản địa. |
 | **Vận hành & Cộng đồng** | [Kiểm thử & CI/CD](docs/operations/testing-cicd.md)<br>[Đóng góp, Bảo mật & Liên hệ](docs/operations/community.md) | Quy trình kiểm thử tự động, GitHub Actions, chính sách bảo mật và hướng dẫn đóng góp. |
 
 ---

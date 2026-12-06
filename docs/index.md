@@ -48,9 +48,9 @@ hide:
 
     ---
 
-    Xem cách 3 tầng hệ thống phối hợp qua một ví dụ thực tế ngay bên dưới, sau đó dựng nhanh toàn bộ hệ thống trên máy trong 5 phút.
+    Xem cách 3 tầng hệ thống phối hợp qua một ví dụ thực tế ngay bên dưới, sau đó dựng toàn bộ hệ thống trên máy theo từng bước có ảnh minh họa (khoảng 15–25 phút lần đầu).
 
-    [:octicons-arrow-right-24: Khởi chạy Local Stack](getting-started/local-setup.md)
+    [:octicons-arrow-right-24: Khởi chạy Local Stack](getting-started/local-setup.md) · [Hướng dẫn sử dụng](guide/user-guide.md)
 
 -   :material-shield-lock:{ .lg .middle } **Tôi làm Backend / Kiến trúc / Bảo mật**
 
@@ -64,7 +64,7 @@ hide:
 
     ---
 
-    Khám phá mô hình **PhoBERT Multi-Task** phân loại phản ánh, đánh giá độ khẩn cấp, phát hiện trùng lặp GPS và nhận dạng giọng nói **Wav2Vec2**.
+    Khám phá mô hình **Multilingual E5** phân loại phản ánh, đánh giá mức cần chú ý, phát hiện trùng lặp GPS và nhận dạng giọng nói **PhoWhisper**.
 
     [:octicons-arrow-right-24: Dịch vụ AI Tiếng Việt](modules/ai-service.md)
 
@@ -144,7 +144,7 @@ flowchart LR
 
     subgraph L2["Lớp 2 · Nghiệp vụ & AI"]
         API["opencity-backend\nXử lý Nghiệp vụ Đô thị"]
-        AI["opencity-ai\nPhoBERT + Nhận dạng Giọng nói"]
+        AI["opencity-ai\nE5 + PhoWhisper + VieNeu TTS"]
     end
 
     subgraph L1C["Lớp 1 · Lưu trữ & Quy trình (dxos-core)"]
@@ -186,7 +186,7 @@ flowchart LR
 
     ---
 
-    Chạy mô hình **PhoBERT Multi-Task** (phân loại đơn vị, đánh giá mức độ khẩn cấp, phát hiện trùng lặp theo vị trí GPS) và **Wav2Vec2** chuyển giọng nói tiếng Việt thành văn bản.
+    Chạy mô hình **Multilingual E5** (phân loại đơn vị, đánh giá mức cần chú ý, phát hiện trùng lặp theo vị trí GPS) và **PhoWhisper** chuyển giọng nói tiếng Việt thành văn bản.
 
     [:octicons-arrow-right-24: Xem chi tiết Dịch vụ AI](modules/ai-service.md) · [GitHub](https://github.com/HouHackathon-CHP/opencity-ai)
 

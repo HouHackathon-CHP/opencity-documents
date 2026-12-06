@@ -23,8 +23,9 @@ theme:
   name: material
   custom_dir: overrides
   language: vi
+  logo: assets/images/logo.svg
+  favicon: assets/images/favicon.png
   icon:
-    logo: material/city-variant-outline
     repo: fontawesome/brands/github
   font:
     text: Roboto
@@ -91,13 +92,14 @@ nav:
   - Bắt đầu nhanh:
       - Đọc hệ thống dễ hiểu: guide/plain-language.md
       - Khởi chạy Local Stack: getting-started/local-setup.md
+      - Hướng dẫn sử dụng: guide/user-guide.md
   - Kiến trúc & Bảo mật:
       - Kiến trúc 3 tầng & AI: architecture/overview.md
       - Xác thực OIDC & Phân quyền RBAC: architecture/auth-rbac.md
       - Lõi DX-OS Core: core/dxos-core.md
   - Các Phân hệ OpenCity:
       - Backend Domain API: modules/backend-api.md
-      - Dịch vụ AI (PhoBERT & ASR): modules/ai-service.md
+      - Dịch vụ AI (E5 & PhoWhisper): modules/ai-service.md
       - Web Portal (React 19): modules/frontend-web.md
       - Ứng dụng Android (Kotlin): modules/mobile-app.md
   - Vận hành & Cộng đồng:
@@ -108,6 +110,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/zoom.js
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
 
 extra:

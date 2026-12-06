@@ -18,6 +18,14 @@
 
 Hướng dẫn dựng toàn bộ hệ sinh thái gồm **DX-OS Core**, **OpenCity Backend**, **OpenCity AI**, **OpenCity Frontend** và **OpenCity Mobile** trên máy cục bộ.
 
+!!! abstract "Tóm tắt 6 bước (khoảng 15–25 phút, lần đầu cần tải image Docker)"
+    1. Cài Docker, Python 3.10+, Node.js 20+ (và Android Studio nếu muốn chạy app) → mục 1.
+    2. Tạo `dxos-core/.env` từ file mẫu → mục 2.
+    3. `docker compose ... up --build -d`, rồi chạy 2 script khởi tạo → mục 3.
+    4. **Kiểm tra stack đã sẵn sàng** bằng checklist → mục 3.1.
+    5. `npm ci && npm run dev` cho Web Portal → mục 5.
+    6. (Tùy chọn) `adb reverse` rồi Run app Android → mục 6.
+
 ---
 
 ## 1. Yêu cầu Hệ thống
@@ -107,6 +115,38 @@ python scripts\smoke_app.py
 python scripts\seed_dashboard_demo.py
 ```
 
+### 3.1. Kiểm tra stack đã sẵn sàng
+
+Chạy `docker compose ... ps`. Kết quả đúng có **8 dịch vụ** cùng ở trạng thái `Up`, riêng `postgres` ghi thêm `(healthy)`:
+
+```text
+NAME                           SERVICE            STATUS                 PORTS
+dxos-core-data-1               data               Up
+dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000->8000/tcp
+dxos-core-identity-1           identity           Up                     0.0.0.0:8081->8080/tcp
+dxos-core-object-store-1       object-store       Up
+dxos-core-opencity-ai-1        opencity-ai        Up
+dxos-core-opencity-backend-1   opencity-backend   Up
+dxos-core-postgres-1           postgres           Up (healthy)
+dxos-core-workflow-1           workflow           Up
+```
+
+Rồi thử 3 địa chỉ sau. Cột cuối là kết quả mong đợi:
+
+| Bạn mở / chạy | Kết quả đúng | Nếu khác |
+| --- | --- | --- |
+| `curl http://localhost:8000/health` | `{"status":"ok","service":"gateway"}` | Gateway chưa chạy → xem `docker compose logs gateway` |
+| `curl http://localhost:8081/realms/dxos/.well-known/openid-configuration` | JSON cấu hình OIDC, HTTP `200` | Keycloak chưa khởi động xong (mất 1–2 phút lần đầu), đợi rồi thử lại |
+| Mở `http://localhost:8000/api/opencity/docs` trên trình duyệt | Trang Swagger như ảnh dưới | Xem mục *503 opencity is unavailable* ở phần xử lý sự cố |
+
+<figure markdown>
+  ![Swagger của OpenCity Domain API](../assets/screens/api-swagger.jpg)
+  <figcaption>Trang Swagger của backend. Nút **Authorize** (góc phải) để dán access token khi muốn thử các API cần đăng nhập.</figcaption>
+</figure>
+
+!!! note "`401 Bearer token required` là bình thường"
+    Gọi `GET /api/opencity/health` mà không có token sẽ trả `{"detail":"Bearer token required"}`. Đây là Gateway đang bảo vệ API đúng như thiết kế, **không phải lỗi**.
+
 ---
 
 ## 4. Khởi chạy Dịch vụ AI (`opencity-ai`) — Tùy chọn Độc lập
@@ -139,6 +179,18 @@ Truy cập các địa chỉ cục bộ:
 - **API Gateway & Swagger Docs:** `http://localhost:8000/api/opencity/docs`
 - **Keycloak Admin Console:** `http://localhost:8081`
 
+<figure markdown>
+  ![Web Portal chạy local](../assets/screens/web-dashboard.jpg)
+  <figcaption>Web Portal chạy ở `localhost:3000`. Nếu thấy màn hình này là frontend và backend đã nối đúng.</figcaption>
+</figure>
+
+Bấm **Đăng nhập** (góc phải trên) sẽ sang trang Keycloak. Nhập một trong các tài khoản ở [mục 7](#7-danh-sach-17-tai-khoan-kiem-thu-theo-vai-tro):
+
+<figure markdown>
+  ![Trang đăng nhập DX-OS](../assets/screens/keycloak-login.jpg)
+  <figcaption>Trang đăng nhập DX-OS. Chưa có tài khoản thì bấm **Register**.</figcaption>
+</figure>
+
 !!! warning "Lưu ý Hostname đăng nhập OIDC"
     Luôn truy cập bằng `http://localhost:3000` (không dùng `127.0.0.1`) vì đây là origin hợp lệ đã đăng ký với Keycloak `dxos-web` và danh sách `CORS_ORIGINS` của Gateway.
 
@@ -154,7 +206,40 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb reverse tcp:8000 tcp:8000
 ```
 
-Sau đó mở `opencity-mobile` trong Android Studio và bấm **Run** (hoặc `./gradlew.bat :app:installDebug`).
+Sau đó mở `opencity-mobile` trong Android Studio và bấm **Run** (hoặc build APK bằng dòng lệnh).
+
+!!! danger "Gradle báo lỗi chỉ có đúng `25.0.2`"
+    Gradle `8.11.1` của dự án **chưa chạy được trên JDK 25**. Nếu biến `JAVA_HOME` của máy trỏ tới JDK 25, `gradlew` dừng ngay với thông báo `What went wrong: 25.0.2`. Dùng JDK 21 cho lần chạy đó:
+
+    ```powershell
+    $env:JAVA_HOME = "C:\Users\<ban>\.jdks\jbr-21.0.11"   # hoặc JBR của Android Studio
+    cd opencity-mobile
+    .\gradlew.bat assembleDebug
+    ```
+
+    Trong Android Studio: **Settings → Build Tools → Gradle → Gradle JDK = 21**.
+
+Mẹo khi dùng **Emulator** để thử định vị:
+
+```powershell
+# Cấp quyền vị trí cho app (khỏi bấm hộp thoại)
+& $adb shell pm grant org.houhackathon.opencity android.permission.ACCESS_FINE_LOCATION
+# Đặt vị trí giả (kinh độ trước, vĩ độ sau): đây là Cầu Giấy, Hà Nội
+& $adb emu geo fix 105.7826 21.0368
+```
+
+Mở app, màn hình đầu tiên giống ảnh dưới là đã kết nối được Gateway (các con số **184**, **994**, **451**… lấy từ backend):
+
+<div class="phone-grid" markdown>
+
+<figure markdown>
+  ![Ứng dụng Android đã kết nối](../assets/screens/app-home.jpg)
+  <figcaption>App Android kết nối thành công.</figcaption>
+</figure>
+
+</div>
+
+Các màn hình khác của app có trong [Hướng dẫn sử dụng](../guide/user-guide.md#phan-b-ung-dung-android).
 
 ---
 
@@ -199,3 +284,27 @@ Mật khẩu tương ứng nằm trong `dxos-core/.env`:
 ??? question "Bản đồ 126 xã/phường hoặc xe buýt trống dữ liệu"
     - Đảm bảo các tệp `data/wards_boundaries.geojson` và `data/bus_osm.geojson` tồn tại trong `opencity-backend` và container có quyền đọc.
     - Khi gọi `GET /api/opencity/wards` hoặc `GET /api/opencity/bus/stops` lần đầu, backend sẽ tự động nạp dữ liệu vào SQLite.
+
+??? question "Trang web hiện vòng xoay "Đang tải dữ liệu đô thị…" mãi không vào"
+    - Lần đầu mở bằng `npm run dev`, Vite phải biên dịch nhiều module nên có thể mất 20–40 giây. Đợi thêm hoặc dùng `npm run build && npm run preview`.
+    - Mở DevTools (F12) → tab *Network*. Nếu thấy các request tới `localhost:8000` hoặc `localhost:8081` đỏ, kiểm tra lại mục 3.1.
+
+??? question "Keycloak báo `Invalid parameter: redirect_uri`"
+    - Bạn đang mở web ở địa chỉ khác `http://localhost:3000` (ví dụ cổng 4173 của `vite preview`, hay `127.0.0.1`). Client `dxos-web` chỉ chấp nhận các redirect đã đăng ký.
+    - Chạy lại `python ..\dxos-core\scripts\smoke.py`, hoặc thêm địa chỉ mới vào *Valid redirect URIs* của client `dxos-web` trong Keycloak Admin (`http://localhost:8081`).
+
+??? question "App Android báo không kết nối được hoặc đăng nhập quay vòng"
+    - Chạy lại `adb reverse tcp:8081 tcp:8081` và `adb reverse tcp:8000 tcp:8000`. Mỗi lần khởi động lại emulator phải chạy lại hai lệnh này.
+    - Kiểm tra `GATEWAY_URL` và `IDENTITY_URL` trong `local.properties` (xem [Ứng dụng Android](../modules/mobile-app.md)).
+
+??? question "Bản đồ không phóng vào vị trí của tôi / ô vị trí báo lỗi"
+    - Trình duyệt chỉ cho định vị trên `https://` hoặc `localhost`. Hãy cho phép quyền vị trí khi trình duyệt hỏi.
+    - Trên máy tính để bàn không có GPS, trình duyệt định vị bằng wifi nên có thể lệch vài chục đến vài trăm mét; thử trên điện thoại để có độ chính xác cao.
+    - Muốn thử không cần ra ngoài: Chrome DevTools → *More tools → Sensors → Location* để đặt vị trí giả.
+
+??? question "Gradle: `What went wrong: 25.0.2`"
+    Xem hộp cảnh báo ở mục 6: dùng JDK 21 thay vì JDK 25 cho `JAVA_HOME`.
+
+??? question "Cổng 3000, 8000 hoặc 8081 đang bị chiếm"
+    - Windows: `netstat -ano | findstr :3000` rồi `taskkill /PID <pid> /F`.
+    - Linux/macOS: `lsof -i :3000` rồi `kill <pid>`.

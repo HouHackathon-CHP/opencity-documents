@@ -133,13 +133,13 @@ The backend does **not** check the JWT itself. It trusts the `X-DXOS-*` headers 
 
 There is no screen. The backend asks, the AI returns JSON.
 
-**Read a report** (PhoBERT, one model, three answers at once):
+**Read a report** (E5, one model, three answers: unit, attention level, duplicates):
 
 - Which unit? Infrastructure, environment, transport, or general intake.
 - How urgent? High, normal, or low.
 - Is there an older nearby report with the same meaning? With a similarity score.
 
-**Hear a sentence** (Vietnamese Wav2Vec2): audio in, Vietnamese text out. The app uses that text to prefill the report title and body.
+**Hear a sentence** (Vietnamese PhoWhisper): audio in, Vietnamese text out. The app uses that text to prefill the report title and body.
 
 Example: "The power pole in front of my house is leaning and a wire is touching the ground."  
 The model should lean toward infrastructure and high urgency, because it sounds unsafe. A person still presses assign. The AI only suggests.
