@@ -632,6 +632,8 @@
       
         
       
+        
+      
     
     
     
@@ -748,6 +750,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1111,6 +1141,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#kiem-tra-runtime-va-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra runtime và phục hồi
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1208,6 +1249,17 @@
     <span class="md-ellipsis">
       
         3. Quy chuẩn Commit (Conventional Commits)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiem-tra-runtime-va-phuc-hoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiểm tra runtime và phục hồi
       
     </span>
   </a>
@@ -1329,6 +1381,17 @@
 </tr>
 </tbody>
 </table>
+<h2 id="kiem-tra-runtime-va-phuc-hoi">Kiểm tra runtime và phục hồi<a class="headerlink" href="#kiem-tra-runtime-va-phuc-hoi" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c"># From dxos-core, with the isolated stack running:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_bpmn</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_full_stack</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_resilience</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c"># From opencity-frontend, after the integrated smoke has seeded accounts:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">npm</span> <span class="n">test</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">test</span><span class="p">:</span><span class="n">e2e</span>
+</code></pre></div>
+<p>Cài Chromium của Playwright hoặc đặt <code>E2E_CHROME_PATH</code>. Các script tạo dữ liệu thử; resilience test khởi động lại Flowable/ClamAV trong project riêng. Không chạy vào production. CI core có unit, tích hợp core, BPMN gói và kiểm tra Compose; full-stack/browser và restore drill là các kiểm tra riêng, chưa phải tất cả đều là gate CI.</p>
+<p><code>scripts/backup.py</code> tạm dừng dịch vụ ghi rồi chụp ba database core, object storage và SQLite ứng dụng nếu có. <code>verify</code> kiểm checksum; restore yêu cầu project mới có hậu tố <code>-restore-drill</code>. <code>scripts/verify_restore.py</code> đối chiếu stack nguồn/khôi phục riêng. Đây là CLI diễn tập, chưa tự lập lịch production. <code>scripts/package_release.py</code> tạo archive nguồn, checksum và inventory dependency trực tiếp core/image; không tự publish release hoặc tạo SBOM đầy đủ phụ thuộc gián tiếp. Lệnh và phạm vi cụ thể ở <a href="https://github.com/HouHackathon-CHP/dxos-core#readme">README core</a>.</p>
 
 
 

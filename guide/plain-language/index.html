@@ -794,6 +794,8 @@
       
         
       
+        
+      
     
     
     
@@ -910,6 +912,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1444,11 +1474,11 @@
 </table>
 <p>Ba tầng trong sơ đồ kiến trúc chỉ là cách gọi gọn:</p>
 <ul>
-<li><strong>Lớp 3</strong> là thứ người ta chạm: web và Android.</li>
+<li><strong>Tầng 2</strong> là năng lực dùng chung H-P-D-I, như giao diện <code>/apps</code>.</li>
 <li><strong>Lớp 1</strong> là khung dùng lại được cho thành phố khác: đăng nhập, cổng, kho, quy trình.</li>
-<li><strong>Lớp 2</strong> là việc riêng của OpenCity: phản ánh, bản đồ Hà Nội, AI tiếng Việt.</li>
+<li><strong>Tầng 3</strong> là ứng dụng chuyên ngành: phản ánh, bản đồ và giao thông OpenCity.</li>
 </ul>
-<p>Nếu ngày mai làm cổng cho một tỉnh khác, lớp 1 giữ nguyên. Lớp 2 và lớp 3 viết lại phần nghiệp vụ.</p>
+<p>Địa phương khác có thể tái sử dụng lõi và giao diện chung; chỉ cấu hình hoặc phát triển thêm phần chuyên ngành cần thiết.</p>
 <h2 id="2-mot-phan-anh-i-qua-he-thong">2. Một phản ánh đi qua hệ thống<a class="headerlink" href="#2-mot-phan-anh-i-qua-he-thong" title="Permanent link">&para;</a></h2>
 <p>Một người thấy cột điện nghiêng, mở app hoặc web, chụp ảnh và bấm gửi. Phía sau xảy ra đúng thứ tự này:</p>
 <ol>
@@ -1521,7 +1551,7 @@
 </tr>
 <tr>
 <td><code>workflow</code></td>
-<td>Sổ trạng thái. Hồ sơ phản ánh đi theo file <code>report-handling.json</code></td>
+<td>API workflow: Flowable BPMN và instance JSON cũ</td>
 <td>Chỉ mạng Docker</td>
 </tr>
 </tbody>
@@ -1666,7 +1696,7 @@ AI nên nghiêng về đội hạ tầng và mức khẩn cao, vì có dấu hi�
 </ul>
 <p>Đăng nhập xong, Keycloak trả về <code>AuthCallback</code>. Menu nhìn vào <code>/me/capabilities</code> để biết hiện mục nào. Ẩn menu chỉ để đỡ rối. Chặn thật vẫn nằm ở Gateway và backend.</p>
 <h2 id="8-app-android-khac-web-o-cho-nao">8. App Android khác web ở chỗ nào<a class="headerlink" href="#8-app-android-khac-web-o-cho-nao" title="Permanent link">&para;</a></h2>
-<p>Cùng lớp 3, cùng cổng API, cùng kiểu đăng nhập PKCE. Token nằm trong Android Keystore.</p>
+<p>Cùng ứng dụng chuyên ngành, cùng cổng API, cùng kiểu đăng nhập PKCE. Token nằm trong Android Keystore.</p>
 <p>Phần app làm rõ hơn trên điện thoại:</p>
 <ul>
 <li><strong>Bản đồ một màn</strong> (<code>MapScreen</code>): điểm đi, điểm đến, gợi ý ngay dưới ô đang gõ, ghim để kéo bản đồ chọn chỗ, nhà 3D, và khi có đường thì camera zoom vào đúng đoạn nối hai điểm.</li>

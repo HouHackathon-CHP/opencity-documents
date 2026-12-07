@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1300,11 +1330,11 @@
 </table>
 <p>The three layers in the architecture page are just short names:</p>
 <ul>
-<li><strong>Layer 3</strong> is what people touch: web and Android.</li>
+<li><strong>Layer 2</strong> provides shared H-P-D-I capabilities such as <code>/apps</code>.</li>
 <li><strong>Layer 1</strong> is reusable for another city: sign-in, gateway, storage, workflow.</li>
-<li><strong>Layer 2</strong> is OpenCity-specific: reports, the Hanoi map, Vietnamese AI.</li>
+<li><strong>Layer 3</strong> contains specialized OpenCity applications: reports, maps and transport.</li>
 </ul>
-<p>A portal for another province would keep layer 1 and rewrite the domain parts of layers 2 and 3.</p>
+<p>Another locality can reuse the core and shared UI, configuring or extending its domain applications as needed.</p>
 <h2 id="2-one-report-end-to-end">2. One report, end to end<a class="headerlink" href="#2-one-report-end-to-end" title="Permanent link">&para;</a></h2>
 <p>Someone sees a leaning power pole, opens the app or the site, takes a photo, and taps send. This is the order behind that tap:</p>
 <ol>
@@ -1377,7 +1407,7 @@
 </tr>
 <tr>
 <td><code>workflow</code></td>
-<td>Status book. A report follows <code>report-handling.json</code></td>
+<td>Flowable BPMN plus legacy JSON instances</td>
 <td>Docker network only</td>
 </tr>
 </tbody>
@@ -1522,7 +1552,7 @@ The model should lean toward infrastructure and high urgency, because it sounds 
 </ul>
 <p>After sign-in, Keycloak returns to <code>AuthCallback</code>. The menu reads <code>/me/capabilities</code> to decide what to show. Hiding a menu item is only to reduce clutter. The real lock is the gateway and the backend.</p>
 <h2 id="8-where-the-android-app-differs">8. Where the Android app differs<a class="headerlink" href="#8-where-the-android-app-differs" title="Permanent link">&para;</a></h2>
-<p>Same layer 3, same API door, same PKCE sign-in. Tokens sit in the Android Keystore.</p>
+<p>Same domain application, same API door, same PKCE sign-in. Tokens sit in the Android Keystore.</p>
 <p>What the phone does more clearly:</p>
 <ul>
 <li><strong>One map screen</strong> (<code>MapScreen</code>): origin, destination, suggestions under the field you are typing in, a pin to drag the map and pick a place, 3D buildings, and a camera that frames the line between the two points once a route exists.</li>

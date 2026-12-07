@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1169,6 +1199,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#package-api-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package API boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1221,13 +1262,13 @@ On every request, <strong>API Gateway</strong> inspects that token to answer 4 q
 <td><code>dxos-web</code></td>
 <td>Web users (<code>opencity-frontend</code>)</td>
 <td>Authorization Code + PKCE (<code>S256</code>)</td>
-<td>Only <code>/api/opencity/*</code></td>
+<td><code>/api/opencity/*</code>, <code>/api/apps/*</code> subject to authorization</td>
 </tr>
 <tr>
 <td><code>dxos-mobile</code></td>
 <td>Android users (<code>opencity-mobile</code>)</td>
 <td><code>AppAuth</code> + PKCE (<code>opencity://auth</code>), tokens stored in <code>Android Keystore</code></td>
-<td>Only <code>/api/opencity/*</code></td>
+<td><code>/api/opencity/*</code>, <code>/api/apps/*</code> subject to authorization</td>
 </tr>
 <tr>
 <td><code>dxos-cli</code></td>
@@ -1357,6 +1398,8 @@ On every request, <strong>API Gateway</strong> inspects that token to answer 4 q
 <blockquote>
 <p>When a Dispatcher transfers a report from <em>Infrastructure</em> to <em>Environment</em>, the <em>Infrastructure</em> team <strong>immediately loses read access</strong> to that report.</p>
 </blockquote>
+<h2 id="package-api-boundary">Package API boundary<a class="headerlink" href="#package-api-boundary" title="Permanent link">&para;</a></h2>
+<p>Authenticated browser clients may call <code>/api/apps</code>. Package installation/validation/disabling requires tenant admin; cases and tasks enforce their own roles/ownership. Generic <code>/api/data</code> and <code>/api/workflow</code> remain restricted to <code>dxos-cli</code> at Gateway. An admin is scoped to its tenant, not every tenant. Manifest installation does not provision Keycloak roles.</p>
 
 
 

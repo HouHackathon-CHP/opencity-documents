@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#dx-os-core-dxos-core" class="md-skip">
+        <a href="#dx-os-core" class="md-skip">
           Bỏ qua
         </a>
       
@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1115,10 +1145,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-five-core-components-in-dxos-core" class="md-nav__link">
+  <a href="#api-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Five Core Components in dxos-core
+        API boundaries
       
     </span>
   </a>
@@ -1126,10 +1156,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-attaching-domain-backends-extra_upstreams" class="md-nav__link">
+  <a href="#report-compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Attaching Domain Backends (EXTRA_UPSTREAMS)
+        Report compatibility
       
     </span>
   </a>
@@ -1137,32 +1167,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-public-route-configuration-public_get_routes" class="md-nav__link">
+  <a href="#uploads-and-operations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Public Route Configuration (PUBLIC_GET_ROUTES)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-workflow-engine-lifecycle-report-handling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Workflow Engine Lifecycle (report-handling)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-read-the-core-like-you-are-asking-for-directions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Read the core like you are asking for directions
+        Uploads and operations
       
     </span>
   </a>
@@ -1189,159 +1197,65 @@
   
 
 
-<!--
-  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-  SPDX-License-Identifier: Apache-2.0
--->
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+SPDX-License-Identifier: Apache-2.0 -->
 
-<h1 id="dx-os-core-dxos-core">DX-OS Core (<code>dxos-core</code>)<a class="headerlink" href="#dx-os-core-dxos-core" title="Permanent link">&para;</a></h1>
-<div class="oc-tldr">
-<div class="oc-tldr-title">30-Second Overview</div>
-<p>Think of <code>dxos-core</code> as the <strong>shared foundation engine</strong> orchestrated by Docker Compose. It handles 4 essential capabilities every digital platform needs:
-1. <strong>Keycloak (<code>identity</code>)</strong>: Account management &amp; SSO login.
-2. <strong>API Gateway (<code>gateway</code>)</strong>: Single security checkpoint.
-3. <strong>Data Service + SeaweedFS (<code>data</code>)</strong>: JSON record &amp; media object storage.
-4. <strong>Workflow Engine (<code>workflow</code>)</strong>: State machine transitions (New → In Progress → Resolved).</p>
-</div>
-<hr />
-<h2 id="1-five-core-components-in-dxos-core">1. Five Core Components in <code>dxos-core</code><a class="headerlink" href="#1-five-core-components-in-dxos-core" title="Permanent link">&para;</a></h2>
+<h1 id="dx-os-core">DX-OS Core<a class="headerlink" href="#dx-os-core" title="Permanent link">&para;</a></h1>
+<p>The core is headless; <code>/apps</code> UI lives in the frontend repository. See <a href="../../architecture/overview/">Architecture</a> and <a href="../../architecture/application-integration/">Application integration</a>.</p>
 <table>
 <thead>
 <tr>
-<th>Service</th>
-<th>Technology</th>
-<th>Port</th>
-<th>Storage</th>
+<th>Component</th>
+<th>Implementation</th>
 <th>Responsibility</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Identity (SSO)</strong></td>
-<td>Keycloak <code>26.4.0</code></td>
-<td>Public <code>:8081</code></td>
-<td>PostgreSQL (<code>dxos_identity</code>)</td>
-<td>Manages users, <code>dxos</code> realm, OIDC + PKCE, and role groups</td>
+<td>Identity</td>
+<td>Keycloak 26.4.0</td>
+<td>OIDC/PKCE, accounts, tenant and roles</td>
 </tr>
 <tr>
-<td><strong>API Gateway</strong></td>
+<td>Gateway</td>
 <td>FastAPI + PyJWT</td>
-<td>Public <code>:8000</code></td>
-<td>Stateless</td>
-<td>Single entry point, <code>RS256</code> JWT verification, CORS, Public GET, <code>X-DXOS-*</code> injection</td>
+<td>JWT, CORS, routing, trusted headers; not APISIX</td>
 </tr>
 <tr>
-<td><strong>Data Service</strong></td>
-<td>FastAPI + SQLAlchemy + boto3</td>
-<td>Internal <code>:8000</code></td>
-<td>PostgreSQL (<code>dxos_data</code>) + S3</td>
-<td>Tenant-isolated JSON records, audit logs, and file attachments</td>
+<td>Data</td>
+<td>FastAPI + PostgreSQL</td>
+<td>Tenant-scoped JSON records and history</td>
 </tr>
 <tr>
-<td><strong>Object Storage</strong></td>
-<td>SeaweedFS <code>4.48</code></td>
-<td>Internal <code>:8333</code></td>
-<td>Volume <code>seaweedfs_data</code></td>
-<td>Stores field photos and attachments in the <code>dxos-objects</code> bucket</td>
+<td>Object store</td>
+<td>SeaweedFS 4.48</td>
+<td>Internal S3 attachment storage</td>
 </tr>
 <tr>
-<td><strong>Workflow Engine</strong></td>
-<td>FastAPI + SQLAlchemy</td>
-<td>Internal <code>:8000</code></td>
-<td>PostgreSQL (<code>dxos_workflow</code>)</td>
-<td>Executes JSON-defined state machines (<code>definitions/report-handling.json</code>)</td>
+<td>Scanner</td>
+<td>ClamAV 1.4.7</td>
+<td>INSTREAM scan before storage; 422 for malware, 503 for scanner failure</td>
+</tr>
+<tr>
+<td>Workflow API/package runtime</td>
+<td>FastAPI + PostgreSQL</td>
+<td>Compatibility API, package revisions, cases, permissions, history</td>
+</tr>
+<tr>
+<td>BPMN engine</td>
+<td>Flowable 7.2.0</td>
+<td>Process/task execution, parallel/decision gateways, delegation and timers</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="2-attaching-domain-backends-extra_upstreams">2. Attaching Domain Backends (<code>EXTRA_UPSTREAMS</code>)<a class="headerlink" href="#2-attaching-domain-backends-extra_upstreams" title="Permanent link">&para;</a></h2>
-<p>To route <code>/api/opencity/...</code> requests to <code>opencity-backend</code>, the Gateway uses <code>EXTRA_UPSTREAMS</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">gateway</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">EXTRA_UPSTREAMS</span><span class="p">:</span><span class="w"> </span><span class="s">'{"opencity":"http://opencity-backend:8000"}'</span>
-</code></pre></div>
-<ul>
-<li>Service names must match <code>^[a-z][a-z0-9_-]{0,31}$</code> and cannot collide with <code>data</code> or <code>workflow</code>.</li>
-<li>When a client calls <code>GET /api/opencity/wards</code>, the Gateway authenticates the request and forwards it to <code>GET http://opencity-backend:8000/wards</code>.</li>
-</ul>
-<hr />
-<h2 id="3-public-route-configuration-public_get_routes">3. Public Route Configuration (<code>PUBLIC_GET_ROUTES</code>)<a class="headerlink" href="#3-public-route-configuration-public_get_routes" title="Permanent link">&para;</a></h2>
-<p>The Gateway validates this configuration strictly on startup:
-- Applies only to services registered in <code>EXTRA_UPSTREAMS</code> (never allows public access to <code>data</code> or <code>workflow</code>).
-- Supports <code>{id}</code> path parameters (e.g., <code>bulletins/{id}</code>, <code>wards/{id}</code>).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"opencity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo"</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="s2">"bulletins"</span><span class="p">,</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="s2">"bulletins/{id}"</span><span class="p">,</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="s2">"hotlines"</span><span class="p">,</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="s2">"air-quality/summary"</span><span class="p">,</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="s2">"air-quality/stations"</span><span class="p">,</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="s2">"air-quality/stations/{id}"</span><span class="p">,</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="s2">"bus/routes"</span><span class="p">,</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="s2">"bus/stops"</span><span class="p">,</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="s2">"bus/find"</span><span class="p">,</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">      </span><span class="s2">"bus/walk-route"</span><span class="p">,</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">      </span><span class="s2">"tourism"</span><span class="p">,</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">      </span><span class="s2">"facilities"</span><span class="p">,</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">      </span><span class="s2">"parking"</span><span class="p">,</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">      </span><span class="s2">"wards"</span><span class="p">,</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">      </span><span class="s2">"wards/{id}"</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="p">]</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="p">}</span>
-</code></pre></div>
-<hr />
-<h2 id="4-workflow-engine-lifecycle-report-handling">4. Workflow Engine Lifecycle (<code>report-handling</code>)<a class="headerlink" href="#4-workflow-engine-lifecycle-report-handling" title="Permanent link">&para;</a></h2>
-<p>The diagram below shows the valid state transitions enforced by the <code>workflow</code> service:</p>
-<pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; submitted: Citizen submits report
-    submitted --&gt; assigned: Dispatcher assigns unit_id &amp; due_at
-    assigned --&gt; in_progress: Unit operator clicks Accept
-    in_progress --&gt; transfer_requested: Request transfer to another unit
-    transfer_requested --&gt; assigned: Dispatcher approves transfer
-    transfer_requested --&gt; in_progress: Dispatcher rejects transfer
-    in_progress --&gt; resolved: Resolution completed
-    resolved --&gt; [*]</code></pre>
-<p>Every transition writes an immutable audit record to PostgreSQL (<code>dxos_workflow</code>) capturing actor, timestamp, and notes.</p>
-<h2 id="5-read-the-core-like-you-are-asking-for-directions">5. Read the core like you are asking for directions<a class="headerlink" href="#5-read-the-core-like-you-are-asking-for-directions" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>You are stuck</th>
-<th>Look at</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sign-in works on the web but the app has the wrong address</td>
-<td>Keycloak, realm <code>dxos</code>, port <code>8081</code>. The web must be <code>localhost:3000</code>. A debug app must reverse <code>8081</code></td>
-</tr>
-<tr>
-<td>The API returns 401</td>
-<td>The JWT is missing or expired. Looking at public data needs no token. Sending does</td>
-</tr>
-<tr>
-<td>The API returns 403 even after sign-in</td>
-<td>The role is wrong, or the call skipped the gateway and has no <code>X-Internal-Secret</code></td>
-</tr>
-<tr>
-<td>A report photo does not show</td>
-<td>SeaweedFS, bucket <code>dxos-objects</code>. The file lives in the object store. The record only keeps the path</td>
-</tr>
-<tr>
-<td>An officer cannot see a case</td>
-<td>The workflow and <code>unit_id</code>. A unit that was not assigned cannot read it</td>
-</tr>
-<tr>
-<td>You want another service on the same port 8000</td>
-<td>Add a key in <code>EXTRA_UPSTREAMS</code>, then call only <code>/api/&lt;key&gt;/...</code></td>
-</tr>
-</tbody>
-</table>
-<p>The core does not know what a power pole or a bus is. It knows people, files, and status. The city-specific part lives in the backend.</p>
-<p><a href="../../guide/plain-language/">Read the system, simply</a> puts this core in its place among the five repositories.</p>
+<h2 id="api-boundaries">API boundaries<a class="headerlink" href="#api-boundaries" title="Permanent link">&para;</a></h2>
+<p>Authenticated browser clients use <code>/api/apps</code> for packages/cases and <code>/api/opencity</code> for civic operations. Generic <code>/api/data</code> and <code>/api/workflow</code> require <code>dxos-cli</code> at the Gateway. Internal backends use the internal secret and forwarded identity, with their own domain checks. Package validation, installation and disabling require a tenant administrator. Model visibility, case access and task execution have separate permission checks.</p>
+<h2 id="report-compatibility">Report compatibility<a class="headerlink" href="#report-compatibility" title="Permanent link">&para;</a></h2>
+<p>New reports use Flowable when <code>WORKFLOW_REPORT_ENGINE=flowable</code>, as configured in Compose; legacy JSON instances remain supported. Core states are <code>submitted → triaged → assigned → resolved</code>. OpenCity acceptance/transfer statuses live in backend routing metadata. Assignment passes <code>due_at</code>; reassignment reschedules the timer. Escalation preserves <code>assigned</code> and exposes <code>sla_escalated</code>; responses include <code>workflow_engine</code>.</p>
+<p>Core metadata and Flowable commit separately. Business keys, creation idempotency and reconciliation support recovery; they do not provide a distributed transaction.</p>
+<h2 id="uploads-and-operations">Uploads and operations<a class="headerlink" href="#uploads-and-operations" title="Permanent link">&para;</a></h2>
+<p>The backend validates photos and calls <code>/objects/scan</code> before creating a report with a photo. Data scans again before writing to SeaweedFS. Later storage/workflow failures may still retain a record with warnings; preflight does not make the entire operation atomic. Scanning is signature-based and cannot detect all malware.</p>
+<p>Database history is not a hash-chain ledger. Core scripts cover backup/restore drills, outage smoke tests and source packaging. See <a href="../../operations/testing-cicd/">Operations</a> and the <a href="https://github.com/HouHackathon-CHP/dxos-core#readme">source README</a> for commands and SBOM scope.</p>
 
 
 

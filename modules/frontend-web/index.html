@@ -632,6 +632,8 @@
       
         
       
+        
+      
     
     
     
@@ -748,6 +750,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1068,6 +1098,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#khong-gian-nghiep-vu-dung-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Không gian nghiệp vụ dùng chung
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1370,6 +1411,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#khong-gian-nghiep-vu-dung-chung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Không gian nghiệp vụ dùng chung
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1396,7 +1448,7 @@
 -->
 
 <h1 id="cong-web-opencity-opencity-frontend">Cổng Web OpenCity (<code>opencity-frontend</code>)<a class="headerlink" href="#cong-web-opencity-opencity-frontend" title="Permanent link">&para;</a></h1>
-<p><code>opencity-frontend</code> là giao diện Web (Layer 3) dành cho cả <strong>Công dân</strong> và <strong>Cán bộ Điều hành</strong>, truy cập bản chính thức tại <strong><a href="https://opencity.id.vn/">https://opencity.id.vn/</a></strong>.</p>
+<p><code>opencity-frontend</code> là giao diện Web (giao diện chuyên ngành) dành cho cả <strong>Công dân</strong> và <strong>Cán bộ Điều hành</strong>, truy cập bản chính thức tại <strong><a href="https://opencity.id.vn/">https://opencity.id.vn/</a></strong>.</p>
 <hr />
 <h2 id="1-cong-nghe-cot-loi">1. Công nghệ Cốt lõi<a class="headerlink" href="#1-cong-nghe-cot-loi" title="Permanent link">&para;</a></h2>
 <table>
@@ -1604,6 +1656,8 @@
 <li>Mũi tên hướng nhìn lấy từ GPS khi di chuyển, hoặc la bàn của thiết bị khi đứng yên. Máy tính không có la bàn thì hiện mũi tên mờ chỉ hướng camera.</li>
 <li>Hook <code>useLiveUser</code> (<code>src/lib/useLiveUser.ts</code>) hiện chấm vị trí và zoom vào người dùng ở lần định vị đầu tiên trên các trang bản đồ.</li>
 </ul>
+<h2 id="khong-gian-nghiep-vu-dung-chung">Không gian nghiệp vụ dùng chung<a class="headerlink" href="#khong-gian-nghiep-vu-dung-chung" title="Permanent link">&para;</a></h2>
+<p><a href="../../architecture/application-integration/"><code>/apps</code></a> hiển thị gói được cấp quyền, form, hồ sơ và task. Admin tenant kiểm tra/cài JSON+BPMN và ngừng nhận hồ sơ mới. Cần cấp role trong Keycloak. Trang OpenCity chuyên biệt vẫn giữ riêng; Android chưa có giao diện gói chung.</p>
 
 
 

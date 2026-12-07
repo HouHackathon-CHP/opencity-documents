@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1219,6 +1249,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#isolated-bpmn-and-apps-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isolated BPMN and apps stack
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1363,7 +1404,7 @@
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_dashboard_demo</span><span class="p">.</span><span class="n">py</span>
 </code></pre></div>
 <h3 id="31-verify-the-stack-is-ready">3.1. Verify the stack is ready<a class="headerlink" href="#31-verify-the-stack-is-ready" title="Permanent link">&para;</a></h3>
-<p>Run <code>docker compose ... ps</code>. A correct result lists <strong>8 services</strong>, all <code>Up</code> (<code>postgres</code> also shows <code>(healthy)</code>):</p>
+<p>Run <code>docker compose ... ps</code>. The legacy example below lists eight basic services; current Compose also starts <code>flowable</code> and <code>clamav</code>, plus Web in the full stack. Use <code>docker compose ... config --services</code> to list the complete set and check readiness; eight is not the required service count.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>NAME                           SERVICE            STATUS                 PORTS
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>dxos-core-data-1               data               Up
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000-&gt;8000/tcp
@@ -1637,6 +1678,12 @@
 <li>Linux/macOS: <code>lsof -i :3000</code>, then <code>kill &lt;pid&gt;</code>.</li>
 </ul>
 </details>
+<h2 id="isolated-bpmn-and-apps-stack">Isolated BPMN and apps stack<a class="headerlink" href="#isolated-bpmn-and-apps-stack" title="Permanent link">&para;</a></h2>
+<p>From <code>dxos-core</code>, with sibling backend/frontend checkouts containing the runtime integration:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="n">-p</span> <span class="n">dxos-pnp-test</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">yaml</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">pnp-test</span><span class="p">.</span><span class="n">yaml</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">integration-test</span><span class="p">.</span><span class="n">yaml</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_full_stack</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Web: <code>http://localhost:18300/apps</code>; Gateway: <code>18000</code>; Keycloak: <code>18081</code>. The smoke script provisions demo users and test data. This overlay disables AI. Use <code>localhost</code> consistently for OIDC. See <a href="../../architecture/application-integration/">Integration</a> for package installation.</p>
 
 
 

@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1158,6 +1188,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#core-runtime-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core runtime compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1424,6 +1465,8 @@
 </table>
 <p>The backend does not open a port for the browser. It only hears calls the gateway has already checked. When trying an API by hand, call <code>http://localhost:8000/api/opencity/...</code>. Do not call the container's private port.</p>
 <p>How the five repositories split the work: <a href="../../guide/plain-language/">Read the system, simply</a>.</p>
+<h2 id="core-runtime-compatibility">Core runtime compatibility<a class="headerlink" href="#core-runtime-compatibility" title="Permanent link">&para;</a></h2>
+<p>New reports use Flowable behind the existing API, pass assignment deadlines, and expose <code>workflow_engine</code>/<code>sla_escalated</code>. Legacy JSON instances remain supported. Photo preflight scans before record creation; Data scans again before storage. Later storage/workflow errors may retain records with warnings. The domain backend is independent of the generic <code>/api/apps</code> package runtime. See <a href="../../core/dxos-core/">Core</a>.</p>
 
 
 

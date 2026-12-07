@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#3-layer-ai-architecture" class="md-skip">
+        <a href="#dx-os-architecture-and-application-extension" class="md-skip">
           Bỏ qua
         </a>
       
@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1115,82 +1145,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-system-diagram-network-boundaries" class="md-nav__link">
+  <a href="#request-paths" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. System Diagram &amp; Network Boundaries
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-responsibilities-boundaries-per-layer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Responsibilities &amp; Boundaries per Layer
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-three-core-security-principles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Three Core Security Principles
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. Three Core Security Principles">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#31-single-api-entry-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1. Single API Entry Point
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#32-anti-spoofing-x-dxos-x-internal-secret" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.2. Anti-Spoofing (X-DXOS-* &amp; X-Internal-Secret)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#33-blocking-direct-core-access" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.3. Blocking Direct Core Access
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-multi-city-scaling-multi-tenancy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Multi-City Scaling (Multi-Tenancy)
+        Request paths
       
     </span>
   </a>
@@ -1217,105 +1175,58 @@
   
 
 
-<!--
-  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-  SPDX-License-Identifier: Apache-2.0
--->
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+SPDX-License-Identifier: Apache-2.0 -->
 
-<h1 id="3-layer-ai-architecture">3-Layer &amp; AI Architecture<a class="headerlink" href="#3-layer-ai-architecture" title="Permanent link">&para;</a></h1>
-<div class="oc-tldr">
-<div class="oc-tldr-title">30-Second Overview</div>
-<p>Think of the entire platform like a <strong>well-run restaurant</strong>:
-- <strong>Layer 3 (Web &amp; Mobile)</strong> is the <em>menu and dining table</em> where guests (citizens) interact.
-- <strong>Layer 1 — Edge (<code>Keycloak</code> &amp; <code>Gateway</code>)</strong> is <em>security &amp; reception</em>: verifies your entry pass, identifies your city, and routes you safely.
-- <strong>Layer 2 (<code>opencity-backend</code> &amp; <code>opencity-ai</code>)</strong> is the <em>kitchen</em>: executes urban domain workflows, understands Vietnamese text/speech, and computes routes.
-- <strong>Layer 1 — Core Storage (<code>Data</code>, <code>Workflow</code>)</strong> is the <em>pantry and ledger</em>: securely stores photos, records, and immutable audit history.</p>
-</div>
-<hr />
-<h2 id="1-system-diagram-network-boundaries">1. System Diagram &amp; Network Boundaries<a class="headerlink" href="#1-system-diagram-network-boundaries" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TB
-    subgraph Clients["Layer 3 — End-User Applications (Direct User Access)"]
-        WEB["opencity-frontend\nWeb Portal (React 19 + MapLibre GL)"]
-        MOB["opencity-mobile\nAndroid App (Kotlin + Compose)"]
-    end
-
-    subgraph Edge["Layer 1 — Security Edge (Publicly Exposed Ports)"]
-        KC["Keycloak 26.4 (:8081)\nIdentity &amp; Token Issuer (OIDC + PKCE)"]
-        GW["API Gateway (:8000)\nJWT Verification &amp; Routing"]
-    end
-
-    subgraph Domain["Layer 2 — Civic Domain &amp; AI (Internal Network Only)"]
-        API["opencity-backend\nFastAPI + SQLite + WAQI / OSM"]
-        AI["opencity-ai\nE5 + PhoWhisper ASR + VieNeu TTS"]
-    end
-
-    subgraph Core["Layer 1 — Core Internal Services (Internal Network Only)"]
-        DATA["Data Service\nPostgreSQL 16 + SeaweedFS S3"]
-        WF["Workflow Service\nJSON State Machine"]
-    end
-
-    WEB &amp; MOB --&gt;|1. Sign in for token| KC
-    WEB &amp; MOB --&gt;|2. Send request with token| GW
-    GW --&gt;|3. Verify signature| KC
-    GW --&gt;|4. Forward to domain API| API
-    API --&gt;|5. Request AI analysis| AI
-    API --&gt;|6. Persist data &amp; state| DATA &amp; WF</code></pre>
-<hr />
-<h2 id="2-responsibilities-boundaries-per-layer">2. Responsibilities &amp; Boundaries per Layer<a class="headerlink" href="#2-responsibilities-boundaries-per-layer" title="Permanent link">&para;</a></h2>
-<p>To keep the codebase clean and maintainable, each layer enforces strict rules:</p>
+<h1 id="dx-os-architecture-and-application-extension">DX-OS architecture and application extension<a class="headerlink" href="#dx-os-architecture-and-application-extension" title="Permanent link">&para;</a></h1>
+<p>DX-OS provides headless shared services. Domain applications retain their own logic and UI. Declarative packages are an optional path for form, case and approval applications, not a requirement to rewrite OpenCity as manifests.</p>
 <table>
 <thead>
 <tr>
 <th>Layer</th>
-<th>Repository</th>
-<th>Responsibilities</th>
-<th>Strictly <strong>FORBIDDEN</strong></th>
+<th>Responsibility</th>
+<th>Current mapping</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Layer 1 · Core Platform</strong></td>
-<td><code>dxos-core</code></td>
-<td>SSO login, JWT verification, JSON record persistence, S3 media storage, workflow state transitions</td>
-<td><strong>Must not contain</strong> OpenCity-specific terms or domain rules (e.g., "pothole", "bus", "AQI")</td>
+<td>1 — Core services</td>
+<td>Identity, gateway, records/files, workflow and package runtime; API only</td>
+<td><code>dxos-core</code>: Keycloak, FastAPI, PostgreSQL, SeaweedFS, ClamAV and Flowable</td>
 </tr>
 <tr>
-<td><strong>Layer 2 · Civic Domain</strong></td>
-<td><code>opencity-backend</code></td>
-<td>SLA report orchestration, WAQI sync, 126-ward GeoJSON, OSM buses, civic services, appointments</td>
-<td><strong>Must not expose</strong> ports directly to the public; all requests must pass through the Gateway</td>
+<td>2 — H-P-D-I capabilities</td>
+<td>Reusable user experiences and human/process/data/AI capabilities</td>
+<td><code>/apps</code> supplies a shared case/task UI; AI currently mainly serves OpenCity</td>
 </tr>
 <tr>
-<td><strong>Layer 2 · AI Engine</strong></td>
-<td><code>opencity-ai</code></td>
-<td>Unit triage, urgency scoring, GPS duplicate detection, Vietnamese speech-to-text</td>
-<td>Must not hold long-term user state directly</td>
-</tr>
-<tr>
-<td><strong>Layer 3 · Clients</strong></td>
-<td><code>opencity-frontend</code>, <code>opencity-mobile</code></td>
-<td>2D/3D maps, forms, citizen &amp; officer dashboards</td>
-<td>Must never hold <code>client_secret</code> or call internal DBs/services directly</td>
+<td>3 — Domain applications</td>
+<td>Specialized rules and experiences</td>
+<td>OpenCity backend and civic Web/Android screens</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="3-three-core-security-principles">3. Three Core Security Principles<a class="headerlink" href="#3-three-core-security-principles" title="Permanent link">&para;</a></h2>
-<h3 id="31-single-api-entry-point">3.1. Single API Entry Point<a class="headerlink" href="#31-single-api-entry-point" title="Permanent link">&para;</a></h3>
-<p>From the public Internet, users and browsers <strong>only see</strong> the Web Portal, Keycloak (<code>:8081</code>), and API Gateway (<code>:8000</code>). All databases (<code>PostgreSQL</code>, <code>SQLite</code>), object storage (<code>SeaweedFS</code>), <code>opencity-backend</code>, and <code>opencity-ai</code> remain isolated inside the internal Docker network.</p>
-<h3 id="32-anti-spoofing-x-dxos-x-internal-secret">3.2. Anti-Spoofing (<code>X-DXOS-*</code> &amp; <code>X-Internal-Secret</code>)<a class="headerlink" href="#32-anti-spoofing-x-dxos-x-internal-secret" title="Permanent link">&para;</a></h3>
-<p>If an attacker tries to forge headers such as <code>X-DXOS-Roles: admin</code> from a browser:
-1. <strong>API Gateway</strong> <strong>strips</strong> all incoming <code>X-DXOS-*</code> headers from external clients.
-2. The Gateway cryptographically verifies the <code>RS256</code> JWT from Keycloak, extracts the authentic roles, and injects trusted <code>X-DXOS-*</code> headers alongside <code>X-Internal-Secret</code>.
-3. <code>opencity-backend</code> and core services only accept requests whose <code>X-Internal-Secret</code> matches exactly; otherwise they reject with <code>403</code>.</p>
-<h3 id="33-blocking-direct-core-access">3.3. Blocking Direct Core Access<a class="headerlink" href="#33-blocking-direct-core-access" title="Permanent link">&para;</a></h3>
-<p>Web browsers (<code>dxos-web</code>) and mobile apps (<code>dxos-mobile</code>) may only call <code>/api/opencity/...</code>. Any direct attempt to call <code>/api/data/...</code> or <code>/api/workflow/...</code> is immediately blocked by the Gateway with <code>403</code>.</p>
-<hr />
-<h2 id="4-multi-city-scaling-multi-tenancy">4. Multi-City Scaling (Multi-Tenancy)<a class="headerlink" href="#4-multi-city-scaling-multi-tenancy" title="Permanent link">&para;</a></h2>
-<p>Because Layer 1 (<code>dxos-core</code>) is decoupled from Layer 2 (<code>opencity-backend</code>), deploying to a new municipality (e.g., Da Nang or Ho Chi Minh City) requires:
-- No new core installation — simply provision a new <code>tenant_id</code> in Keycloak.
-- All reports, notifications, and appointments are automatically isolated by <code>X-DXOS-Tenant</code>; one city cannot see another city's data.
-- Adding a new vertical application alongside OpenCity (e.g., Smart Agriculture) only requires registering it in the Gateway's <code>EXTRA_UPSTREAMS</code>.</p>
+<p>Layers describe responsibilities, not frontend/backend/database placement. A frontend repository may contain both shared Layer 2 UI and specialized Layer 3 screens. The implementation does not cover the entire reference H-P-D-I framework.</p>
+<h2 id="request-paths">Request paths<a class="headerlink" href="#request-paths" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    UI[Web /apps] --&gt;|JWT /api/apps| GW[FastAPI Gateway]
+    CITY[OpenCity Web and Android] --&gt;|JWT /api/opencity| GW
+    GW --&gt; KC[Keycloak]
+    GW --&gt; APP[Package runtime]
+    GW --&gt; BE[Domain backend]
+    BE --&gt; DATA[Data API]
+    BE --&gt; WF[Workflow API]
+    APP --&gt; FLOW[Flowable]
+    WF --&gt; FLOW
+    APP --&gt; PG[(PostgreSQL)]
+    FLOW --&gt; PG
+    DATA --&gt; PG
+    DATA --&gt; AV[ClamAV scan before storage]
+    AV --&gt; S3[SeaweedFS]</code></pre>
+<p>Declarative applications install models, forms, roles and BPMN per tenant, without rebuilding the core. Coded applications have their own backend/UI and integrate through core APIs. <code>EXTRA_UPSTREAMS</code> is deployment configuration; applying a new mapping requires updating the Gateway service. It does not provision roles, UI or business integration.</p>
+<p>Gateway validates JWT and constructs trusted identity headers. Browser clients may use authenticated <code>/api/apps</code>; generic <code>/api/data</code> and <code>/api/workflow</code> routes require <code>dxos-cli</code> at the Gateway. Internal backends authenticate with the shared internal secret and enforce domain permissions.</p>
+<p>New report instances use Flowable behind the existing API; legacy JSON instances remain supported. Uploads fail closed if ClamAV is unavailable. Signature scanning cannot guarantee detection of all malware. Database history is not a cryptographically tamper-proof ledger.</p>
+<p>See <a href="../application-integration/">Application integration</a> for examples and current limitations. A general service registry, SDK and arbitrary BPMN service connectors are future work.</p>
 
 
 

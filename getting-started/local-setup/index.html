@@ -730,6 +730,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#stack-kiem-thu-bpmn-va-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack kiểm thử BPMN và apps
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -782,6 +793,8 @@
   
     
     
+      
+        
       
         
       
@@ -905,6 +918,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1358,6 +1399,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#stack-kiem-thu-bpmn-va-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack kiểm thử BPMN và apps
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1502,7 +1554,7 @@
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_dashboard_demo</span><span class="p">.</span><span class="n">py</span>
 </code></pre></div>
 <h3 id="31-kiem-tra-stack-a-san-sang">3.1. Kiểm tra stack đã sẵn sàng<a class="headerlink" href="#31-kiem-tra-stack-a-san-sang" title="Permanent link">&para;</a></h3>
-<p>Chạy <code>docker compose ... ps</code>. Kết quả đúng có <strong>8 dịch vụ</strong> cùng ở trạng thái <code>Up</code>, riêng <code>postgres</code> ghi thêm <code>(healthy)</code>:</p>
+<p>Chạy <code>docker compose ... ps</code>. Ví dụ dưới đây là nhóm dịch vụ cơ bản; Compose hiện còn có <code>flowable</code> và <code>clamav</code> (và web nếu dùng full stack). Kiểm tra toàn bộ service bằng <code>docker compose ... config --services</code>; không dùng số lượng 8 làm điều kiện sẵn sàng:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>NAME                           SERVICE            STATUS                 PORTS
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>dxos-core-data-1               data               Up
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000-&gt;8000/tcp
@@ -1800,6 +1852,12 @@
 <li>Linux/macOS: <code>lsof -i :3000</code> rồi <code>kill &lt;pid&gt;</code>.</li>
 </ul>
 </details>
+<h2 id="stack-kiem-thu-bpmn-va-apps">Stack kiểm thử BPMN và apps<a class="headerlink" href="#stack-kiem-thu-bpmn-va-apps" title="Permanent link">&para;</a></h2>
+<p>Từ thư mục <code>dxos-core</code>, với backend/frontend đặt cạnh nhau và cùng có code tích hợp runtime:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="n">-p</span> <span class="n">dxos-pnp-test</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">yaml</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">pnp-test</span><span class="p">.</span><span class="n">yaml</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">integration-test</span><span class="p">.</span><span class="n">yaml</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_full_stack</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>Web: <code>http://localhost:18300/apps</code>; Gateway: <code>18000</code>; Keycloak: <code>18081</code>. Smoke cấp tài khoản demo và tạo dữ liệu thử. Overlay này tắt AI. Dùng nhất quán <code>localhost</code> cho OIDC. Xem <a href="../../architecture/application-integration/">tích hợp ứng dụng</a> để cài gói.</p>
 
 
 

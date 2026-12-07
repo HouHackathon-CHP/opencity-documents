@@ -634,6 +634,8 @@
       
         
       
+        
+      
     
     
     
@@ -831,6 +833,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ranh-gioi-api-goi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranh giới API gói
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -855,6 +868,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1258,6 +1299,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ranh-gioi-api-goi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranh giới API gói
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1310,13 +1362,13 @@ Mỗi lần bạn bấm gửi phản ánh hay xem thông báo, <strong>API Gatew
 <td><code>dxos-web</code></td>
 <td>Người dùng Web (<code>opencity-frontend</code>)</td>
 <td>Authorization Code + PKCE (<code>S256</code>)</td>
-<td>Chỉ được gọi <code>/api/opencity/*</code></td>
+<td><code>/api/opencity/*</code>, <code>/api/apps/*</code> theo quyền</td>
 </tr>
 <tr>
 <td><code>dxos-mobile</code></td>
 <td>Người dùng Android (<code>opencity-mobile</code>)</td>
 <td><code>AppAuth</code> + PKCE (<code>opencity://auth</code>), lưu token trong <code>Android Keystore</code></td>
-<td>Chỉ được gọi <code>/api/opencity/*</code></td>
+<td><code>/api/opencity/*</code>, <code>/api/apps/*</code> theo quyền</td>
 </tr>
 <tr>
 <td><code>dxos-cli</code></td>
@@ -1438,14 +1490,16 @@ Mỗi lần bạn bấm gửi phản ánh hay xem thông báo, <strong>API Gatew
 </tr>
 <tr>
 <td><strong>Quản trị viên (<code>admin</code>)</strong></td>
-<td>Toàn bộ hệ thống</td>
-<td>Toàn quyền quản trị trên <code>/admin</code> và mọi phân hệ</td>
+<td>Trong tenant hiện tại</td>
+<td>Quyền quản trị trên <code>/admin</code> và mọi phân hệ</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p>Khi Điều phối viên chuyển một hồ sơ từ đội <em>Hạ tầng</em> sang đội <em>Môi trường</em>, đội <em>Hạ tầng</em> sẽ <strong>tự động mất quyền xem</strong> hồ sơ đó ngay lập tức.</p>
 </blockquote>
+<h2 id="ranh-gioi-api-goi">Ranh giới API gói<a class="headerlink" href="#ranh-gioi-api-goi" title="Permanent link">&para;</a></h2>
+<p>Client trình duyệt đã xác thực được gọi <code>/api/apps</code>. Cài/kiểm tra/disable gói yêu cầu admin tenant; hồ sơ và task kiểm tra quyền riêng. <code>/api/data</code> và <code>/api/workflow</code> vẫn yêu cầu <code>dxos-cli</code> tại Gateway. Admin thao tác trong tenant của mình, không phải mọi tenant. Cài manifest không tự tạo/gán role Keycloak.</p>
 
 
 

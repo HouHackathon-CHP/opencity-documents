@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1147,6 +1177,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#runtime-validation-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime validation and recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1262,6 +1303,17 @@
 </tr>
 </tbody>
 </table>
+<h2 id="runtime-validation-and-recovery">Runtime validation and recovery<a class="headerlink" href="#runtime-validation-and-recovery" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c"># From dxos-core, with the isolated stack running:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_bpmn</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_full_stack</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">smoke_resilience</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c"># From opencity-frontend, after the integrated smoke has seeded accounts:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">npm</span> <span class="n">test</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">test</span><span class="p">:</span><span class="n">e2e</span>
+</code></pre></div>
+<p>Install Playwright Chromium or set <code>E2E_CHROME_PATH</code>. These scripts create test data; resilience tests restart isolated Flowable/ClamAV. Do not point them at production. Core CI runs unit, core integration, package BPMN and Compose config jobs. Full-stack/browser and disaster recovery drills are separate local checks, not all CI gates.</p>
+<p><code>scripts/backup.py</code> quiesces writers and captures three core databases, object storage and application SQLite when present. <code>verify</code> checks checksums; restore requires a fresh project ending <code>-restore-drill</code>. <code>scripts/verify_restore.py</code> compares the isolated source/restore stacks. It is a drill CLI, not scheduled production backup. <code>scripts/package_release.py</code> creates source archives, checksums and a direct-core-dependency/image inventory; it does not publish releases or provide a complete transitive SBOM. See the <a href="https://github.com/HouHackathon-CHP/dxos-core#readme">core README</a> for exact commands and scope.</p>
 
 
 

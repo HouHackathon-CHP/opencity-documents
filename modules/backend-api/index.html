@@ -14,7 +14,7 @@
         <link rel="canonical" href="https://houhackathon-chp.github.io/opencity-documents/modules/backend-api/">
       
       
-        <link rel="prev" href="../../core/dxos-core/">
+        <link rel="prev" href="../../architecture/application-integration/">
       
       
         <link rel="next" href="../ai-service/">
@@ -632,6 +632,8 @@
       
         
       
+        
+      
     
     
     
@@ -748,6 +750,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -939,6 +969,17 @@
     <span class="md-ellipsis">
       
         4. Đọc API theo file, không theo trí nhớ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tuong-thich-runtime-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tương thích runtime core
       
     </span>
   </a>
@@ -1236,6 +1277,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tuong-thich-runtime-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tương thích runtime core
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1502,6 +1554,8 @@
 </table>
 <p>Backend không mở cổng cho trình duyệt. Nó chỉ nghe lời Gateway đã kiểm tra thẻ. Vì vậy khi thử API bằng tay, hãy gọi <code>http://localhost:8000/api/opencity/...</code>, đừng gọi thẳng cổng nội bộ của container.</p>
 <p>Cách năm kho mã chia việc: <a href="../../guide/plain-language/">Đọc hệ thống dễ hiểu</a>.</p>
+<h2 id="tuong-thich-runtime-core">Tương thích runtime core<a class="headerlink" href="#tuong-thich-runtime-core" title="Permanent link">&para;</a></h2>
+<p>Phản ánh mới dùng Flowable qua API hiện có, truyền hạn phân công và trả <code>workflow_engine</code>/<code>sla_escalated</code>. Instance JSON cũ tiếp tục hoạt động. Ảnh được preflight trước tạo record và quét lại trước storage. Lỗi storage/workflow sau đó vẫn có thể giữ hồ sơ với cảnh báo. Backend chuyên ngành độc lập với bộ thực thi gói <code>/api/apps</code>. Xem <a href="../../core/dxos-core/">Core</a>.</p>
 
 
 
@@ -1539,7 +1593,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Chân trang" >
         
           
-          <a href="../../core/dxos-core/" class="md-footer__link md-footer__link--prev" aria-label="Trước: Lõi DX-OS Core">
+          <a href="../../architecture/application-integration/" class="md-footer__link md-footer__link--prev" aria-label="Trước: Tích hợp ứng dụng và gói nghiệp vụ">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1549,7 +1603,7 @@
                 Trước
               </span>
               <div class="md-ellipsis">
-                Lõi DX-OS Core
+                Tích hợp ứng dụng và gói nghiệp vụ
               </div>
             </div>
           </a>

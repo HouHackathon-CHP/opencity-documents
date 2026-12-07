@@ -17,7 +17,7 @@
         <link rel="prev" href="../../architecture/auth-rbac/">
       
       
-        <link rel="next" href="../../modules/backend-api/">
+        <link rel="next" href="../../architecture/application-integration/">
       
       
         
@@ -85,7 +85,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#loi-dx-os-core-dxos-core" class="md-skip">
+        <a href="#loi-dx-os-core" class="md-skip">
           Bỏ qua
         </a>
       
@@ -634,6 +634,8 @@
       
         
       
+        
+      
     
     
     
@@ -805,10 +807,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-chi-tiet-5-thanh-phan-trong-dxos-core" class="md-nav__link">
+  <a href="#api-va-quyen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Chi tiết 5 Thành phần Trong dxos-core
+        API và quyền
       
     </span>
   </a>
@@ -816,10 +818,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-cach-gan-backend-nghiep-vu-vao-loi-extra_upstreams" class="md-nav__link">
+  <a href="#bpmn-va-api-phan-anh-cu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Cách Gắn Backend Nghiệp vụ vào Lõi (EXTRA_UPSTREAMS)
+        BPMN và API phản ánh cũ
       
     </span>
   </a>
@@ -827,32 +829,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-cau-hinh-route-cong-khai-public_get_routes" class="md-nav__link">
+  <a href="#quet-tep-va-van-hanh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Cấu hình Route Công khai (PUBLIC_GET_ROUTES)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-vong-oi-mot-ho-so-trong-workflow-engine-report-handling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Vòng đời Một Hồ sơ trong Workflow Engine (report-handling)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-oc-loi-nhu-ang-hoi-uong" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Đọc lõi như đang hỏi đường
+        Quét tệp và vận hành
       
     </span>
   </a>
@@ -863,6 +843,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1204,10 +1212,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-chi-tiet-5-thanh-phan-trong-dxos-core" class="md-nav__link">
+  <a href="#api-va-quyen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Chi tiết 5 Thành phần Trong dxos-core
+        API và quyền
       
     </span>
   </a>
@@ -1215,10 +1223,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-cach-gan-backend-nghiep-vu-vao-loi-extra_upstreams" class="md-nav__link">
+  <a href="#bpmn-va-api-phan-anh-cu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Cách Gắn Backend Nghiệp vụ vào Lõi (EXTRA_UPSTREAMS)
+        BPMN và API phản ánh cũ
       
     </span>
   </a>
@@ -1226,32 +1234,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-cau-hinh-route-cong-khai-public_get_routes" class="md-nav__link">
+  <a href="#quet-tep-va-van-hanh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Cấu hình Route Công khai (PUBLIC_GET_ROUTES)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-vong-oi-mot-ho-so-trong-workflow-engine-report-handling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Vòng đời Một Hồ sơ trong Workflow Engine (report-handling)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-oc-loi-nhu-ang-hoi-uong" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Đọc lõi như đang hỏi đường
+        Quét tệp và vận hành
       
     </span>
   </a>
@@ -1278,159 +1264,87 @@
   
 
 
-<!--
-  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-  SPDX-License-Identifier: Apache-2.0
--->
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+SPDX-License-Identifier: Apache-2.0 -->
 
-<h1 id="loi-dx-os-core-dxos-core">Lõi DX-OS Core (<code>dxos-core</code>)<a class="headerlink" href="#loi-dx-os-core-dxos-core" title="Permanent link">&para;</a></h1>
-<div class="oc-tldr">
-<div class="oc-tldr-title">Hiểu nhanh trong 30 giây</div>
-<p>Hãy xem <code>dxos-core</code> là <strong>bộ máy nền tảng dùng chung</strong> chạy bằng Docker Compose. Nó lo 4 việc thiết yếu mà hệ thống nào cũng cần:
-1. <strong>Keycloak (<code>identity</code>)</strong>: Quản lý tài khoản &amp; đăng nhập.
-2. <strong>API Gateway (<code>gateway</code>)</strong>: Cổng gác bảo mật duy nhất.
-3. <strong>Data Service + SeaweedFS (<code>data</code>)</strong>: Kho lưu dữ liệu JSON &amp; file ảnh.
-4. <strong>Workflow Engine (<code>workflow</code>)</strong>: Quản lý các bước trạng thái (Mới → Đang làm → Xong).</p>
-</div>
-<hr />
-<h2 id="1-chi-tiet-5-thanh-phan-trong-dxos-core">1. Chi tiết 5 Thành phần Trong <code>dxos-core</code><a class="headerlink" href="#1-chi-tiet-5-thanh-phan-trong-dxos-core" title="Permanent link">&para;</a></h2>
+<h1 id="loi-dx-os-core">Lõi DX-OS Core<a class="headerlink" href="#loi-dx-os-core" title="Permanent link">&para;</a></h1>
+<p>Core cung cấp API headless, còn giao diện <code>/apps</code> nằm trong repo frontend. <a href="../../architecture/overview/">Kiến trúc</a> giải thích ba tầng và <a href="../../architecture/application-integration/">tích hợp ứng dụng</a> hướng dẫn hai cách mở rộng.</p>
 <table>
 <thead>
 <tr>
-<th>Dịch vụ</th>
-<th>Công nghệ</th>
-<th>Cổng</th>
-<th>Lưu trữ</th>
-<th>Vai trò cụ thể</th>
+<th>Thành phần</th>
+<th>Hiện thực</th>
+<th>Trách nhiệm</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Identity (SSO)</strong></td>
-<td>Keycloak <code>26.4.0</code></td>
-<td>Public <code>:8081</code></td>
-<td>PostgreSQL (<code>dxos_identity</code>)</td>
-<td>Quản lý user, realm <code>dxos</code>, OIDC + PKCE và các nhóm quyền</td>
+<td>Identity</td>
+<td>Keycloak 26.4.0</td>
+<td>OIDC/PKCE, tài khoản, tenant, role</td>
 </tr>
 <tr>
-<td><strong>API Gateway</strong></td>
+<td>Gateway</td>
 <td>FastAPI + PyJWT</td>
-<td>Public <code>:8000</code></td>
-<td>Không lưu trạng thái</td>
-<td>Điểm vào duy nhất, verify JWT <code>RS256</code>, CORS, Public GET, tiêm <code>X-DXOS-*</code></td>
+<td>JWT, CORS, định tuyến, header nội bộ; chưa thay bằng APISIX</td>
 </tr>
 <tr>
-<td><strong>Data Service</strong></td>
-<td>FastAPI + SQLAlchemy + boto3</td>
-<td>Nội bộ <code>:8000</code></td>
-<td>PostgreSQL (<code>dxos_data</code>) + S3</td>
-<td>Lưu bản ghi JSON theo tenant, lưu lịch sử sửa đổi (audit log) và tệp đính kèm</td>
+<td>Data</td>
+<td>FastAPI + PostgreSQL</td>
+<td>Bản ghi JSON và lịch sử theo tenant</td>
 </tr>
 <tr>
-<td><strong>Object Storage</strong></td>
-<td>SeaweedFS <code>4.48</code></td>
-<td>Nội bộ <code>:8333</code></td>
-<td>Volume <code>seaweedfs_data</code></td>
-<td>Lưu ảnh hiện trường và tài liệu đính kèm trong bucket <code>dxos-objects</code></td>
+<td>Object store</td>
+<td>SeaweedFS 4.48</td>
+<td>Tệp qua S3 trong mạng nội bộ</td>
 </tr>
 <tr>
-<td><strong>Workflow Engine</strong></td>
-<td>FastAPI + SQLAlchemy</td>
-<td>Nội bộ <code>:8000</code></td>
-<td>PostgreSQL (<code>dxos_workflow</code>)</td>
-<td>Thực thi chuyển trạng thái theo file JSON (<code>definitions/report-handling.json</code>)</td>
+<td>Scanner</td>
+<td>ClamAV 1.4.7</td>
+<td>Quét INSTREAM trước lưu; lỗi scanner trả 503, phát hiện mã độc trả 422</td>
+</tr>
+<tr>
+<td>Workflow API và package runtime</td>
+<td>FastAPI + PostgreSQL</td>
+<td>API tương thích, phiên bản gói, hồ sơ, quyền và lịch sử</td>
+</tr>
+<tr>
+<td>BPMN engine</td>
+<td>Flowable 7.2.0</td>
+<td>Process, task, nhánh song song/quyết định, ủy quyền và timer</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="2-cach-gan-backend-nghiep-vu-vao-loi-extra_upstreams">2. Cách Gắn Backend Nghiệp vụ vào Lõi (<code>EXTRA_UPSTREAMS</code>)<a class="headerlink" href="#2-cach-gan-backend-nghiep-vu-vao-loi-extra_upstreams" title="Permanent link">&para;</a></h2>
-<p>Để <code>dxos-core</code> biết cách chuyển các request <code>/api/opencity/...</code> sang <code>opencity-backend</code>, Gateway sử dụng biến môi trường <code>EXTRA_UPSTREAMS</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">gateway</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">EXTRA_UPSTREAMS</span><span class="p">:</span><span class="w"> </span><span class="s">'{"opencity":"http://opencity-backend:8000"}'</span>
-</code></pre></div>
-<ul>
-<li>Tên service chỉ gồm chữ thường, số, <code>-</code> hoặc <code>_</code> (<code>^[a-z][a-z0-9_-]{0,31}$</code>) và không được trùng với <code>data</code> hoặc <code>workflow</code>.</li>
-<li>Khi người dùng gọi <code>GET /api/opencity/wards</code>, Gateway tự động xác thực rồi chuyển tiếp thành <code>GET http://opencity-backend:8000/wards</code>.</li>
-</ul>
-<hr />
-<h2 id="3-cau-hinh-route-cong-khai-public_get_routes">3. Cấu hình Route Công khai (<code>PUBLIC_GET_ROUTES</code>)<a class="headerlink" href="#3-cau-hinh-route-cong-khai-public_get_routes" title="Permanent link">&para;</a></h2>
-<p>Gateway kiểm tra chặt chẽ cấu hình này ngay khi khởi động:
-- Chỉ áp dụng cho service nằm trong <code>EXTRA_UPSTREAMS</code> (tuyệt đối không cho phép mở public cho <code>data</code> hay <code>workflow</code>).
-- Hỗ trợ tham số <code>{id}</code> trong đường dẫn (ví dụ <code>bulletins/{id}</code>, <code>wards/{id}</code>).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"opencity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo"</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="s2">"bulletins"</span><span class="p">,</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="s2">"bulletins/{id}"</span><span class="p">,</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="s2">"hotlines"</span><span class="p">,</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="s2">"air-quality/summary"</span><span class="p">,</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="s2">"air-quality/stations"</span><span class="p">,</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="s2">"air-quality/stations/{id}"</span><span class="p">,</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="s2">"bus/routes"</span><span class="p">,</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="s2">"bus/stops"</span><span class="p">,</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="s2">"bus/find"</span><span class="p">,</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">      </span><span class="s2">"bus/walk-route"</span><span class="p">,</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">      </span><span class="s2">"tourism"</span><span class="p">,</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">      </span><span class="s2">"facilities"</span><span class="p">,</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">      </span><span class="s2">"parking"</span><span class="p">,</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">      </span><span class="s2">"wards"</span><span class="p">,</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">      </span><span class="s2">"wards/{id}"</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="p">]</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="p">}</span>
-</code></pre></div>
-<hr />
-<h2 id="4-vong-oi-mot-ho-so-trong-workflow-engine-report-handling">4. Vòng đời Một Hồ sơ trong Workflow Engine (<code>report-handling</code>)<a class="headerlink" href="#4-vong-oi-mot-ho-so-trong-workflow-engine-report-handling" title="Permanent link">&para;</a></h2>
-<p>Sơ đồ dưới đây mô tả các trạng thái hợp lệ mà <code>workflow</code> service cho phép chuyển đổi:</p>
-<pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; submitted: Công dân gửi phản ánh
-    submitted --&gt; assigned: Điều phối viên giao unit_id &amp; hạn due_at
-    assigned --&gt; in_progress: Cán bộ đơn vị bấm Tiếp nhận
-    in_progress --&gt; transfer_requested: Đề nghị chuyển sang đơn vị khác
-    transfer_requested --&gt; assigned: Điều phối viên duyệt chuyển
-    transfer_requested --&gt; in_progress: Điều phối viên từ chối chuyển
-    in_progress --&gt; resolved: Hoàn tất xử lý
-    resolved --&gt; [*]</code></pre>
-<p>Mọi thao tác chuyển trạng thái đều lưu lại vết bất biến trong PostgreSQL (<code>dxos_workflow</code>): ai thực hiện, vào lúc nào và ghi chú kèm theo.</p>
-<h2 id="5-oc-loi-nhu-ang-hoi-uong">5. Đọc lõi như đang hỏi đường<a class="headerlink" href="#5-oc-loi-nhu-ang-hoi-uong" title="Permanent link">&para;</a></h2>
+<h2 id="api-va-quyen">API và quyền<a class="headerlink" href="#api-va-quyen" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Bạn đang bí</th>
-<th>Nhìn vào</th>
+<th>Prefix qua Gateway</th>
+<th>Mục đích</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Đăng nhập được trên web nhưng app báo sai địa chỉ</td>
-<td>Keycloak, realm <code>dxos</code>, cổng <code>8081</code>. Web phải là <code>localhost:3000</code>. App debug phải reverse <code>8081</code></td>
+<td><code>/api/apps</code></td>
+<td>API gói/hồ sơ cho Web đã xác thực; kiểm tra role và tenant ở runtime</td>
 </tr>
 <tr>
-<td>API trả 401</td>
-<td>Thiếu hoặc hết hạn JWT. Việc xem công khai thì không cần thẻ. Việc gửi thì cần</td>
+<td><code>/api/opencity</code></td>
+<td>Nghiệp vụ đô thị, kiểm tra cả phạm vi đơn vị ở backend</td>
 </tr>
 <tr>
-<td>API trả 403 dù đã đăng nhập</td>
-<td>Hoặc sai vai trò, hoặc request đi thẳng vào backend và thiếu <code>X-Internal-Secret</code></td>
-</tr>
-<tr>
-<td>Ảnh phản ánh không hiện</td>
-<td>SeaweedFS, bucket <code>dxos-objects</code>. File nằm ở object store, hồ sơ chỉ giữ đường dẫn</td>
-</tr>
-<tr>
-<td>Cán bộ không thấy hồ sơ</td>
-<td>Workflow và <code>unit_id</code>. Đội không được giao thì không được xem</td>
-</tr>
-<tr>
-<td>Muốn thêm một service mới vào cùng cổng 8000</td>
-<td>Thêm khóa trong <code>EXTRA_UPSTREAMS</code>, rồi chỉ gọi qua <code>/api/&lt;khóa&gt;/...</code></td>
+<td><code>/api/data</code>, <code>/api/workflow</code></td>
+<td>API tổng quát, Gateway yêu cầu client <code>dxos-cli</code></td>
 </tr>
 </tbody>
 </table>
-<p>Lõi không biết "cột điện" hay "xe buýt" là gì. Nó biết người, tệp, và trạng thái. Phần đô thị nằm ở backend.</p>
-<p><a href="../../guide/plain-language/">Đọc hệ thống dễ hiểu</a> đặt lõi này vào đúng chỗ trong năm kho mã.</p>
+<p><code>POST /api/apps/packages/validate</code>, <code>POST /api/apps/packages</code> và disable yêu cầu admin trong tenant. <code>GET /packages</code> lọc model theo quyền; quyền đọc hồ sơ, tạo và thực hiện task được kiểm tra riêng. Không truyền quyền bằng header tự tạo từ trình duyệt.</p>
+<h2 id="bpmn-va-api-phan-anh-cu">BPMN và API phản ánh cũ<a class="headerlink" href="#bpmn-va-api-phan-anh-cu" title="Permanent link">&para;</a></h2>
+<p>Phản ánh mới dùng Flowable khi <code>WORKFLOW_REPORT_ENGINE=flowable</code> (Compose hiện tại). JSON workflow cũ tiếp tục xử lý các instance cũ. Core giữ các trạng thái <code>submitted → triaged → assigned → resolved</code>; trạng thái tiếp nhận/chuyển đơn vị của OpenCity nằm trong metadata nghiệp vụ backend, không phải toàn bộ đều là state trong core.</p>
+<p>Backend truyền <code>due_at</code> lúc giao việc; phân công lại cập nhật timer. Khi timer leo thang, API giữ <code>assigned</code> và thêm <code>sla_escalated</code> để tương thích client cũ. Response có <code>workflow_engine</code>. Core và Flowable có transaction riêng: business key, Idempotency-Key và <code>/api/apps/reconcile</code> hỗ trợ đối soát, không phải distributed transaction.</p>
+<h2 id="quet-tep-va-van-hanh">Quét tệp và vận hành<a class="headerlink" href="#quet-tep-va-van-hanh" title="Permanent link">&para;</a></h2>
+<p>Backend kiểm tra ảnh và gọi <code>/objects/scan</code> trước khi tạo phản ánh có ảnh. Data service quét lại trước khi ghi SeaweedFS. Lỗi upload/storage/workflow sau khi đã tạo record vẫn có thể giữ hồ sơ với cảnh báo; preflight không biến toàn luồng thành transaction nguyên tử.</p>
+<p>Nhật ký PostgreSQL chưa có hash-chain, không được gọi là sổ cái chống sửa. Các script backup/restore, smoke sự cố và đóng gói release nằm trong repo core; xem <a href="../../operations/testing-cicd/">vận hành</a> và <a href="https://github.com/HouHackathon-CHP/dxos-core#readme">README nguồn</a> để biết lệnh, phạm vi và giới hạn SBOM.</p>
 
 
 
@@ -1485,13 +1399,13 @@
         
         
           
-          <a href="../../modules/backend-api/" class="md-footer__link md-footer__link--next" aria-label="Sau: Backend Domain API">
+          <a href="../../architecture/application-integration/" class="md-footer__link md-footer__link--next" aria-label="Sau: Tích hợp ứng dụng và gói nghiệp vụ">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Sau
               </span>
               <div class="md-ellipsis">
-                Backend Domain API
+                Tích hợp ứng dụng và gói nghiệp vụ
               </div>
             </div>
             <div class="md-footer__button md-icon">

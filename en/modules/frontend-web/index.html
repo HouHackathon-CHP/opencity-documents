@@ -650,6 +650,8 @@
       
         
       
+        
+      
     
     
     
@@ -766,6 +768,34 @@
     
   
     Lõi DX-OS Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/application-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tích hợp ứng dụng và gói nghiệp vụ
   
 
     
@@ -1225,6 +1255,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#shared-business-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared business workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1251,7 +1292,7 @@
 -->
 
 <h1 id="opencity-web-portal-opencity-frontend">OpenCity Web Portal (<code>opencity-frontend</code>)<a class="headerlink" href="#opencity-web-portal-opencity-frontend" title="Permanent link">&para;</a></h1>
-<p><code>opencity-frontend</code> is the Layer 3 Web UI for both <strong>Citizens</strong> and <strong>Operations Officers</strong>, live in production at <strong><a href="https://opencity.id.vn/">https://opencity.id.vn/</a></strong>.</p>
+<p><code>opencity-frontend</code> provides shared and specialized UI for both <strong>Citizens</strong> and <strong>Operations Officers</strong>, live in production at <strong><a href="https://opencity.id.vn/">https://opencity.id.vn/</a></strong>.</p>
 <hr />
 <h2 id="1-core-stack">1. Core Stack<a class="headerlink" href="#1-core-stack" title="Permanent link">&para;</a></h2>
 <table>
@@ -1459,6 +1500,8 @@
 <li>The heading arrow uses GPS heading while moving or the device compass when still. Desktops without a compass show a faint arrow for the camera direction.</li>
 <li>The <code>useLiveUser</code> hook (<code>src/lib/useLiveUser.ts</code>) shows the position dot and zooms to the user on the first fix on map pages.</li>
 </ul>
+<h2 id="shared-business-workspace">Shared business workspace<a class="headerlink" href="#shared-business-workspace" title="Permanent link">&para;</a></h2>
+<p><a href="../../architecture/application-integration/"><code>/apps</code></a> lists authorized packages and renders forms/cases/tasks. Tenant administrators validate/install JSON+BPMN files and disable new submissions. Roles must be assigned in Keycloak. Specialized OpenCity pages remain separate; Android has not gained a generic package UI.</p>
 
 
 
