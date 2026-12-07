@@ -1,17 +1,6 @@
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 # Backend Domain API (`opencity-backend`)
@@ -52,7 +41,7 @@ opencity-backend/
 === "Phản ánh Hiện trường & SLA"
 
     1. **Công dân gửi phản ánh**: Tải lên tối đa `10 MB` ảnh (kiểm tra định dạng JPEG/PNG/WebP) kèm tọa độ GPS. Ảnh được đẩy sang SeaweedFS S3, bản ghi lưu vào `data` service và khởi tạo quy trình `report-handling`.
-    2. **Gợi ý phân luồng AI**: Endpoint `/reports/{id}/triage-suggestion` kết hợp `insight` và `opencity-ai` để xếp hạng đơn vị (`infrastructure`, `environment`, `transport`, `intake`) và cảnh báo trùng lặp.
+    2. **Gợi ý phân luồng AI**: Endpoint `/reports/{id}/triage-suggestion` gọi `opencity-ai` (Multilingual E5) để xếp hạng đơn vị (`infrastructure`, `environment`, `transport`, `intake`) và cảnh báo trùng lặp.
     3. **Điều phối & Kiểm soát `unit_id`**:
        - `reports_dispatcher` phân công đơn vị xử lý và đặt hạn `due_at`.
        - `reports_operator` chỉ thấy hồ sơ thuộc `unit_id` của mình; thực hiện `/accept` (tiếp nhận), `/progress` (cập nhật tiến độ), `/transfer-request` (xin chuyển đơn vị) hoặc `/actions/resolve` (hoàn thành).

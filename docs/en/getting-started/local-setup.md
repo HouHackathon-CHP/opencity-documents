@@ -1,22 +1,26 @@
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 # Local Stack Setup
 
 Step-by-step guide to running the complete ecosystem — **DX-OS Core**, **OpenCity Backend**, **OpenCity AI**, **OpenCity Frontend**, and **OpenCity Mobile** — on your local machine.
+
+!!! tip "Fastest: build everything with one command"
+    You only need **git** and **Docker Compose 2.20+**. The script clones `dxos-core`, `opencity-backend`, `opencity-ai` and `opencity-frontend` side by side, then starts the core, backend, AI and web at <http://localhost:3000>.
+
+    ```sh
+    # Linux / macOS
+    curl -fsSL https://raw.githubusercontent.com/HouHackathon-CHP/dxos-core/main/scripts/bootstrap.sh | sh
+    ```
+
+    ```powershell
+    # Windows PowerShell
+    irm https://raw.githubusercontent.com/HouHackathon-CHP/dxos-core/main/scripts/bootstrap.ps1 | iex
+    ```
+
+    The sections below explain each step if you prefer to assemble or run the parts yourself.
 
 !!! abstract "Summary: 6 steps (about 15–25 minutes; the first run downloads Docker images)"
     1. Install Docker, Python 3.10+, Node.js 20+ (and Android Studio for the app) → section 1.

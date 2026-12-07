@@ -1,17 +1,6 @@
 {#
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 #}
 {% extends "main.html" %}
 {% set is_en = page.url.startswith('en/') %}
@@ -257,7 +246,7 @@
           <a href="{{ ('en/core/dxos-core/' if is_en else 'core/dxos-core/') | url }}" class="oc-repo-card">
             <span class="oc-repo-tag">{% if is_en %}Layer 1 &middot; Core{% else %}Lớp 1 &middot; Core{% endif %}</span>
             <h3>dxos-core</h3>
-            <p>{% if is_en %}Keycloak 26.4, API Gateway, Data Service (PostgreSQL + SeaweedFS S3), Workflow Engine &amp; Insight.{% else %}Keycloak 26.4, API Gateway, Data Service (PostgreSQL + SeaweedFS S3), Workflow Engine &amp; Insight.{% endif %}</p>
+            <p>{% if is_en %}Keycloak 26.4, API Gateway, Data Service (PostgreSQL + SeaweedFS S3) &amp; Workflow Engine.{% else %}Keycloak 26.4, API Gateway, Data Service (PostgreSQL + SeaweedFS S3) &amp; Workflow Engine.{% endif %}</p>
           </a>
           <a href="{{ ('en/modules/backend-api/' if is_en else 'modules/backend-api/') | url }}" class="oc-repo-card">
             <span class="oc-repo-tag">{% if is_en %}Layer 2 &middot; Domain API{% else %}Lớp 2 &middot; Domain API{% endif %}</span>

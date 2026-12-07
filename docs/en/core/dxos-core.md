@@ -1,34 +1,22 @@
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 # DX-OS Core (`dxos-core`)
 
 <div class="oc-tldr" markdown="1">
 <div class="oc-tldr-title">30-Second Overview</div>
-Think of `dxos-core` as the **shared foundation engine** orchestrated by Docker Compose. It handles 5 essential capabilities every digital platform needs:
+Think of `dxos-core` as the **shared foundation engine** orchestrated by Docker Compose. It handles 4 essential capabilities every digital platform needs:
 1. **Keycloak (`identity`)**: Account management & SSO login.
 2. **API Gateway (`gateway`)**: Single security checkpoint.
 3. **Data Service + SeaweedFS (`data`)**: JSON record & media object storage.
 4. **Workflow Engine (`workflow`)**: State machine transitions (New → In Progress → Resolved).
-5. **Insight Service (`insight`)**: Fast text classification hints.
 </div>
 
 ---
 
-## 1. Six Core Components in `dxos-core`
+## 1. Five Core Components in `dxos-core`
 
 | Service | Technology | Port | Storage | Responsibility |
 | --- | --- | --- | --- | --- |
@@ -37,7 +25,6 @@ Think of `dxos-core` as the **shared foundation engine** orchestrated by Docker 
 | **Data Service** | FastAPI + SQLAlchemy + boto3 | Internal `:8000` | PostgreSQL (`dxos_data`) + S3 | Tenant-isolated JSON records, audit logs, and file attachments |
 | **Object Storage** | SeaweedFS `4.48` | Internal `:8333` | Volume `seaweedfs_data` | Stores field photos and attachments in the `dxos-objects` bucket |
 | **Workflow Engine** | FastAPI + SQLAlchemy | Internal `:8000` | PostgreSQL (`dxos_workflow`) | Executes JSON-defined state machines (`definitions/report-handling.json`) |
-| **Insight Service** | FastAPI + Python stdlib | Internal `:8000` | Stateless | Fast triage hints via Naive Bayes + TF-IDF cosine similarity |
 
 ---
 

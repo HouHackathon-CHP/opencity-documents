@@ -1,22 +1,26 @@
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 # Khởi chạy Local Stack
 
 Hướng dẫn dựng toàn bộ hệ sinh thái gồm **DX-OS Core**, **OpenCity Backend**, **OpenCity AI**, **OpenCity Frontend** và **OpenCity Mobile** trên máy cục bộ.
+
+!!! tip "Nhanh nhất: dựng toàn bộ bằng 1 lệnh"
+    Chỉ cần **git** và **Docker Compose 2.20+**. Script tải `dxos-core`, `opencity-backend`, `opencity-ai`, `opencity-frontend` cạnh nhau rồi dựng lõi, backend, AI và web tại <http://localhost:3000>.
+
+    ```sh
+    # Linux / macOS
+    curl -fsSL https://raw.githubusercontent.com/HouHackathon-CHP/dxos-core/main/scripts/bootstrap.sh | sh
+    ```
+
+    ```powershell
+    # Windows PowerShell
+    irm https://raw.githubusercontent.com/HouHackathon-CHP/dxos-core/main/scripts/bootstrap.ps1 | iex
+    ```
+
+    Các mục dưới đây giải thích từng bước nếu bạn muốn tự ghép hoặc chạy riêng từng phần.
 
 !!! abstract "Tóm tắt 6 bước (khoảng 15–25 phút, lần đầu cần tải image Docker)"
     1. Cài Docker, Python 3.10+, Node.js 20+ (và Android Studio nếu muốn chạy app) → mục 1.

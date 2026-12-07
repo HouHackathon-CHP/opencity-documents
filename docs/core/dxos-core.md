@@ -1,34 +1,22 @@
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 # Lõi DX-OS Core (`dxos-core`)
 
 <div class="oc-tldr" markdown="1">
 <div class="oc-tldr-title">Hiểu nhanh trong 30 giây</div>
-Hãy xem `dxos-core` là **bộ máy nền tảng dùng chung** chạy bằng Docker Compose. Nó lo 5 việc thiết yếu mà hệ thống nào cũng cần:
+Hãy xem `dxos-core` là **bộ máy nền tảng dùng chung** chạy bằng Docker Compose. Nó lo 4 việc thiết yếu mà hệ thống nào cũng cần:
 1. **Keycloak (`identity`)**: Quản lý tài khoản & đăng nhập.
 2. **API Gateway (`gateway`)**: Cổng gác bảo mật duy nhất.
 3. **Data Service + SeaweedFS (`data`)**: Kho lưu dữ liệu JSON & file ảnh.
 4. **Workflow Engine (`workflow`)**: Quản lý các bước trạng thái (Mới → Đang làm → Xong).
-5. **Insight Service (`insight`)**: Gợi ý phân loại văn bản nhanh.
 </div>
 
 ---
 
-## 1. Chi tiết 6 Thành phần Trong `dxos-core`
+## 1. Chi tiết 5 Thành phần Trong `dxos-core`
 
 | Dịch vụ | Công nghệ | Cổng | Lưu trữ | Vai trò cụ thể |
 | --- | --- | --- | --- | --- |
@@ -37,7 +25,6 @@ Hãy xem `dxos-core` là **bộ máy nền tảng dùng chung** chạy bằng Do
 | **Data Service** | FastAPI + SQLAlchemy + boto3 | Nội bộ `:8000` | PostgreSQL (`dxos_data`) + S3 | Lưu bản ghi JSON theo tenant, lưu lịch sử sửa đổi (audit log) và tệp đính kèm |
 | **Object Storage** | SeaweedFS `4.48` | Nội bộ `:8333` | Volume `seaweedfs_data` | Lưu ảnh hiện trường và tài liệu đính kèm trong bucket `dxos-objects` |
 | **Workflow Engine** | FastAPI + SQLAlchemy | Nội bộ `:8000` | PostgreSQL (`dxos_workflow`) | Thực thi chuyển trạng thái theo file JSON (`definitions/report-handling.json`) |
-| **Insight Service** | FastAPI + Python stdlib | Nội bộ `:8000` | Không lưu trạng thái | Gợi ý phân loại nhanh bằng Naive Bayes + TF-IDF cosine similarity |
 
 ---
 

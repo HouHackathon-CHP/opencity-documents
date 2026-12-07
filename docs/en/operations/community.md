@@ -1,3 +1,8 @@
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+     SPDX-License-Identifier: Apache-2.0 -->
+
+<!-- REUSE-IgnoreStart -->
+
 <!--
   Copyright 2026 HouHackathon-CHP
 
@@ -72,3 +77,5 @@ This project follows **Contributor Covenant v2.0**: all members and contributors
 | **Trương Ngọc Hiểu** | [@hieutnago](https://github.com/hieutnago) |
 | **Trần Trọng Chiến** | [@blueMonkey23](https://github.com/blueMonkey23) |
 | **Nguyễn Hà Phương** | [@ourstorycomic](https://github.com/ourstorycomic) |
+
+<!-- REUSE-IgnoreEnd -->
