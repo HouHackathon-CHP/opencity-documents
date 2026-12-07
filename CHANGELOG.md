@@ -21,6 +21,8 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 - Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [c2f6092](https://github.com/HouHackathon-CHP/opencity-documents/commit/c2f6092b59f5b30e3a20adb25eb64a299eb0186a)
 
 ### Tài liệu
+- one-command setup, remove insight; chore(compliance): REUSE/SPDX - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [efd899d](https://github.com/HouHackathon-CHP/opencity-documents/commit/efd899d29c430336848c920b84ad11f7de9cb92e)
+- **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [9a14ce8](https://github.com/HouHackathon-CHP/opencity-documents/commit/9a14ce812948ba451b1ce50d5e4492a534c6dfa6)
 - **layout**: responsive & bổ sung thêm thông tin cho docs - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [5a689d0](https://github.com/HouHackathon-CHP/opencity-documents/commit/5a689d08cb408b381b60aaaf46a023a2c6cbad02)
 - **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [a97681b](https://github.com/HouHackathon-CHP/opencity-documents/commit/a97681b6b426deab78dd01af855684c244238de7)
 - **readme**: add NOTICE, CODE_OF_CONDUCT and member links - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [08c391c](https://github.com/HouHackathon-CHP/opencity-documents/commit/08c391c9aeeea585d88821a3fc9b270dffeed93a)
