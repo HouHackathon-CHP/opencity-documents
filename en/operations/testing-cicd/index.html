@@ -1168,19 +1168,8 @@
 
 
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 <h1 id="testing-licenses-cicd">Testing, Licenses &amp; CI/CD<a class="headerlink" href="#testing-licenses-cicd" title="Permanent link">&para;</a></h1>
@@ -1191,7 +1180,7 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>dxos-core
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">                       </span><span class="c1"># Unit tests for Gateway, Data, Workflow, Insight</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">                       </span><span class="c1"># Unit tests for Gateway, Data, Workflow</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>scripts/check_direct_licenses.py<span class="w">   </span><span class="c1"># Audit Python package licenses</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>python<span class="w"> </span>scripts/smoke.py<span class="w">                   </span><span class="c1"># End-to-end smoke test with Keycloak, PostgreSQL &amp; S3</span>
 </code></pre></div>

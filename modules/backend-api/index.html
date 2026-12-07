@@ -1257,19 +1257,8 @@
 
 
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 <h1 id="backend-domain-api-opencity-backend">Backend Domain API (<code>opencity-backend</code>)<a class="headerlink" href="#backend-domain-api-opencity-backend" title="Permanent link">&para;</a></h1>
@@ -1305,7 +1294,7 @@
 <div class="tabbed-block">
 <ol>
 <li><strong>Công dân gửi phản ánh</strong>: Tải lên tối đa <code>10 MB</code> ảnh (kiểm tra định dạng JPEG/PNG/WebP) kèm tọa độ GPS. Ảnh được đẩy sang SeaweedFS S3, bản ghi lưu vào <code>data</code> service và khởi tạo quy trình <code>report-handling</code>.</li>
-<li><strong>Gợi ý phân luồng AI</strong>: Endpoint <code>/reports/{id}/triage-suggestion</code> kết hợp <code>insight</code> và <code>opencity-ai</code> để xếp hạng đơn vị (<code>infrastructure</code>, <code>environment</code>, <code>transport</code>, <code>intake</code>) và cảnh báo trùng lặp.</li>
+<li><strong>Gợi ý phân luồng AI</strong>: Endpoint <code>/reports/{id}/triage-suggestion</code> gọi <code>opencity-ai</code> (Multilingual E5) để xếp hạng đơn vị (<code>infrastructure</code>, <code>environment</code>, <code>transport</code>, <code>intake</code>) và cảnh báo trùng lặp.</li>
 <li><strong>Điều phối &amp; Kiểm soát <code>unit_id</code></strong>:</li>
 <li><code>reports_dispatcher</code> phân công đơn vị xử lý và đặt hạn <code>due_at</code>.</li>
 <li><code>reports_operator</code> chỉ thấy hồ sơ thuộc <code>unit_id</code> của mình; thực hiện <code>/accept</code> (tiếp nhận), <code>/progress</code> (cập nhật tiến độ), <code>/transfer-request</code> (xin chuyển đơn vị) hoặc <code>/actions/resolve</code> (hoàn thành).</li>

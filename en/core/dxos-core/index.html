@@ -1115,10 +1115,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-six-core-components-in-dxos-core" class="md-nav__link">
+  <a href="#1-five-core-components-in-dxos-core" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Six Core Components in dxos-core
+        1. Five Core Components in dxos-core
       
     </span>
   </a>
@@ -1190,33 +1190,21 @@
 
 
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 <h1 id="dx-os-core-dxos-core">DX-OS Core (<code>dxos-core</code>)<a class="headerlink" href="#dx-os-core-dxos-core" title="Permanent link">&para;</a></h1>
 <div class="oc-tldr">
 <div class="oc-tldr-title">30-Second Overview</div>
-<p>Think of <code>dxos-core</code> as the <strong>shared foundation engine</strong> orchestrated by Docker Compose. It handles 5 essential capabilities every digital platform needs:
+<p>Think of <code>dxos-core</code> as the <strong>shared foundation engine</strong> orchestrated by Docker Compose. It handles 4 essential capabilities every digital platform needs:
 1. <strong>Keycloak (<code>identity</code>)</strong>: Account management &amp; SSO login.
 2. <strong>API Gateway (<code>gateway</code>)</strong>: Single security checkpoint.
 3. <strong>Data Service + SeaweedFS (<code>data</code>)</strong>: JSON record &amp; media object storage.
-4. <strong>Workflow Engine (<code>workflow</code>)</strong>: State machine transitions (New → In Progress → Resolved).
-5. <strong>Insight Service (<code>insight</code>)</strong>: Fast text classification hints.</p>
+4. <strong>Workflow Engine (<code>workflow</code>)</strong>: State machine transitions (New → In Progress → Resolved).</p>
 </div>
 <hr />
-<h2 id="1-six-core-components-in-dxos-core">1. Six Core Components in <code>dxos-core</code><a class="headerlink" href="#1-six-core-components-in-dxos-core" title="Permanent link">&para;</a></h2>
+<h2 id="1-five-core-components-in-dxos-core">1. Five Core Components in <code>dxos-core</code><a class="headerlink" href="#1-five-core-components-in-dxos-core" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1262,13 +1250,6 @@
 <td>Internal <code>:8000</code></td>
 <td>PostgreSQL (<code>dxos_workflow</code>)</td>
 <td>Executes JSON-defined state machines (<code>definitions/report-handling.json</code>)</td>
-</tr>
-<tr>
-<td><strong>Insight Service</strong></td>
-<td>FastAPI + Python stdlib</td>
-<td>Internal <code>:8000</code></td>
-<td>Stateless</td>
-<td>Fast triage hints via Naive Bayes + TF-IDF cosine similarity</td>
 </tr>
 </tbody>
 </table>

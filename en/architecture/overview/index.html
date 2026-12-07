@@ -1218,19 +1218,8 @@
 
 
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 <h1 id="3-layer-ai-architecture">3-Layer &amp; AI Architecture<a class="headerlink" href="#3-layer-ai-architecture" title="Permanent link">&para;</a></h1>
@@ -1263,7 +1252,6 @@
     subgraph Core["Layer 1 — Core Internal Services (Internal Network Only)"]
         DATA["Data Service\nPostgreSQL 16 + SeaweedFS S3"]
         WF["Workflow Service\nJSON State Machine"]
-        INS["Insight Service\nFast Text Classification"]
     end
 
     WEB &amp; MOB --&gt;|1. Sign in for token| KC
@@ -1271,8 +1259,7 @@
     GW --&gt;|3. Verify signature| KC
     GW --&gt;|4. Forward to domain API| API
     API --&gt;|5. Request AI analysis| AI
-    API --&gt;|6. Persist data &amp; state| DATA &amp; WF
-    API --&gt;|Fast triage hint| INS</code></pre>
+    API --&gt;|6. Persist data &amp; state| DATA &amp; WF</code></pre>
 <hr />
 <h2 id="2-responsibilities-boundaries-per-layer">2. Responsibilities &amp; Boundaries per Layer<a class="headerlink" href="#2-responsibilities-boundaries-per-layer" title="Permanent link">&para;</a></h2>
 <p>To keep the codebase clean and maintainable, each layer enforces strict rules:</p>

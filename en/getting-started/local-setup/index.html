@@ -1240,23 +1240,23 @@
 
 
 <!--
-  Copyright 2026 HouHackathon-CHP
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+  SPDX-License-Identifier: Apache-2.0
 -->
 
 <h1 id="local-stack-setup">Local Stack Setup<a class="headerlink" href="#local-stack-setup" title="Permanent link">&para;</a></h1>
 <p>Step-by-step guide to running the complete ecosystem — <strong>DX-OS Core</strong>, <strong>OpenCity Backend</strong>, <strong>OpenCity AI</strong>, <strong>OpenCity Frontend</strong>, and <strong>OpenCity Mobile</strong> — on your local machine.</p>
+<div class="admonition tip">
+<p class="admonition-title">Fastest: build everything with one command</p>
+<p>You only need <strong>git</strong> and <strong>Docker Compose 2.20+</strong>. The script clones <code>dxos-core</code>, <code>opencity-backend</code>, <code>opencity-ai</code> and <code>opencity-frontend</code> side by side, then starts the core, backend, AI and web at <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Linux / macOS</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/HouHackathon-CHP/dxos-core/main/scripts/bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># Windows PowerShell</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">irm </span><span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">HouHackathon-CHP</span><span class="p">/</span><span class="n">dxos-core</span><span class="p">/</span><span class="n">main</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">bootstrap</span><span class="p">.</span><span class="n">ps1</span> <span class="p">|</span> <span class="nb">iex</span>
+</code></pre></div>
+<p>The sections below explain each step if you prefer to assemble or run the parts yourself.</p>
+</div>
 <div class="admonition abstract">
 <p class="admonition-title">Summary: 6 steps (about 15–25 minutes; the first run downloads Docker images)</p>
 <ol>
@@ -1302,13 +1302,13 @@
 </tbody>
 </table>
 <p>Place all repositories side by side under the same root directory:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>HouHackathon-CHP/
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── dxos-core/
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── opencity-backend/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── opencity-ai/
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── opencity-frontend/
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── opencity-mobile/
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>└── opencity-documents/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>HouHackathon-CHP/
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── dxos-core/
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>├── opencity-backend/
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>├── opencity-ai/
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>├── opencity-frontend/
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>├── opencity-mobile/
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>└── opencity-documents/
 </code></pre></div>
 <hr />
 <h2 id="2-configure-core-environment-variables">2. Configure Core Environment Variables<a class="headerlink" href="#2-configure-core-environment-variables" title="Permanent link">&para;</a></h2>
@@ -1316,17 +1316,17 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (PowerShell)</label><label for="__tabbed_1_2">Linux / macOS (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Copy-Item</span> <span class="n">dxos-core</span><span class="p">\.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="n">dxos-core</span><span class="p">\.</span><span class="n">env</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">Copy-Item</span> <span class="n">dxos-core</span><span class="p">\.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="n">dxos-core</span><span class="p">\.</span><span class="n">env</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cp<span class="w"> </span>dxos-core/.env.example<span class="w"> </span>dxos-core/.env
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cp<span class="w"> </span>dxos-core/.env.example<span class="w"> </span>dxos-core/.env
 </code></pre></div>
 </div>
 </div>
 </div>
 <p>Open <code>dxos-core/.env</code> and update the local passwords. To enable live air quality synchronization from the international WAQI monitoring network (<code>api.waqi.info</code>), add:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>WAQI_API_TOKEN=&lt;your_waqi_token&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>WAQI_API_TOKEN=&lt;your_waqi_token&gt;
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">When <code>WAQI_API_TOKEN</code> is not set</p>
@@ -1338,41 +1338,41 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows (PowerShell)</label><label for="__tabbed_2_2">Linux / macOS (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd </span><span class="n">opencity-backend</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="p">..\</span><span class="n">dxos-core</span><span class="p">\.</span><span class="n">env</span> <span class="o">-f</span> <span class="p">..\</span><span class="n">dxos-core</span><span class="p">\</span><span class="n">compose</span><span class="p">.</span><span class="n">yaml</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">stack</span><span class="p">.</span><span class="n">yaml</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd </span><span class="n">opencity-backend</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">docker</span> <span class="n">compose</span> <span class="p">-</span><span class="n">-env</span><span class="o">-file</span> <span class="p">..\</span><span class="n">dxos-core</span><span class="p">\.</span><span class="n">env</span> <span class="o">-f</span> <span class="p">..\</span><span class="n">dxos-core</span><span class="p">\</span><span class="n">compose</span><span class="p">.</span><span class="n">yaml</span> <span class="o">-f</span> <span class="n">compose</span><span class="p">.</span><span class="n">stack</span><span class="p">.</span><span class="n">yaml</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-backend
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>../dxos-core/.env<span class="w"> </span>-f<span class="w"> </span>../dxos-core/compose.yaml<span class="w"> </span>-f<span class="w"> </span>compose.stack.yaml<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>-d
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-backend
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>../dxos-core/.env<span class="w"> </span>-f<span class="w"> </span>../dxos-core/compose.yaml<span class="w"> </span>-f<span class="w"> </span>compose.stack.yaml<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>-d
 </code></pre></div>
 </div>
 </div>
 </div>
 <p>Check container status until all services reach <code>Up</code> / <code>healthy</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>../dxos-core/.env<span class="w"> </span>-f<span class="w"> </span>../dxos-core/compose.yaml<span class="w"> </span>-f<span class="w"> </span>compose.stack.yaml<span class="w"> </span>ps
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>../dxos-core/.env<span class="w"> </span>-f<span class="w"> </span>../dxos-core/compose.yaml<span class="w"> </span>-f<span class="w"> </span>compose.stack.yaml<span class="w"> </span>ps
 </code></pre></div>
 <p>Once the stack is ready, run the account and sample data bootstrap scripts (these scripts are <em>idempotent</em> and safe to re-run):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c"># 1. Create sample users &amp; configure Keycloak tenant_id mapper + self-registration</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">python</span> <span class="p">..\</span><span class="n">dxos-core</span><span class="p">\</span><span class="n">scripts</span><span class="p">\</span><span class="n">smoke</span><span class="p">.</span><span class="n">py</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c"># 2. Provision 17 OpenCity officer/citizen accounts and test APIs</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_app</span><span class="p">.</span><span class="n">py</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c"># 3. (Optional) Seed 5 sample SLA report records on the Hanoi map</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_dashboard_demo</span><span class="p">.</span><span class="n">py</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c"># 1. Create sample users &amp; configure Keycloak tenant_id mapper + self-registration</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">python</span> <span class="p">..\</span><span class="n">dxos-core</span><span class="p">\</span><span class="n">scripts</span><span class="p">\</span><span class="n">smoke</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c"># 2. Provision 17 OpenCity officer/citizen accounts and test APIs</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_app</span><span class="p">.</span><span class="n">py</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c"># 3. (Optional) Seed 5 sample SLA report records on the Hanoi map</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">python</span> <span class="n">scripts</span><span class="p">\</span><span class="n">seed_dashboard_demo</span><span class="p">.</span><span class="n">py</span>
 </code></pre></div>
 <h3 id="31-verify-the-stack-is-ready">3.1. Verify the stack is ready<a class="headerlink" href="#31-verify-the-stack-is-ready" title="Permanent link">&para;</a></h3>
 <p>Run <code>docker compose ... ps</code>. A correct result lists <strong>8 services</strong>, all <code>Up</code> (<code>postgres</code> also shows <code>(healthy)</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>NAME                           SERVICE            STATUS                 PORTS
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>dxos-core-data-1               data               Up
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000-&gt;8000/tcp
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>dxos-core-identity-1           identity           Up                     0.0.0.0:8081-&gt;8080/tcp
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>dxos-core-object-store-1       object-store       Up
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>dxos-core-opencity-ai-1        opencity-ai        Up
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>dxos-core-opencity-backend-1   opencity-backend   Up
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>dxos-core-postgres-1           postgres           Up (healthy)
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>dxos-core-workflow-1           workflow           Up
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>NAME                           SERVICE            STATUS                 PORTS
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>dxos-core-data-1               data               Up
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>dxos-core-gateway-1            gateway            Up                     0.0.0.0:8000-&gt;8000/tcp
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>dxos-core-identity-1           identity           Up                     0.0.0.0:8081-&gt;8080/tcp
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>dxos-core-object-store-1       object-store       Up
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>dxos-core-opencity-ai-1        opencity-ai        Up
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>dxos-core-opencity-backend-1   opencity-backend   Up
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>dxos-core-postgres-1           postgres           Up (healthy)
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>dxos-core-workflow-1           workflow           Up
 </code></pre></div>
 <p>Then try these. The last column is the expected result:</p>
 <table>
@@ -1413,20 +1413,20 @@
 <hr />
 <h2 id="4-start-the-ai-service-opencity-ai-optional-standalone">4. Start the AI Service (<code>opencity-ai</code>) — Optional Standalone<a class="headerlink" href="#4-start-the-ai-service-opencity-ai-optional-standalone" title="Permanent link">&para;</a></h2>
 <p>When running via <code>compose.stack.yaml</code>, <code>opencity-ai</code> can attach to the internal Docker network or run standalone for local development:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-ai
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Or .venv\Scripts\activate on Windows</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--reload
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">cd</span><span class="w"> </span>opencity-ai
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Or .venv\Scripts\activate on Windows</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--reload
 </code></pre></div>
 <hr />
 <h2 id="5-start-the-web-portal-opencity-frontend">5. Start the Web Portal (<code>opencity-frontend</code>)<a class="headerlink" href="#5-start-the-web-portal-opencity-frontend" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">opencity-frontend</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">npm</span> <span class="n">ci</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">catalog</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">licenses</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">cd </span><span class="p">..\</span><span class="n">opencity-frontend</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">npm</span> <span class="n">ci</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">catalog</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">check</span><span class="p">:</span><span class="n">licenses</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
 </code></pre></div>
 <p>Access the local endpoints:
 - <strong>Web Portal:</strong> <code>http://localhost:3000</code> (Official production portal at <a href="https://opencity.id.vn/">https://opencity.id.vn/</a>)
@@ -1450,9 +1450,9 @@
 <hr />
 <h2 id="6-connect-the-android-emulator-opencity-mobile">6. Connect the Android Emulator (<code>opencity-mobile</code>)<a class="headerlink" href="#6-connect-the-android-emulator-opencity-mobile" title="Permanent link">&para;</a></h2>
 <p>Forward host ports so the Android device or Emulator can reach Keycloak (<code>:8081</code>) and API Gateway (<code>:8000</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">$adb</span> <span class="p">=</span> <span class="s2">"$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nv">$adb</span> <span class="p">=</span> <span class="s2">"$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8081</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">&amp;</span> <span class="nv">$adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span> <span class="n">tcp</span><span class="p">:</span><span class="n">8000</span>
 </code></pre></div>
 <p>Then open <code>opencity-mobile</code> in Android Studio and click <strong>Run</strong> (or run <code>./gradlew.bat :app:installDebug</code>).</p>
 <hr />
