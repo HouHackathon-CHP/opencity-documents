@@ -117,3 +117,7 @@ Each row above is one job. Each job lives in one file under `app/api/routes/`. I
 The backend does not open a port for the browser. It only hears calls the gateway has already checked. When trying an API by hand, call `http://localhost:8000/api/opencity/...`. Do not call the container's private port.
 
 How the five repositories split the work: [Read the system, simply](../guide/plain-language.md).
+
+## Core runtime compatibility
+
+New reports use Flowable behind the existing API, pass assignment deadlines, and expose `workflow_engine`/`sla_escalated`. Legacy JSON instances remain supported. Photo preflight scans before record creation; Data scans again before storage. Later storage/workflow errors may retain records with warnings. The domain backend is independent of the generic `/api/apps` package runtime. See [Core](../core/dxos-core.md).

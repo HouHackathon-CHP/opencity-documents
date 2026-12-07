@@ -121,7 +121,7 @@ python scripts\seed_dashboard_demo.py
 
 ### 3.1. Kiểm tra stack đã sẵn sàng
 
-Chạy `docker compose ... ps`. Kết quả đúng có **8 dịch vụ** cùng ở trạng thái `Up`, riêng `postgres` ghi thêm `(healthy)`:
+Chạy `docker compose ... ps`. Ví dụ dưới đây là nhóm dịch vụ cơ bản; Compose hiện còn có `flowable` và `clamav` (và web nếu dùng full stack). Kiểm tra toàn bộ service bằng `docker compose ... config --services`; không dùng số lượng 8 làm điều kiện sẵn sàng:
 
 ```text
 NAME                           SERVICE            STATUS                 PORTS
@@ -312,3 +312,14 @@ Mật khẩu tương ứng nằm trong `dxos-core/.env`:
 ??? question "Cổng 3000, 8000 hoặc 8081 đang bị chiếm"
     - Windows: `netstat -ano | findstr :3000` rồi `taskkill /PID <pid> /F`.
     - Linux/macOS: `lsof -i :3000` rồi `kill <pid>`.
+
+## Stack kiểm thử BPMN và apps
+
+Từ thư mục `dxos-core`, với backend/frontend đặt cạnh nhau và cùng có code tích hợp runtime:
+
+```powershell
+docker compose --env-file .env.example -p dxos-pnp-test -f compose.yaml -f compose.pnp-test.yaml -f compose.integration-test.yaml up --build -d
+python scripts/smoke_full_stack.py
+```
+
+Web: `http://localhost:18300/apps`; Gateway: `18000`; Keycloak: `18081`. Smoke cấp tài khoản demo và tạo dữ liệu thử. Overlay này tắt AI. Dùng nhất quán `localhost` cho OIDC. Xem [tích hợp ứng dụng](../architecture/application-integration.md) để cài gói.

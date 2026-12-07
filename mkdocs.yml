@@ -86,6 +86,7 @@ nav:
       - Kiến trúc 3 tầng & AI: architecture/overview.md
       - Xác thực OIDC & Phân quyền RBAC: architecture/auth-rbac.md
       - Lõi DX-OS Core: core/dxos-core.md
+      - Tích hợp ứng dụng và gói nghiệp vụ: architecture/application-integration.md
   - Các Phân hệ OpenCity:
       - Backend Domain API: modules/backend-api.md
       - Dịch vụ AI (E5 & PhoWhisper): modules/ai-service.md

@@ -188,3 +188,7 @@ Captured on a Pixel 6a emulator. Setup: [Android app](../modules/mobile-app.md).
   ![Swagger](../../assets/screens/api-swagger.jpg)
   <figcaption>Swagger for the OpenCity Domain API.</figcaption>
 </figure>
+
+## Shared business workspace
+
+[`/apps`](../architecture/application-integration.md) lists authorized packages and renders forms/cases/tasks. Tenant administrators validate/install JSON+BPMN files and disable new submissions. Roles must be assigned in Keycloak. Specialized OpenCity pages remain separate; Android has not gained a generic package UI.

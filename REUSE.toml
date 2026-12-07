@@ -6,7 +6,7 @@
 version = 1
 
 [[annotations]]
-path = ["CHANGELOG.md", "NOTICE", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.svg", "**/*.ico", "**/*.json", "**/*.webp"]
+path = ["docs/architecture/application-integration.md", "docs/modules/ai-service.md", "docs/modules/mobile-app.md", "docs/operations/community.md", "CHANGELOG.md", "NOTICE", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.svg", "**/*.ico", "**/*.json", "**/*.webp"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 HouHackathon-CHP"
 SPDX-License-Identifier = "Apache-2.0"

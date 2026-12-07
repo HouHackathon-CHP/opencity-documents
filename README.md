@@ -153,3 +153,12 @@ Phát hành theo giấy phép **Apache License 2.0** — xem [LICENSE](LICENSE),
 - **Trang web chính thức:** [https://opencity.id.vn/](https://opencity.id.vn/)
 - **Tài liệu trực tuyến:** [https://houhackathon-chp.github.io/opencity-documents/](https://houhackathon-chp.github.io/opencity-documents/)
 - **Email hỗ trợ & liên hệ:** `hotro@opencity.id.vn`
+
+## Tài liệu runtime và tích hợp ứng dụng
+
+- [Kiến trúc và ranh giới ba tầng](docs/architecture/overview.md).
+- [Thêm gói khai báo hoặc ứng dụng có code riêng](docs/architecture/application-integration.md).
+- [Flowable, ClamAV và API core](docs/core/dxos-core.md).
+- [Stack thử riêng](docs/getting-started/local-setup.md) và [kiểm thử/backup/restore](docs/operations/testing-cicd.md).
+
+Các trang Việt–Anh mô tả chức năng trong mã nguồn, không cam kết môi trường production đã triển khai cùng phiên bản. Manifest không thay thế mọi nghiệp vụ chuyên ngành; core vẫn là PaaS headless.

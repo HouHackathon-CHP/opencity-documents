@@ -5,7 +5,7 @@
 
 # Ứng dụng Android (`opencity-mobile`)
 
-`opencity-mobile` là ứng dụng di động bản địa (Layer 3) viết bằng **Kotlin** và **Jetpack Compose**, giúp người dân tương tác trực tiếp với nền tảng OpenCity mọi lúc mọi nơi.
+`opencity-mobile` là ứng dụng di động bản địa (giao diện chuyên ngành) viết bằng **Kotlin** và **Jetpack Compose**, giúp người dân tương tác trực tiếp với nền tảng OpenCity mọi lúc mọi nơi.
 
 ---
 

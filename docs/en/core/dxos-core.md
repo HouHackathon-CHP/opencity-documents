@@ -1,110 +1,32 @@
-<!--
-  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-  SPDX-License-Identifier: Apache-2.0
--->
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+SPDX-License-Identifier: Apache-2.0 -->
 
-# DX-OS Core (`dxos-core`)
+# DX-OS Core
 
-<div class="oc-tldr" markdown="1">
-<div class="oc-tldr-title">30-Second Overview</div>
-Think of `dxos-core` as the **shared foundation engine** orchestrated by Docker Compose. It handles 4 essential capabilities every digital platform needs:
-1. **Keycloak (`identity`)**: Account management & SSO login.
-2. **API Gateway (`gateway`)**: Single security checkpoint.
-3. **Data Service + SeaweedFS (`data`)**: JSON record & media object storage.
-4. **Workflow Engine (`workflow`)**: State machine transitions (New → In Progress → Resolved).
-</div>
+The core is headless; `/apps` UI lives in the frontend repository. See [Architecture](../architecture/overview.md) and [Application integration](../architecture/application-integration.md).
 
----
+| Component | Implementation | Responsibility |
+| --- | --- | --- |
+| Identity | Keycloak 26.4.0 | OIDC/PKCE, accounts, tenant and roles |
+| Gateway | FastAPI + PyJWT | JWT, CORS, routing, trusted headers; not APISIX |
+| Data | FastAPI + PostgreSQL | Tenant-scoped JSON records and history |
+| Object store | SeaweedFS 4.48 | Internal S3 attachment storage |
+| Scanner | ClamAV 1.4.7 | INSTREAM scan before storage; 422 for malware, 503 for scanner failure |
+| Workflow API/package runtime | FastAPI + PostgreSQL | Compatibility API, package revisions, cases, permissions, history |
+| BPMN engine | Flowable 7.2.0 | Process/task execution, parallel/decision gateways, delegation and timers |
 
-## 1. Five Core Components in `dxos-core`
+## API boundaries
 
-| Service | Technology | Port | Storage | Responsibility |
-| --- | --- | --- | --- | --- |
-| **Identity (SSO)** | Keycloak `26.4.0` | Public `:8081` | PostgreSQL (`dxos_identity`) | Manages users, `dxos` realm, OIDC + PKCE, and role groups |
-| **API Gateway** | FastAPI + PyJWT | Public `:8000` | Stateless | Single entry point, `RS256` JWT verification, CORS, Public GET, `X-DXOS-*` injection |
-| **Data Service** | FastAPI + SQLAlchemy + boto3 | Internal `:8000` | PostgreSQL (`dxos_data`) + S3 | Tenant-isolated JSON records, audit logs, and file attachments |
-| **Object Storage** | SeaweedFS `4.48` | Internal `:8333` | Volume `seaweedfs_data` | Stores field photos and attachments in the `dxos-objects` bucket |
-| **Workflow Engine** | FastAPI + SQLAlchemy | Internal `:8000` | PostgreSQL (`dxos_workflow`) | Executes JSON-defined state machines (`definitions/report-handling.json`) |
+Authenticated browser clients use `/api/apps` for packages/cases and `/api/opencity` for civic operations. Generic `/api/data` and `/api/workflow` require `dxos-cli` at the Gateway. Internal backends use the internal secret and forwarded identity, with their own domain checks. Package validation, installation and disabling require a tenant administrator. Model visibility, case access and task execution have separate permission checks.
 
----
+## Report compatibility
 
-## 2. Attaching Domain Backends (`EXTRA_UPSTREAMS`)
+New reports use Flowable when `WORKFLOW_REPORT_ENGINE=flowable`, as configured in Compose; legacy JSON instances remain supported. Core states are `submitted → triaged → assigned → resolved`. OpenCity acceptance/transfer statuses live in backend routing metadata. Assignment passes `due_at`; reassignment reschedules the timer. Escalation preserves `assigned` and exposes `sla_escalated`; responses include `workflow_engine`.
 
-To route `/api/opencity/...` requests to `opencity-backend`, the Gateway uses `EXTRA_UPSTREAMS`:
+Core metadata and Flowable commit separately. Business keys, creation idempotency and reconciliation support recovery; they do not provide a distributed transaction.
 
-```yaml
-gateway:
-  environment:
-    EXTRA_UPSTREAMS: '{"opencity":"http://opencity-backend:8000"}'
-```
+## Uploads and operations
 
-- Service names must match `^[a-z][a-z0-9_-]{0,31}$` and cannot collide with `data` or `workflow`.
-- When a client calls `GET /api/opencity/wards`, the Gateway authenticates the request and forwards it to `GET http://opencity-backend:8000/wards`.
+The backend validates photos and calls `/objects/scan` before creating a report with a photo. Data scans again before writing to SeaweedFS. Later storage/workflow failures may still retain a record with warnings; preflight does not make the entire operation atomic. Scanning is signature-based and cannot detect all malware.
 
----
-
-## 3. Public Route Configuration (`PUBLIC_GET_ROUTES`)
-
-The Gateway validates this configuration strictly on startup:
-- Applies only to services registered in `EXTRA_UPSTREAMS` (never allows public access to `data` or `workflow`).
-- Supports `{id}` path parameters (e.g., `bulletins/{id}`, `wards/{id}`).
-
-```json
-{
-  "opencity": {
-    "tenant": "demo",
-    "paths": [
-      "bulletins",
-      "bulletins/{id}",
-      "hotlines",
-      "air-quality/summary",
-      "air-quality/stations",
-      "air-quality/stations/{id}",
-      "bus/routes",
-      "bus/stops",
-      "bus/find",
-      "bus/walk-route",
-      "tourism",
-      "facilities",
-      "parking",
-      "wards",
-      "wards/{id}"
-    ]
-  }
-}
-```
-
----
-
-## 4. Workflow Engine Lifecycle (`report-handling`)
-
-The diagram below shows the valid state transitions enforced by the `workflow` service:
-
-```mermaid
-stateDiagram-v2
-    [*] --> submitted: Citizen submits report
-    submitted --> assigned: Dispatcher assigns unit_id & due_at
-    assigned --> in_progress: Unit operator clicks Accept
-    in_progress --> transfer_requested: Request transfer to another unit
-    transfer_requested --> assigned: Dispatcher approves transfer
-    transfer_requested --> in_progress: Dispatcher rejects transfer
-    in_progress --> resolved: Resolution completed
-    resolved --> [*]
-```
-
-Every transition writes an immutable audit record to PostgreSQL (`dxos_workflow`) capturing actor, timestamp, and notes.
-
-## 5. Read the core like you are asking for directions
-
-| You are stuck | Look at |
-| --- | --- |
-| Sign-in works on the web but the app has the wrong address | Keycloak, realm `dxos`, port `8081`. The web must be `localhost:3000`. A debug app must reverse `8081` |
-| The API returns 401 | The JWT is missing or expired. Looking at public data needs no token. Sending does |
-| The API returns 403 even after sign-in | The role is wrong, or the call skipped the gateway and has no `X-Internal-Secret` |
-| A report photo does not show | SeaweedFS, bucket `dxos-objects`. The file lives in the object store. The record only keeps the path |
-| An officer cannot see a case | The workflow and `unit_id`. A unit that was not assigned cannot read it |
-| You want another service on the same port 8000 | Add a key in `EXTRA_UPSTREAMS`, then call only `/api/<key>/...` |
-
-The core does not know what a power pole or a bus is. It knows people, files, and status. The city-specific part lives in the backend.
-
-[Read the system, simply](../guide/plain-language.md) puts this core in its place among the five repositories.
+Database history is not a hash-chain ledger. Core scripts cover backup/restore drills, outage smoke tests and source packaging. See [Operations](../operations/testing-cicd.md) and the [source README](https://github.com/HouHackathon-CHP/dxos-core#readme) for commands and SBOM scope.

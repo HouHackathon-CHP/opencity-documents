@@ -25,11 +25,11 @@ Think of a city office with five rooms. Each room is a repository. No room does 
 
 The three layers in the architecture page are just short names:
 
-- **Layer 3** is what people touch: web and Android.
+- **Layer 2** provides shared H-P-D-I capabilities such as `/apps`.
 - **Layer 1** is reusable for another city: sign-in, gateway, storage, workflow.
-- **Layer 2** is OpenCity-specific: reports, the Hanoi map, Vietnamese AI.
+- **Layer 3** contains specialized OpenCity applications: reports, maps and transport.
 
-A portal for another province would keep layer 1 and rewrite the domain parts of layers 2 and 3.
+Another locality can reuse the core and shared UI, configuring or extending its domain applications as needed.
 
 ## 2. One report, end to end
 
@@ -79,7 +79,7 @@ It runs with Docker Compose. Five jobs, kept apart from OpenCity's own rules:
 | `gateway` | The only API door | On your machine: `8000` |
 | `data` | JSON filing cabinet per locality, with an edit log | Docker network only |
 | `object-store` | SeaweedFS photo store, bucket `dxos-objects` | Docker network only, S3 port `8333` |
-| `workflow` | Status book. A report follows `report-handling.json` | Docker network only |
+| `workflow` | Flowable BPMN plus legacy JSON instances | Docker network only |
 
 Report status, in everyday words:
 
@@ -162,7 +162,7 @@ After sign-in, Keycloak returns to `AuthCallback`. The menu reads `/me/capabilit
 
 ## 8. Where the Android app differs
 
-Same layer 3, same API door, same PKCE sign-in. Tokens sit in the Android Keystore.
+Same domain application, same API door, same PKCE sign-in. Tokens sit in the Android Keystore.
 
 What the phone does more clearly:
 

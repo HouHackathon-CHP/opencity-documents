@@ -23,8 +23,8 @@ Inside Keycloak's `dxos` realm, the platform separates 3 client types (`azp`):
 
 | Client ID (`azp`) | Used By | Security Mechanism | API Access Scope |
 | --- | --- | --- | --- |
-| `dxos-web` | Web users (`opencity-frontend`) | Authorization Code + PKCE (`S256`) | Only `/api/opencity/*` |
-| `dxos-mobile` | Android users (`opencity-mobile`) | `AppAuth` + PKCE (`opencity://auth`), tokens stored in `Android Keystore` | Only `/api/opencity/*` |
+| `dxos-web` | Web users (`opencity-frontend`) | Authorization Code + PKCE (`S256`) | `/api/opencity/*`, `/api/apps/*` subject to authorization |
+| `dxos-mobile` | Android users (`opencity-mobile`) | `AppAuth` + PKCE (`opencity://auth`), tokens stored in `Android Keystore` | `/api/opencity/*`, `/api/apps/*` subject to authorization |
 | `dxos-cli` | Test scripts (`smoke.py`, `smoke_app.py`) | Service / Direct Token | Allowed to call `/api/data/*` and `/api/workflow/*` |
 
 !!! tip "Citizen Self-Registration (`prompt=create`)"
@@ -103,3 +103,7 @@ During field report handling, visibility is strictly enforced by role and unit:
 | **Administrator (`admin`)** | Entire platform | Full governance on `/admin` and all modules |
 
 > When a Dispatcher transfers a report from *Infrastructure* to *Environment*, the *Infrastructure* team **immediately loses read access** to that report.
+
+## Package API boundary
+
+Authenticated browser clients may call `/api/apps`. Package installation/validation/disabling requires tenant admin; cases and tasks enforce their own roles/ownership. Generic `/api/data` and `/api/workflow` remain restricted to `dxos-cli` at Gateway. An admin is scoped to its tenant, not every tenant. Manifest installation does not provision Keycloak roles.

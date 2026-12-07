@@ -7,6 +7,10 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 
 ## Chưa phát hành
 
+### Tài liệu kiến trúc runtime
+
+- Đồng bộ mô hình core headless, gói khai báo tùy chọn và ứng dụng chuyên ngành có code riêng; mô tả BPMN, quét tệp, giao diện gói, kiểm thử và giới hạn hiện tại.
+
 ### Bảo trì
 - **brand**: thiết kế logo - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [fc05c50](https://github.com/HouHackathon-CHP/opencity-documents/commit/fc05c5086718bee0f6aa0e61e023ec98028faac4)
 - **license**: add license - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [33f221c](https://github.com/HouHackathon-CHP/opencity-documents/commit/33f221cb6c8e8bc8206074d05b3fab6a4b859bb8)
