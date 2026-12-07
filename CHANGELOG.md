@@ -7,15 +7,12 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 
 ## Chưa phát hành
 
-### Tài liệu kiến trúc runtime
-
-- Đồng bộ mô hình core headless, gói khai báo tùy chọn và ứng dụng chuyên ngành có code riêng; mô tả BPMN, quét tệp, giao diện gói, kiểm thử và giới hạn hiện tại.
-
 ### Bảo trì
 - **brand**: thiết kế logo - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [fc05c50](https://github.com/HouHackathon-CHP/opencity-documents/commit/fc05c5086718bee0f6aa0e61e023ec98028faac4)
 - **license**: add license - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [33f221c](https://github.com/HouHackathon-CHP/opencity-documents/commit/33f221cb6c8e8bc8206074d05b3fab6a4b859bb8)
 
 ### Các thay đổi khác
+- Merge pull request #11 from HouHackathon-CHP/dev - Trần Trọng Chiến ([@blueMonkey23](https://github.com/blueMonkey23)) in [003a566](https://github.com/HouHackathon-CHP/opencity-documents/commit/003a56662908b38034729490c05d48c3f8fa09e3)
 - Merge pull request #3 from HouHackathon-CHP/dev - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [4508947](https://github.com/HouHackathon-CHP/opencity-documents/commit/4508947f069617ed91f6040316f9644a8417a52b)
 - Merge pull request #5 from HouHackathon-CHP/docs/responsive-layout - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [bf846fd](https://github.com/HouHackathon-CHP/opencity-documents/commit/bf846fd3cdd6e247c4072005c51be49846126746)
 - sidebar fix - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [e192c6d](https://github.com/HouHackathon-CHP/opencity-documents/commit/e192c6d7e66210ee1d1f2fb630ce17193855feac)
@@ -25,6 +22,8 @@ và dự án này tuân thủ [Semantic Versioning](https://semver.org/spec/v2.0
 - Merge branch 'main' of https://github.com/HouHackathon-CHP/opencity-documents - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [c2f6092](https://github.com/HouHackathon-CHP/opencity-documents/commit/c2f6092b59f5b30e3a20adb25eb64a299eb0186a)
 
 ### Tài liệu
+- align architecture and runtime integration guides - Trần Trọng Chiến ([@blueMonkey23](https://github.com/blueMonkey23)) in [8bb1005](https://github.com/HouHackathon-CHP/opencity-documents/commit/8bb1005c053ed5112fa41b5e2a6a0c00b1b2d1ce)
+- **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [886a40b](https://github.com/HouHackathon-CHP/opencity-documents/commit/886a40b86637ebd36521d3d6531a6e70a17fb30e)
 - one-command setup, remove insight; chore(compliance): REUSE/SPDX - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [efd899d](https://github.com/HouHackathon-CHP/opencity-documents/commit/efd899d29c430336848c920b84ad11f7de9cb92e)
 - **changelog**: update CHANGELOG.md [skip ci] - github-actions[bot] in [9a14ce8](https://github.com/HouHackathon-CHP/opencity-documents/commit/9a14ce812948ba451b1ce50d5e4492a534c6dfa6)
 - **layout**: responsive & bổ sung thêm thông tin cho docs - Nguyễn Hà Phương ([@ourstorycomic](https://github.com/ourstorycomic)) in [5a689d0](https://github.com/HouHackathon-CHP/opencity-documents/commit/5a689d08cb408b381b60aaaf46a023a2c6cbad02)
