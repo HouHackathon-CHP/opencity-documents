@@ -23,8 +23,8 @@ Trong realm `dxos` của Keycloak, hệ thống tách riêng 3 loại ứng dụ
 
 | Client ID (`azp`) | Dùng cho ai? | Cơ chế bảo mật | Quyền gọi API |
 | --- | --- | --- | --- |
-| `dxos-web` | Người dùng Web (`opencity-frontend`) | Authorization Code + PKCE (`S256`) | Chỉ được gọi `/api/opencity/*` |
-| `dxos-mobile` | Người dùng Android (`opencity-mobile`) | `AppAuth` + PKCE (`opencity://auth`), lưu token trong `Android Keystore` | Chỉ được gọi `/api/opencity/*` |
+| `dxos-web` | Người dùng Web (`opencity-frontend`) | Authorization Code + PKCE (`S256`) | `/api/opencity/*`, `/api/apps/*` theo quyền |
+| `dxos-mobile` | Người dùng Android (`opencity-mobile`) | `AppAuth` + PKCE (`opencity://auth`), lưu token trong `Android Keystore` | `/api/opencity/*`, `/api/apps/*` theo quyền |
 | `dxos-cli` | Script test (`smoke.py`, `smoke_app.py`) | Service / Direct Token | Được phép gọi cả `/api/data/*` và `/api/workflow/*` |
 
 !!! tip "Tự đăng ký tài khoản công dân (`prompt=create`)"
@@ -100,6 +100,10 @@ Trong quy trình xử lý phản ánh hiện trường, quyền nhìn thấy h�
 | **Công dân (`citizen`)** | Hồ sơ do chính mình gửi | Tạo phản ánh mới, xem tiến độ xử lý |
 | **Điều phối viên (`reports_dispatcher`)** | **Tất cả** hồ sơ trong địa phương (`tenant`) | Xem gợi ý AI, giao việc cho đơn vị (`unit_id`) và đặt hạn (`due_at`) |
 | **Cán bộ đơn vị (`reports_operator`)** | **Chỉ** hồ sơ đang được giao đúng `unit_id` của mình | Tiếp nhận, cập nhật tiến độ, xin chuyển đơn vị hoặc hoàn tất |
-| **Quản trị viên (`admin`)** | Toàn bộ hệ thống | Toàn quyền quản trị trên `/admin` và mọi phân hệ |
+| **Quản trị viên (`admin`)** | Trong tenant hiện tại | Quyền quản trị trên `/admin` và mọi phân hệ |
 
 > Khi Điều phối viên chuyển một hồ sơ từ đội *Hạ tầng* sang đội *Môi trường*, đội *Hạ tầng* sẽ **tự động mất quyền xem** hồ sơ đó ngay lập tức.
+
+## Ranh giới API gói
+
+Client trình duyệt đã xác thực được gọi `/api/apps`. Cài/kiểm tra/disable gói yêu cầu admin tenant; hồ sơ và task kiểm tra quyền riêng. `/api/data` và `/api/workflow` vẫn yêu cầu `dxos-cli` tại Gateway. Admin thao tác trong tenant của mình, không phải mọi tenant. Cài manifest không tự tạo/gán role Keycloak.

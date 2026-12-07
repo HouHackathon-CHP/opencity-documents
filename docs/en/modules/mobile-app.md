@@ -5,7 +5,7 @@
 
 # Android App (`opencity-mobile`)
 
-`opencity-mobile` is the native Android application (Layer 3) built with **Kotlin** and **Jetpack Compose**, enabling citizens to interact with OpenCity anytime, anywhere.
+`opencity-mobile` is the native Android application (domain UI) built with **Kotlin** and **Jetpack Compose**, enabling citizens to interact with OpenCity anytime, anywhere.
 
 ---
 

@@ -5,7 +5,7 @@
 
 # OpenCity Web Portal (`opencity-frontend`)
 
-`opencity-frontend` is the Layer 3 Web UI for both **Citizens** and **Operations Officers**, live in production at **[https://opencity.id.vn/](https://opencity.id.vn/)**.
+`opencity-frontend` provides shared and specialized UI for both **Citizens** and **Operations Officers**, live in production at **[https://opencity.id.vn/](https://opencity.id.vn/)**.
 
 ---
 
@@ -114,3 +114,7 @@ A step-by-step walkthrough is in the [illustrated user guide](../guide/user-guid
 - While you move, `watchUser()` follows your position. If you stray more than **45 m** from the route on 2 consecutive fixes (accuracy better than 80 m, at least 8 s since the last reroute), the route is recomputed from your current position.
 - The heading arrow uses GPS heading while moving or the device compass when still. Desktops without a compass show a faint arrow for the camera direction.
 - The `useLiveUser` hook (`src/lib/useLiveUser.ts`) shows the position dot and zooms to the user on the first fix on map pages.
+
+## Shared business workspace
+
+[`/apps`](../architecture/application-integration.md) lists authorized packages and renders forms/cases/tasks. Tenant administrators validate/install JSON+BPMN files and disable new submissions. Roles must be assigned in Keycloak. Specialized OpenCity pages remain separate; Android has not gained a generic package UI.

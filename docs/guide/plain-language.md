@@ -25,11 +25,11 @@ Hãy tưởng tượng một ủy ban nhân dân có năm phòng. Mỗi phòng l
 
 Ba tầng trong sơ đồ kiến trúc chỉ là cách gọi gọn:
 
-- **Lớp 3** là thứ người ta chạm: web và Android.
+- **Tầng 2** là năng lực dùng chung H-P-D-I, như giao diện `/apps`.
 - **Lớp 1** là khung dùng lại được cho thành phố khác: đăng nhập, cổng, kho, quy trình.
-- **Lớp 2** là việc riêng của OpenCity: phản ánh, bản đồ Hà Nội, AI tiếng Việt.
+- **Tầng 3** là ứng dụng chuyên ngành: phản ánh, bản đồ và giao thông OpenCity.
 
-Nếu ngày mai làm cổng cho một tỉnh khác, lớp 1 giữ nguyên. Lớp 2 và lớp 3 viết lại phần nghiệp vụ.
+Địa phương khác có thể tái sử dụng lõi và giao diện chung; chỉ cấu hình hoặc phát triển thêm phần chuyên ngành cần thiết.
 
 ## 2. Một phản ánh đi qua hệ thống
 
@@ -79,7 +79,7 @@ Chạy bằng Docker Compose. Năm việc, đừng trộn với nghiệp vụ Op
 | `gateway` | Cửa duy nhất của API | Máy bạn mở được: `8000` |
 | `data` | Tủ hồ sơ JSON theo từng địa phương, kèm nhật ký sửa | Chỉ mạng Docker |
 | `object-store` | Kho ảnh SeaweedFS, bucket `dxos-objects` | Chỉ mạng Docker, cổng S3 `8333` |
-| `workflow` | Sổ trạng thái. Hồ sơ phản ánh đi theo file `report-handling.json` | Chỉ mạng Docker |
+| `workflow` | API workflow: Flowable BPMN và instance JSON cũ | Chỉ mạng Docker |
 
 Trạng thái phản ánh, nói cho dễ nhớ:
 
@@ -162,7 +162,7 @@ Chi tiết mô hình và giấy phép: [Dịch vụ AI](../modules/ai-service.md
 
 ## 8. App Android khác web ở chỗ nào
 
-Cùng lớp 3, cùng cổng API, cùng kiểu đăng nhập PKCE. Token nằm trong Android Keystore.
+Cùng ứng dụng chuyên ngành, cùng cổng API, cùng kiểu đăng nhập PKCE. Token nằm trong Android Keystore.
 
 Phần app làm rõ hơn trên điện thoại:
 

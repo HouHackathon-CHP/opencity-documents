@@ -121,7 +121,7 @@ python scripts\seed_dashboard_demo.py
 
 ### 3.1. Verify the stack is ready
 
-Run `docker compose ... ps`. A correct result lists **8 services**, all `Up` (`postgres` also shows `(healthy)`):
+Run `docker compose ... ps`. The legacy example below lists eight basic services; current Compose also starts `flowable` and `clamav`, plus Web in the full stack. Use `docker compose ... config --services` to list the complete set and check readiness; eight is not the required service count.
 
 ```text
 NAME                           SERVICE            STATUS                 PORTS
@@ -279,3 +279,14 @@ Corresponding passwords are defined in `dxos-core/.env`:
 ??? question "Port 3000, 8000 or 8081 is already in use"
     - Windows: `netstat -ano | findstr :3000`, then `taskkill /PID <pid> /F`.
     - Linux/macOS: `lsof -i :3000`, then `kill <pid>`.
+
+## Isolated BPMN and apps stack
+
+From `dxos-core`, with sibling backend/frontend checkouts containing the runtime integration:
+
+```powershell
+docker compose --env-file .env.example -p dxos-pnp-test -f compose.yaml -f compose.pnp-test.yaml -f compose.integration-test.yaml up --build -d
+python scripts/smoke_full_stack.py
+```
+
+Web: `http://localhost:18300/apps`; Gateway: `18000`; Keycloak: `18081`. The smoke script provisions demo users and test data. This overlay disables AI. Use `localhost` consistently for OIDC. See [Integration](../architecture/application-integration.md) for package installation.

@@ -1,87 +1,56 @@
-<!--
-  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-  SPDX-License-Identifier: Apache-2.0
--->
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+SPDX-License-Identifier: Apache-2.0 -->
 
-# Kiến trúc 3 tầng & AI
+# Kiến trúc DX-OS và hai cách mở rộng ứng dụng
 
-<div class="oc-tldr" markdown="1">
-<div class="oc-tldr-title">Hiểu nhanh trong 30 giây</div>
-Hãy hình dung toàn bộ hệ thống giống như **một nhà hàng chuyên nghiệp**:
-- **Lớp 3 (Web & Mobile)** là *thực đơn và bàn ăn* nơi khách hàng (công dân) thao tác.
-- **Lớp 1 — Cửa ngõ (`Keycloak` & `Gateway`)** là *bảo vệ & lễ tân*: kiểm tra vé vào cửa xem bạn là ai, thuộc thành phố nào, rồi mới cho đi tiếp.
-- **Lớp 2 (`opencity-backend` & `opencity-ai`)** là *đầu bếp*: xử lý nghiệp vụ đô thị, đọc hiểu tiếng Việt và tính toán lộ trình.
-- **Lớp 1 — Lõi lưu trữ (`Data`, `Workflow`)** là *kho nguyên liệu và sổ ghi chép*: cất giữ ảnh, dữ liệu và lịch sử xử lý an toàn.
-</div>
+DX-OS là nền tảng dịch vụ lõi headless. Ứng dụng chuyên ngành giữ logic và giao diện riêng; gói khai báo là một cách dùng core cho nghiệp vụ biểu mẫu–hồ sơ–quy trình. Không bắt buộc chuyển toàn bộ OpenCity thành manifest.
 
----
+## Ranh giới theo đề thi
 
-## 1. Sơ đồ Tổng thể & Ranh giới Mạng
+| Tầng | Trách nhiệm | Ánh xạ hiện tại |
+| --- | --- | --- |
+| 1 — Dịch vụ lõi | Identity, Gateway, dữ liệu/tệp, workflow, bộ thực thi gói; chỉ có API | `dxos-core`: Keycloak, FastAPI, PostgreSQL, SeaweedFS, ClamAV, Flowable |
+| 2 — Năng lực H-P-D-I | Giao diện và năng lực dùng chung cho con người, quy trình, dữ liệu, AI | `/apps` là giao diện hồ sơ/quy trình dùng chung; AI hiện chủ yếu phục vụ OpenCity |
+| 3 — Nghiệp vụ chuyên ngành | Quy tắc và trải nghiệm của từng lĩnh vực | OpenCity backend, các màn hình đô thị trên Web/Android |
+
+Tầng là trách nhiệm kiến trúc, không phải thứ tự frontend → backend → database. Một repo frontend có thể chứa cả giao diện dùng chung ở Tầng 2 và màn hình chuyên ngành ở Tầng 3. Hệ thống chưa triển khai đầy đủ mọi năng lực H-P-D-I trong khung tham chiếu.
+
+## Luồng kết nối hiện tại
 
 ```mermaid
 flowchart TB
-    subgraph Clients["Lớp 3 — Ứng dụng Đầu cuối (Người dùng truy cập trực tiếp)"]
-        WEB["opencity-frontend\nWeb Portal (React 19 + MapLibre GL)"]
-        MOB["opencity-mobile\nAndroid App (Kotlin + Compose)"]
-    end
-
-    subgraph Edge["Lớp 1 — Cửa ngõ Bảo mật (Mở cổng công khai)"]
-        KC["Keycloak 26.4 (:8081)\nCấp thẻ đăng nhập (OIDC + PKCE)"]
-        GW["API Gateway (:8000)\nKiểm tra thẻ JWT & Phân luồng"]
-    end
-
-    subgraph Domain["Lớp 2 — Nghiệp vụ Đô thị & AI (Chỉ chạy mạng nội bộ)"]
-        API["opencity-backend\nFastAPI + SQLite + WAQI / OSM"]
-        AI["opencity-ai\nE5 + PhoWhisper ASR + VieNeu TTS"]
-    end
-
-    subgraph Core["Lớp 1 — Dịch vụ Lõi Nội bộ (Chỉ chạy mạng nội bộ)"]
-        DATA["Data Service\nPostgreSQL 16 + SeaweedFS S3"]
-        WF["Workflow Service\nMáy trạng thái JSON"]
-    end
-
-    WEB & MOB -->|1. Đăng nhập lấy token| KC
-    WEB & MOB -->|2. Gửi request kèm token| GW
-    GW -->|3. Kiểm tra chữ ký| KC
-    GW -->|4. Chuyển vào nghiệp vụ| API
-    API -->|5. Nhờ AI phân tích| AI
-    API -->|6. Lưu dữ liệu & trạng thái| DATA & WF
+    ADMIN[Quản trị viên] -->|Cài gói khai báo| UI[Web /apps]
+    USERS[Người dùng] --> UI
+    USERS --> CITY[Web và Android OpenCity]
+    UI -->|JWT /api/apps| GW[Gateway FastAPI]
+    CITY -->|JWT /api/opencity| GW
+    GW --> KC[Keycloak]
+    GW --> APP[Bộ thực thi gói trong workflow service]
+    GW --> BE[Backend OpenCity hoặc ứng dụng riêng]
+    BE --> AI[AI chuyên biệt]
+    BE --> DATA[Data API]
+    BE --> WF[Workflow API /instances]
+    APP --> PG[(PostgreSQL)]
+    APP --> FLOW[Flowable BPMN]
+    WF --> FLOW
+    WF --> PG
+    FLOW --> PG
+    DATA --> PG
+    DATA --> AV[ClamAV trước khi ghi tệp]
+    AV --> S3[SeaweedFS]
 ```
 
----
+## Hai cách thêm nghiệp vụ
 
-## 2. Nhiệm vụ và Giới hạn của Từng Tầng
+- **Gói khai báo:** model, form, role và BPMN được cài theo tenant. Dùng `/apps` để tạo hồ sơ và xử lý task; không build lại core. Phù hợp xin nghỉ hoặc sửa thiết bị.
+- **Ứng dụng có code riêng:** backend/frontend riêng dùng dịch vụ core. Gateway cấu hình upstream bằng `EXTRA_UPSTREAMS`; đây là cấu hình triển khai, cần áp dụng lại service Gateway. Phù hợp bản đồ, mô phỏng giao thông, thuật toán hoặc tích hợp bên ngoài.
 
-Để hệ thống dễ bảo trì và không bị rối mã nguồn, mỗi tầng có một "luật chơi" nghiêm ngặt:
+Hai cách có thể phối hợp, nhưng chưa có SDK, registry tự đăng ký service hay connector gọi backend tùy ý từ BPMN. [Hướng dẫn tích hợp](application-integration.md) mô tả phần đã có và giới hạn.
 
-| Tầng | Repository | Làm những việc gì? | Điều gì bị **CẤM** ở tầng này? |
-| --- | --- | --- | --- |
-| **Lớp 1 · Lõi nền tảng** | `dxos-core` | Đăng nhập SSO, kiểm tra JWT, lưu bản ghi JSON, lưu file ảnh S3, quản lý trạng thái quy trình | **Không được chứa** từ ngữ hay quy tắc riêng của OpenCity (như "ổ gà", "xe buýt", "AQI") |
-| **Lớp 2 · Nghiệp vụ** | `opencity-backend` | Xử lý phản ánh SLA, đồng bộ WAQI, bản đồ 126 xã/phường, xe buýt, TTHC, đặt lịch | **Không được mở cổng** trực tiếp ra ngoài; mọi request phải đi qua Gateway |
-| **Lớp 2 · Trí tuệ nhân tạo** | `opencity-ai` | Phân loại đơn vị, đánh giá khẩn cấp, phát hiện trùng lặp GPS, chuyển giọng nói thành chữ | Không trực tiếp giữ dữ liệu người dùng lâu dài |
-| **Lớp 3 · Giao diện** | `opencity-frontend`, `opencity-mobile` | Hiển thị bản đồ 2D/3D, biểu mẫu, bảng điều khiển cho người dân & cán bộ | Không giữ mật khẩu bí mật (`client_secret`), không gọi thẳng vào DB hay service nội bộ |
+## An toàn và tương thích
 
----
+Gateway xác thực JWT rồi tự gắn `X-DXOS-*` và `X-Internal-Secret`. Service nội bộ không được công khai ra Internet. `/api/apps` cho phép client Web đã xác thực, còn `/api/data` và `/api/workflow` chỉ cho client `dxos-cli` tại Gateway. Backend gọi core qua mạng nội bộ và giữ kiểm tra quyền chuyên ngành.
 
-## 3. Ba Nguyên tắc Bảo vệ Hệ thống
+ClamAV quét trước khi lưu tệp; scanner lỗi thì từ chối upload. Đây là quét theo cơ sở chữ ký, không bảo đảm phát hiện mọi mã độc. Phản ánh mới dùng Flowable qua API cũ; hồ sơ JSON cũ tiếp tục hoạt động. Nhật ký hiện là dữ liệu trong database, chưa phải sổ cái chống sửa bằng hash-chain.
 
-### 3.1. Chỉ có 1 Cửa ngõ Duy nhất (Single API Entry)
-Trên mạng Internet, người dùng và trình duyệt **chỉ nhìn thấy** Cổng Web, Keycloak (`:8081`) và API Gateway (`:8000`). Toàn bộ cơ sở dữ liệu (`PostgreSQL`, `SQLite`), kho ảnh (`SeaweedFS`), `opencity-backend` và `opencity-ai` đều nằm ẩn trong mạng nội bộ Docker.
-
-### 3.2. Chống giả mạo danh tính (`X-DXOS-*` & `X-Internal-Secret`)
-Nếu một kẻ xấu cố tình tự gửi header giả dạng như `X-DXOS-Roles: admin` từ trình duyệt:
-1. **API Gateway** sẽ **xóa sạch** mọi header `X-DXOS-*` do bên ngoài gửi lên.
-2. Gateway tự giải mã chữ ký JWT `RS256` từ Keycloak, lấy đúng vai trò thật của người dùng rồi mới gắn lại các header `X-DXOS-*` kèm mật khẩu nội bộ `X-Internal-Secret`.
-3. `opencity-backend` và các service lõi chỉ chấp nhận request khi `X-Internal-Secret` khớp chính xác; nếu không sẽ trả về lỗi `403`.
-
-### 3.3. Chặn gọi tắt vào Lõi
-Trình duyệt Web (`dxos-web`) và điện thoại (`dxos-mobile`) chỉ được phép gọi vào `/api/opencity/...`. Nếu cố tình gọi thẳng vào `/api/data/...` hay `/api/workflow/...`, Gateway sẽ chặn lại ngay với mã `403`.
-
----
-
-## 4. Mở rộng cho Nhiều Tỉnh/Thành phố (Multi-Tenancy)
-
-Nhờ tách Lớp 1 (`dxos-core`) khỏi Lớp 2 (`opencity-backend`), khi muốn triển khai cho một địa phương mới (ví dụ Đà Nẵng hay TP.HCM):
-- Không cần cài lại hệ thống lõi mới; chỉ cần tạo thêm một mã địa phương (`tenant_id`) trong Keycloak.
-- Mọi dữ liệu phản ánh, thông báo, lịch hẹn đều tự động tách biệt theo `X-DXOS-Tenant`, địa phương này không thể nhìn thấy dữ liệu của địa phương khác.
-- Nếu cần thêm một ứng dụng mới ngoài OpenCity (ví dụ Quản lý Nông nghiệp), chỉ cần đăng ký thêm vào biến `EXTRA_UPSTREAMS` của Gateway.
+Việc định tuyến thêm upstream không tự tạo role, schema, UI hay tích hợp nghiệp vụ. Tenant cách ly trong code hiện có; mỗi endpoint mới vẫn cần kiểm tra quyền và test cách ly.

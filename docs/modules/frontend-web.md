@@ -5,7 +5,7 @@
 
 # Cổng Web OpenCity (`opencity-frontend`)
 
-`opencity-frontend` là giao diện Web (Layer 3) dành cho cả **Công dân** và **Cán bộ Điều hành**, truy cập bản chính thức tại **[https://opencity.id.vn/](https://opencity.id.vn/)**.
+`opencity-frontend` là giao diện Web (giao diện chuyên ngành) dành cho cả **Công dân** và **Cán bộ Điều hành**, truy cập bản chính thức tại **[https://opencity.id.vn/](https://opencity.id.vn/)**.
 
 ---
 
@@ -114,3 +114,7 @@ Thành phần `src/components/DirectionsPanel.tsx` dùng chung cho Y tế, Giáo
 - Trong lúc đi, `watchUser()` theo dõi vị trí liên tục. Nếu vị trí cách lộ trình quá **45 m** trong 2 lần định vị liên tiếp (sai số dưới 80 m, cách lần trước tối thiểu 8 giây), lộ trình được tính lại từ vị trí hiện tại.
 - Mũi tên hướng nhìn lấy từ GPS khi di chuyển, hoặc la bàn của thiết bị khi đứng yên. Máy tính không có la bàn thì hiện mũi tên mờ chỉ hướng camera.
 - Hook `useLiveUser` (`src/lib/useLiveUser.ts`) hiện chấm vị trí và zoom vào người dùng ở lần định vị đầu tiên trên các trang bản đồ.
+
+## Không gian nghiệp vụ dùng chung
+
+[`/apps`](../architecture/application-integration.md) hiển thị gói được cấp quyền, form, hồ sơ và task. Admin tenant kiểm tra/cài JSON+BPMN và ngừng nhận hồ sơ mới. Cần cấp role trong Keycloak. Trang OpenCity chuyên biệt vẫn giữ riêng; Android chưa có giao diện gói chung.

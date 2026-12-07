@@ -70,3 +70,19 @@ So `git-cliff` categorizes changes accurately into `CHANGELOG.md`, commits follo
 | `perf:` | Performance | `perf(bus): optimize OSM route search index` |
 | `test:` | Testing | `test(gateway): add JWT azp validation tests` |
 | `ci:` / `chore:` | CI/CD / Maintenance | `ci: add automated CHANGELOG workflow` |
+
+## Runtime validation and recovery
+
+```powershell
+# From dxos-core, with the isolated stack running:
+python scripts/smoke_bpmn.py
+python scripts/smoke_full_stack.py
+python scripts/smoke_resilience.py
+# From opencity-frontend, after the integrated smoke has seeded accounts:
+npm test
+npm run test:e2e
+```
+
+Install Playwright Chromium or set `E2E_CHROME_PATH`. These scripts create test data; resilience tests restart isolated Flowable/ClamAV. Do not point them at production. Core CI runs unit, core integration, package BPMN and Compose config jobs. Full-stack/browser and disaster recovery drills are separate local checks, not all CI gates.
+
+`scripts/backup.py` quiesces writers and captures three core databases, object storage and application SQLite when present. `verify` checks checksums; restore requires a fresh project ending `-restore-drill`. `scripts/verify_restore.py` compares the isolated source/restore stacks. It is a drill CLI, not scheduled production backup. `scripts/package_release.py` creates source archives, checksums and a direct-core-dependency/image inventory; it does not publish releases or provide a complete transitive SBOM. See the [core README](https://github.com/HouHackathon-CHP/dxos-core#readme) for exact commands and scope.

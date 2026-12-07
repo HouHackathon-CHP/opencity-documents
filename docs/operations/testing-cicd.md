@@ -70,3 +70,19 @@ Mỗi repository đều tích hợp workflow trong `.github/workflows/`:
 | `perf:` | Hiệu năng | `perf(bus): tối ưu chỉ mục tìm tuyến OSM` |
 | `test:` | Kiểm thử | `test(gateway): bổ sung test kiểm tra JWT azp` |
 | `ci:` / `chore:` | CI/CD / Bảo trì | `ci: thêm workflow tự động cập nhật CHANGELOG` |
+
+## Kiểm tra runtime và phục hồi
+
+```powershell
+# From dxos-core, with the isolated stack running:
+python scripts/smoke_bpmn.py
+python scripts/smoke_full_stack.py
+python scripts/smoke_resilience.py
+# From opencity-frontend, after the integrated smoke has seeded accounts:
+npm test
+npm run test:e2e
+```
+
+Cài Chromium của Playwright hoặc đặt `E2E_CHROME_PATH`. Các script tạo dữ liệu thử; resilience test khởi động lại Flowable/ClamAV trong project riêng. Không chạy vào production. CI core có unit, tích hợp core, BPMN gói và kiểm tra Compose; full-stack/browser và restore drill là các kiểm tra riêng, chưa phải tất cả đều là gate CI.
+
+`scripts/backup.py` tạm dừng dịch vụ ghi rồi chụp ba database core, object storage và SQLite ứng dụng nếu có. `verify` kiểm checksum; restore yêu cầu project mới có hậu tố `-restore-drill`. `scripts/verify_restore.py` đối chiếu stack nguồn/khôi phục riêng. Đây là CLI diễn tập, chưa tự lập lịch production. `scripts/package_release.py` tạo archive nguồn, checksum và inventory dependency trực tiếp core/image; không tự publish release hoặc tạo SBOM đầy đủ phụ thuộc gián tiếp. Lệnh và phạm vi cụ thể ở [README core](https://github.com/HouHackathon-CHP/dxos-core#readme).

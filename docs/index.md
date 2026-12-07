@@ -76,7 +76,7 @@ Thay vì đọc ngay các khái niệm trừu tượng, hãy hình dung **một 
 <div class="oc-steps" markdown="0">
   <div class="oc-step">
     <div class="oc-step-num">1</div>
-    <h4>Gửi phản ánh (Lớp 3)</h4>
+    <h4>Gửi phản ánh (ứng dụng đô thị)</h4>
     <p>Người dân chụp ảnh, chọn vị trí GPS trên Web hoặc Android (có thể đọc bằng giọng nói) và bấm Gửi.</p>
   </div>
   <div class="oc-step">
@@ -86,12 +86,12 @@ Thay vì đọc ngay các khái niệm trừu tượng, hãy hình dung **một 
   </div>
   <div class="oc-step">
     <div class="oc-step-num">3</div>
-    <h4>AI đọc hiểu &amp; gợi ý (Lớp 2)</h4>
+    <h4>AI đọc hiểu &amp; gợi ý</h4>
     <p><strong>OpenCity AI</strong> đọc câu mô tả, nhận ra đây là việc khẩn cấp của khối <em>Hạ tầng &amp; Chiếu sáng</em> và kiểm tra xem gần đó đã có ai báo chưa.</p>
   </div>
   <div class="oc-step">
     <div class="oc-step-num">4</div>
-    <h4>Lưu trữ &amp; Điều phối (Lớp 1 &amp; 2)</h4>
+    <h4>Lưu trữ &amp; Điều phối</h4>
     <p>Ảnh lưu vào kho S3, hồ sơ lưu vào PostgreSQL, hệ thống gửi thông báo cho Điều phối viên để giao cho đúng đơn vị xử lý.</p>
   </div>
 </div>
@@ -106,8 +106,8 @@ Nếu viết tất cả vào một ứng dụng duy nhất, mỗi khi muốn là
 Bằng cách tách thành **3 tầng**:
 
 - **Lớp 1 (`dxos-core`)** là "bộ khung nhà" dùng chung: lo đăng nhập, bảo mật, lưu dữ liệu, lưu ảnh và quy trình trạng thái.
-- **Lớp 2 (`opencity-backend` & `opencity-ai`)** là "phòng nghiệp vụ & AI": lo xử lý phản ánh, đo AQI, bản đồ 126 xã/phường, tìm xe buýt và phân tích tiếng Việt.
-- **Lớp 3 (`opencity-frontend` & `opencity-mobile`)** là "mặt tiền" cho người dân và cán bộ sử dụng trên trình duyệt và điện thoại.
+- **Nghiệp vụ và AI (`opencity-backend` & `opencity-ai`)** là "phòng nghiệp vụ & AI": lo xử lý phản ánh, đo AQI, bản đồ 126 xã/phường, tìm xe buýt và phân tích tiếng Việt.
+- **Giao diện (`opencity-frontend` & `opencity-mobile`)** là "mặt tiền" cho người dân và cán bộ sử dụng trên trình duyệt và điện thoại.
 
   </div>
   <div class="oc-spotlight-media">
@@ -121,7 +121,7 @@ Bằng cách tách thành **3 tầng**:
 
 ```mermaid
 flowchart LR
-    subgraph L3["Lớp 3 · Giao diện Người dùng"]
+    subgraph L3["Giao diện dùng chung và chuyên ngành"]
         WEB["opencity-frontend\nWeb 2D/3D (React 19)"]
         MOB["opencity-mobile\nAndroid App (Kotlin)"]
     end
@@ -131,14 +131,14 @@ flowchart LR
         GW["API Gateway\nKiểm tra JWT & Định tuyến"]
     end
 
-    subgraph L2["Lớp 2 · Nghiệp vụ & AI"]
+    subgraph L2["Nghiệp vụ đô thị và AI"]
         API["opencity-backend\nXử lý Nghiệp vụ Đô thị"]
         AI["opencity-ai\nE5 + PhoWhisper + VieNeu TTS"]
     end
 
     subgraph L1C["Lớp 1 · Lưu trữ & Quy trình (dxos-core)"]
         DATA["Data Service\nPostgreSQL + SeaweedFS S3"]
-        WF["Workflow Engine\nQuản lý Trạng thái"]
+        WF["Workflow API\nFlowable BPMN và JSON legacy"]
     end
 
     WEB & MOB -->|1. Đăng nhập| KC
@@ -159,11 +159,11 @@ flowchart LR
 
     ---
 
-    Cung cấp 4 dịch vụ nền tảng chạy bằng Docker: Đăng nhập SSO (`Keycloak`), Cổng bảo mật (`Gateway`), Kho dữ liệu & ảnh (`PostgreSQL` + `SeaweedFS`) và Máy trạng thái (`Workflow`).
+    Cung cấp 4 dịch vụ nền tảng chạy bằng Docker: Đăng nhập SSO (`Keycloak`), Cổng bảo mật (`Gateway`), Kho dữ liệu & ảnh (`PostgreSQL` + `SeaweedFS`) và Workflow BPMN Flowable và JSON legacy.
 
     [:octicons-arrow-right-24: Xem chi tiết DX-OS Core](core/dxos-core.md) · [GitHub](https://github.com/HouHackathon-CHP/dxos-core)
 
--   :material-api:{ .lg .middle } **02 · `opencity-backend` — API Nghiệp vụ (Lớp 2)**
+-   :material-api:{ .lg .middle } **02 · `opencity-backend` — API Nghiệp vụ (nghiệp vụ/AI)**
 
     ---
 
@@ -171,7 +171,7 @@ flowchart LR
 
     [:octicons-arrow-right-24: Xem chi tiết Backend API](modules/backend-api.md) · [GitHub](https://github.com/HouHackathon-CHP/opencity-backend)
 
--   :material-head-cog:{ .lg .middle } **03 · `opencity-ai` — Trí tuệ Nhân tạo (Lớp 2)**
+-   :material-head-cog:{ .lg .middle } **03 · `opencity-ai` — Trí tuệ Nhân tạo (nghiệp vụ/AI)**
 
     ---
 
@@ -179,7 +179,7 @@ flowchart LR
 
     [:octicons-arrow-right-24: Xem chi tiết Dịch vụ AI](modules/ai-service.md) · [GitHub](https://github.com/HouHackathon-CHP/opencity-ai)
 
--   :material-web:{ .lg .middle } **04 · `opencity-frontend` — Cổng Web (Lớp 3)**
+-   :material-web:{ .lg .middle } **04 · `opencity-frontend` — Cổng Web (giao diện)**
 
     ---
 
@@ -187,7 +187,7 @@ flowchart LR
 
     [:octicons-arrow-right-24: Xem chi tiết Web Portal](modules/frontend-web.md) · [GitHub](https://github.com/HouHackathon-CHP/opencity-frontend)
 
--   :material-cellphone:{ .lg .middle } **05 · `opencity-mobile` — Ứng dụng Android (Lớp 3)**
+-   :material-cellphone:{ .lg .middle } **05 · `opencity-mobile` — Ứng dụng Android (giao diện)**
 
     ---
 
@@ -225,3 +225,9 @@ flowchart LR
     - **Đường dây nóng**: Danh bạ hỗ trợ nhanh (trên Android chạm là mở trình quay số).
     - **Tin tức, Khảo sát & Đặt lịch**: Nhận thông báo khu vực, tham gia khảo sát 1 lượt/tài khoản, đặt lịch hẹn tiếp công dân theo khung giờ còn trống.
     - **Phản ánh TTHC & Kiến nghị Doanh nghiệp**: Trao đổi hai chiều có lưu toàn bộ lịch sử trả lời và yêu cầu bổ sung hồ sơ.
+
+## Kiến trúc hiện tại
+
+[Thêm ứng dụng và gói nghiệp vụ](architecture/application-integration.md)
+
+Core hỗ trợ cả gói khai báo và ứng dụng có code riêng. `/apps`, Flowable và ClamAV đã có trong mã nguồn; khả năng truy cập trên môi trường công khai phụ thuộc phiên bản được triển khai.

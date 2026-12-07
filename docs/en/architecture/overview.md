@@ -1,87 +1,42 @@
-<!--
-  SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-  SPDX-License-Identifier: Apache-2.0
--->
+<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+SPDX-License-Identifier: Apache-2.0 -->
 
-# 3-Layer & AI Architecture
+# DX-OS architecture and application extension
 
-<div class="oc-tldr" markdown="1">
-<div class="oc-tldr-title">30-Second Overview</div>
-Think of the entire platform like a **well-run restaurant**:
-- **Layer 3 (Web & Mobile)** is the *menu and dining table* where guests (citizens) interact.
-- **Layer 1 — Edge (`Keycloak` & `Gateway`)** is *security & reception*: verifies your entry pass, identifies your city, and routes you safely.
-- **Layer 2 (`opencity-backend` & `opencity-ai`)** is the *kitchen*: executes urban domain workflows, understands Vietnamese text/speech, and computes routes.
-- **Layer 1 — Core Storage (`Data`, `Workflow`)** is the *pantry and ledger*: securely stores photos, records, and immutable audit history.
-</div>
+DX-OS provides headless shared services. Domain applications retain their own logic and UI. Declarative packages are an optional path for form, case and approval applications, not a requirement to rewrite OpenCity as manifests.
 
----
+| Layer | Responsibility | Current mapping |
+| --- | --- | --- |
+| 1 — Core services | Identity, gateway, records/files, workflow and package runtime; API only | `dxos-core`: Keycloak, FastAPI, PostgreSQL, SeaweedFS, ClamAV and Flowable |
+| 2 — H-P-D-I capabilities | Reusable user experiences and human/process/data/AI capabilities | `/apps` supplies a shared case/task UI; AI currently mainly serves OpenCity |
+| 3 — Domain applications | Specialized rules and experiences | OpenCity backend and civic Web/Android screens |
 
-## 1. System Diagram & Network Boundaries
+Layers describe responsibilities, not frontend/backend/database placement. A frontend repository may contain both shared Layer 2 UI and specialized Layer 3 screens. The implementation does not cover the entire reference H-P-D-I framework.
+
+## Request paths
 
 ```mermaid
-flowchart TB
-    subgraph Clients["Layer 3 — End-User Applications (Direct User Access)"]
-        WEB["opencity-frontend\nWeb Portal (React 19 + MapLibre GL)"]
-        MOB["opencity-mobile\nAndroid App (Kotlin + Compose)"]
-    end
-
-    subgraph Edge["Layer 1 — Security Edge (Publicly Exposed Ports)"]
-        KC["Keycloak 26.4 (:8081)\nIdentity & Token Issuer (OIDC + PKCE)"]
-        GW["API Gateway (:8000)\nJWT Verification & Routing"]
-    end
-
-    subgraph Domain["Layer 2 — Civic Domain & AI (Internal Network Only)"]
-        API["opencity-backend\nFastAPI + SQLite + WAQI / OSM"]
-        AI["opencity-ai\nE5 + PhoWhisper ASR + VieNeu TTS"]
-    end
-
-    subgraph Core["Layer 1 — Core Internal Services (Internal Network Only)"]
-        DATA["Data Service\nPostgreSQL 16 + SeaweedFS S3"]
-        WF["Workflow Service\nJSON State Machine"]
-    end
-
-    WEB & MOB -->|1. Sign in for token| KC
-    WEB & MOB -->|2. Send request with token| GW
-    GW -->|3. Verify signature| KC
-    GW -->|4. Forward to domain API| API
-    API -->|5. Request AI analysis| AI
-    API -->|6. Persist data & state| DATA & WF
+flowchart LR
+    UI[Web /apps] -->|JWT /api/apps| GW[FastAPI Gateway]
+    CITY[OpenCity Web and Android] -->|JWT /api/opencity| GW
+    GW --> KC[Keycloak]
+    GW --> APP[Package runtime]
+    GW --> BE[Domain backend]
+    BE --> DATA[Data API]
+    BE --> WF[Workflow API]
+    APP --> FLOW[Flowable]
+    WF --> FLOW
+    APP --> PG[(PostgreSQL)]
+    FLOW --> PG
+    DATA --> PG
+    DATA --> AV[ClamAV scan before storage]
+    AV --> S3[SeaweedFS]
 ```
 
----
+Declarative applications install models, forms, roles and BPMN per tenant, without rebuilding the core. Coded applications have their own backend/UI and integrate through core APIs. `EXTRA_UPSTREAMS` is deployment configuration; applying a new mapping requires updating the Gateway service. It does not provision roles, UI or business integration.
 
-## 2. Responsibilities & Boundaries per Layer
+Gateway validates JWT and constructs trusted identity headers. Browser clients may use authenticated `/api/apps`; generic `/api/data` and `/api/workflow` routes require `dxos-cli` at the Gateway. Internal backends authenticate with the shared internal secret and enforce domain permissions.
 
-To keep the codebase clean and maintainable, each layer enforces strict rules:
+New report instances use Flowable behind the existing API; legacy JSON instances remain supported. Uploads fail closed if ClamAV is unavailable. Signature scanning cannot guarantee detection of all malware. Database history is not a cryptographically tamper-proof ledger.
 
-| Layer | Repository | Responsibilities | Strictly **FORBIDDEN** |
-| --- | --- | --- | --- |
-| **Layer 1 · Core Platform** | `dxos-core` | SSO login, JWT verification, JSON record persistence, S3 media storage, workflow state transitions | **Must not contain** OpenCity-specific terms or domain rules (e.g., "pothole", "bus", "AQI") |
-| **Layer 2 · Civic Domain** | `opencity-backend` | SLA report orchestration, WAQI sync, 126-ward GeoJSON, OSM buses, civic services, appointments | **Must not expose** ports directly to the public; all requests must pass through the Gateway |
-| **Layer 2 · AI Engine** | `opencity-ai` | Unit triage, urgency scoring, GPS duplicate detection, Vietnamese speech-to-text | Must not hold long-term user state directly |
-| **Layer 3 · Clients** | `opencity-frontend`, `opencity-mobile` | 2D/3D maps, forms, citizen & officer dashboards | Must never hold `client_secret` or call internal DBs/services directly |
-
----
-
-## 3. Three Core Security Principles
-
-### 3.1. Single API Entry Point
-From the public Internet, users and browsers **only see** the Web Portal, Keycloak (`:8081`), and API Gateway (`:8000`). All databases (`PostgreSQL`, `SQLite`), object storage (`SeaweedFS`), `opencity-backend`, and `opencity-ai` remain isolated inside the internal Docker network.
-
-### 3.2. Anti-Spoofing (`X-DXOS-*` & `X-Internal-Secret`)
-If an attacker tries to forge headers such as `X-DXOS-Roles: admin` from a browser:
-1. **API Gateway** **strips** all incoming `X-DXOS-*` headers from external clients.
-2. The Gateway cryptographically verifies the `RS256` JWT from Keycloak, extracts the authentic roles, and injects trusted `X-DXOS-*` headers alongside `X-Internal-Secret`.
-3. `opencity-backend` and core services only accept requests whose `X-Internal-Secret` matches exactly; otherwise they reject with `403`.
-
-### 3.3. Blocking Direct Core Access
-Web browsers (`dxos-web`) and mobile apps (`dxos-mobile`) may only call `/api/opencity/...`. Any direct attempt to call `/api/data/...` or `/api/workflow/...` is immediately blocked by the Gateway with `403`.
-
----
-
-## 4. Multi-City Scaling (Multi-Tenancy)
-
-Because Layer 1 (`dxos-core`) is decoupled from Layer 2 (`opencity-backend`), deploying to a new municipality (e.g., Da Nang or Ho Chi Minh City) requires:
-- No new core installation — simply provision a new `tenant_id` in Keycloak.
-- All reports, notifications, and appointments are automatically isolated by `X-DXOS-Tenant`; one city cannot see another city's data.
-- Adding a new vertical application alongside OpenCity (e.g., Smart Agriculture) only requires registering it in the Gateway's `EXTRA_UPSTREAMS`.
+See [Application integration](application-integration.md) for examples and current limitations. A general service registry, SDK and arbitrary BPMN service connectors are future work.

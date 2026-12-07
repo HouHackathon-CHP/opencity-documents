@@ -268,3 +268,7 @@ Vào **Khám phá → Y tế**. Danh sách xếp theo khoảng cách từ vị t
 </figure>
 
 Mỗi tài khoản kiểm thử và quyền của nó nằm ở [Danh sách tài khoản](../getting-started/local-setup.md#7-danh-sach-17-tai-khoan-kiem-thu-theo-vai-tro).
+
+## Không gian nghiệp vụ dùng chung
+
+[`/apps`](../architecture/application-integration.md) hiển thị gói được cấp quyền, form, hồ sơ và task. Admin tenant kiểm tra/cài JSON+BPMN và ngừng nhận hồ sơ mới. Cần cấp role trong Keycloak. Trang OpenCity chuyên biệt vẫn giữ riêng; Android chưa có giao diện gói chung.

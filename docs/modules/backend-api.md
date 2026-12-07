@@ -117,3 +117,7 @@ Mỗi dòng trên là một việc. Mỗi việc nằm trong một file `app/api
 Backend không mở cổng cho trình duyệt. Nó chỉ nghe lời Gateway đã kiểm tra thẻ. Vì vậy khi thử API bằng tay, hãy gọi `http://localhost:8000/api/opencity/...`, đừng gọi thẳng cổng nội bộ của container.
 
 Cách năm kho mã chia việc: [Đọc hệ thống dễ hiểu](../guide/plain-language.md).
+
+## Tương thích runtime core
+
+Phản ánh mới dùng Flowable qua API hiện có, truyền hạn phân công và trả `workflow_engine`/`sla_escalated`. Instance JSON cũ tiếp tục hoạt động. Ảnh được preflight trước tạo record và quét lại trước storage. Lỗi storage/workflow sau đó vẫn có thể giữ hồ sơ với cảnh báo. Backend chuyên ngành độc lập với bộ thực thi gói `/api/apps`. Xem [Core](../core/dxos-core.md).
