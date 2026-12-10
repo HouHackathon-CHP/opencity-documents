@@ -1,0 +1,143 @@
+{
+  "manifest": {
+    "format": "dxos.bizapp.v1",
+    "id": "procurement",
+    "version": "1.0.0",
+    "name": "ProcureFlow · Đề nghị mua sắm nội bộ",
+    "models": {
+      "request": {
+        "name": "Đề nghị mua sắm",
+        "workflow": "purchase",
+        "create_roles": [
+          "purchase_requester"
+        ],
+        "read_roles": [
+          "purchase_finance",
+          "purchase_approver",
+          "purchase_buyer"
+        ],
+        "edit_roles": [
+          "purchase_buyer"
+        ]
+      }
+    }
+  },
+  "forms": {
+    "request": {
+      "fields": {
+        "item": {
+          "type": "string",
+          "label": "Hàng hóa hoặc dịch vụ cần mua",
+          "max_length": 300
+        },
+        "department": {
+          "type": "string",
+          "label": "Bộ phận đề nghị",
+          "max_length": 200
+        },
+        "quantity": {
+          "type": "string",
+          "label": "Số lượng",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "5",
+            "10",
+            "20",
+            "50",
+            "100"
+          ]
+        },
+        "budget_band": {
+          "type": "string",
+          "label": "Khoảng ngân sách dự kiến",
+          "choices": [
+            "Dưới 5 triệu đồng",
+            "5–20 triệu đồng",
+            "20–100 triệu đồng",
+            "Trên 100 triệu đồng"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "label": "Lý do và yêu cầu sử dụng",
+          "max_length": 4000
+        },
+        "supplier": {
+          "type": "string",
+          "label": "Nhà cung cấp sau khi được duyệt",
+          "required": false,
+          "max_length": 300
+        },
+        "delivery_notes": {
+          "type": "string",
+          "label": "Kết quả mua hàng và giao nhận",
+          "required": false,
+          "max_length": 4000
+        }
+      }
+    }
+  },
+  "workflows": {
+    "purchase": {
+      "engine": "flowable",
+      "tasks": {
+        "finance": {
+          "state": "budget_review",
+          "roles": [
+            "purchase_finance"
+          ],
+          "actions": {
+            "budget_approve": "budget_approved",
+            "budget_reject": "rejected"
+          },
+          "different_from_starter": true
+        },
+        "approval": {
+          "state": "approval",
+          "roles": [
+            "purchase_approver"
+          ],
+          "actions": {
+            "approve": "approved",
+            "reject": "rejected"
+          },
+          "different_from_starter": true
+        },
+        "buy": {
+          "state": "purchasing",
+          "roles": [
+            "purchase_buyer"
+          ],
+          "actions": {
+            "purchase": "purchased"
+          },
+          "different_from_starter": true
+        },
+        "acceptance": {
+          "state": "acceptance",
+          "roles": [
+            "purchase_approver"
+          ],
+          "actions": {
+            "accept": "completed"
+          },
+          "different_from_starter": true
+        },
+        "overdue": {
+          "state": "overdue",
+          "roles": [
+            "purchase_approver"
+          ],
+          "actions": {
+            "close_overdue": "completed",
+            "cancel": "cancelled"
+          },
+          "different_from_starter": true
+        }
+      },
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP\n     SPDX-License-Identifier: Apache-2.0 -->\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:dxos:procurement\">\n  <process id=\"purchase\" name=\"Mua sắm nội bộ\" isExecutable=\"true\">\n    <startEvent id=\"start\"/>\n    <userTask id=\"finance\" name=\"Kiểm tra ngân sách\"/>\n    <exclusiveGateway id=\"budget-decision\" default=\"budget-no\"/>\n    <userTask id=\"approval\" name=\"Phê duyệt mua sắm\"/>\n    <exclusiveGateway id=\"approval-decision\" default=\"approval-no\"/>\n    <userTask id=\"buy\" name=\"Thực hiện mua hàng\"/>\n    <boundaryEvent id=\"sla\" attachedToRef=\"buy\" cancelActivity=\"true\"><timerEventDefinition><timeDuration>PT48H</timeDuration></timerEventDefinition></boundaryEvent>\n    <userTask id=\"acceptance\" name=\"Nghiệm thu và đóng đề nghị\"/>\n    <userTask id=\"overdue\" name=\"Xử lý mua hàng quá hạn\"/>\n    <endEvent id=\"done\"/>\n    <endEvent id=\"rejected\"/>\n    <sequenceFlow id=\"start-flow\" sourceRef=\"start\" targetRef=\"finance\"/>\n    <sequenceFlow id=\"finance-flow\" sourceRef=\"finance\" targetRef=\"budget-decision\"/>\n    <sequenceFlow id=\"budget-yes\" sourceRef=\"budget-decision\" targetRef=\"approval\"><conditionExpression>${decision == 'budget_approve'}</conditionExpression></sequenceFlow>\n    <sequenceFlow id=\"budget-no\" sourceRef=\"budget-decision\" targetRef=\"rejected\"/>\n    <sequenceFlow id=\"approval-flow\" sourceRef=\"approval\" targetRef=\"approval-decision\"/>\n    <sequenceFlow id=\"approval-yes\" sourceRef=\"approval-decision\" targetRef=\"buy\"><conditionExpression>${decision == 'approve'}</conditionExpression></sequenceFlow>\n    <sequenceFlow id=\"approval-no\" sourceRef=\"approval-decision\" targetRef=\"rejected\"/>\n    <sequenceFlow id=\"purchased-flow\" sourceRef=\"buy\" targetRef=\"acceptance\"/>\n    <sequenceFlow id=\"accepted-flow\" sourceRef=\"acceptance\" targetRef=\"done\"/>\n    <sequenceFlow id=\"overdue-flow\" sourceRef=\"sla\" targetRef=\"overdue\"/>\n    <sequenceFlow id=\"closed-overdue\" sourceRef=\"overdue\" targetRef=\"done\"/>\n  </process>\n</definitions>\n"
+    }
+  }
+}

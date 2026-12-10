@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "TaskPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "State",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Roles",
+          "type": "array"
+        },
+        "actions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Actions",
+          "type": "object"
+        },
+        "different_from_starter": {
+          "default": false,
+          "title": "Different From Starter",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "roles",
+        "actions"
+      ],
+      "title": "TaskPolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "engine": {
+      "pattern": "^flowable$",
+      "title": "Engine",
+      "type": "string"
+    },
+    "xml": {
+      "maxLength": 200000,
+      "minLength": 1,
+      "title": "Xml",
+      "type": "string"
+    },
+    "tasks": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TaskPolicy"
+      },
+      "maxProperties": 100,
+      "minProperties": 1,
+      "title": "Tasks",
+      "type": "object"
+    }
+  },
+  "required": [
+    "engine",
+    "xml",
+    "tasks"
+  ],
+  "title": "BpmnSpec",
+  "type": "object"
+}
