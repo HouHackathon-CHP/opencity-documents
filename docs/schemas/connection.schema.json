@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "pattern": "^dxos\\.connection\\.v1$",
+      "title": "Format",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "title": "Version",
+      "type": "string"
+    },
+    "backend_port": {
+      "default": 8000,
+      "maximum": 65535,
+      "minimum": 1,
+      "title": "Backend Port",
+      "type": "integer"
+    },
+    "entrypoint": {
+      "default": "/",
+      "pattern": "^/[A-Za-z0-9/_-]*$",
+      "title": "Entrypoint",
+      "type": "string"
+    },
+    "scopes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Scopes",
+      "type": "array"
+    },
+    "record_kinds": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Record Kinds",
+      "type": "array"
+    },
+    "workflow_keys": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Workflow Keys",
+      "type": "array"
+    },
+    "package_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Package Ids",
+      "type": "array"
+    },
+    "delegation_roles": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Delegation Roles",
+      "type": "array"
+    },
+    "public_get": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Public Get",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "version",
+    "scopes"
+  ],
+  "title": "ConnectionManifest",
+  "type": "object"
+}

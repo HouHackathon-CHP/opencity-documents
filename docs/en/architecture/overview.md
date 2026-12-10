@@ -33,10 +33,10 @@ flowchart LR
     AV --> S3[SeaweedFS]
 ```
 
-Declarative applications install models, forms, roles and BPMN per tenant, without rebuilding the core. Coded applications have their own backend/UI and integrate through core APIs. `EXTRA_UPSTREAMS` is deployment configuration; applying a new mapping requires updating the Gateway service. It does not provision roles, UI or business integration.
+Declarative applications install models, forms, roles and BPMN per tenant, without rebuilding the core. Coded applications have their own backend/UI and integrate through core APIs. Register a `dxos.connection.v1` manifest in the dynamic Registry for tenant-scoped routing; `EXTRA_UPSTREAMS` remains a legacy configuration path. It does not provision roles, UI or business integration.
 
-Gateway validates JWT and constructs trusted identity headers. Browser clients may use authenticated `/api/apps`; generic `/api/data` and `/api/workflow` routes require `dxos-cli` at the Gateway. Internal backends authenticate with the shared internal secret and enforce domain permissions.
+Gateway validates JWT and constructs trusted identity headers. Browser clients may use authenticated `/api/apps`; human JWTs on raw `/api/data` and `/api/workflow` routes require `dxos-cli`. Connected backends use scoped application credentials through Gateway and enforce domain permissions.
 
-New report instances use Flowable behind the existing API; legacy JSON instances remain supported. Uploads fail closed if ClamAV is unavailable. Signature scanning cannot guarantee detection of all malware. Database history is not a cryptographically tamper-proof ledger.
+New report instances use Flowable behind the existing API; legacy JSON instances remain supported. Uploads fail closed if ClamAV is unavailable. Signature scanning cannot guarantee detection of all malware. Core maintains hash-chained audit with Ed25519 checkpoints and supports Parquet export/DuckDB analysis. Externally retained checkpoints improve detection of full-chain rewrites; this is not absolute immutability against a database administrator.
 
-See [Application integration](application-integration.md) for examples and current limitations. A general service registry, SDK and arbitrary BPMN service connectors are future work.
+See [Application integration](application-integration.md) for examples and current limitations. Dynamic Registry is implemented; an SDK and arbitrary BPMN service connectors remain unimplemented. See the [developer handbook](../developers/index.md) for field-level contracts and tested examples.

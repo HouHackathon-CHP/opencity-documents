@@ -43,14 +43,16 @@ flowchart TB
 ## Hai cách thêm nghiệp vụ
 
 - **Gói khai báo:** model, form, role và BPMN được cài theo tenant. Dùng `/apps` để tạo hồ sơ và xử lý task; không build lại core. Phù hợp xin nghỉ hoặc sửa thiết bị.
-- **Ứng dụng có code riêng:** backend/frontend riêng dùng dịch vụ core. Gateway cấu hình upstream bằng `EXTRA_UPSTREAMS`; đây là cấu hình triển khai, cần áp dụng lại service Gateway. Phù hợp bản đồ, mô phỏng giao thông, thuật toán hoặc tích hợp bên ngoài.
+- **Ứng dụng có code riêng:** backend/frontend riêng dùng dịch vụ core. Đăng ký manifest `dxos.connection.v1` vào Registry động để Gateway phân giải backend theo tenant; `EXTRA_UPSTREAMS` còn là lựa chọn tương thích cũ. Phù hợp bản đồ, mô phỏng giao thông, thuật toán hoặc tích hợp bên ngoài.
 
-Hai cách có thể phối hợp, nhưng chưa có SDK, registry tự đăng ký service hay connector gọi backend tùy ý từ BPMN. [Hướng dẫn tích hợp](application-integration.md) mô tả phần đã có và giới hạn.
+Hai cách có thể phối hợp qua API và scope. Registry động đã có; SDK và connector gọi backend tùy ý từ BPMN chưa được triển khai. [Hướng dẫn tích hợp](application-integration.md) mô tả phần đã có và giới hạn.
 
 ## An toàn và tương thích
 
-Gateway xác thực JWT rồi tự gắn `X-DXOS-*` và `X-Internal-Secret`. Service nội bộ không được công khai ra Internet. `/api/apps` cho phép client Web đã xác thực, còn `/api/data` và `/api/workflow` chỉ cho client `dxos-cli` tại Gateway. Backend gọi core qua mạng nội bộ và giữ kiểm tra quyền chuyên ngành.
+Gateway xác thực JWT rồi tự gắn `X-DXOS-*` và `X-Internal-Secret`. Service nội bộ không được công khai ra Internet. `/api/apps` cho phép client Web đã xác thực, còn JWT người dùng gọi `/api/data` và `/api/workflow` cần client `dxos-cli`. Backend kết nối dùng app credential giới hạn scope/tài nguyên qua Gateway và giữ kiểm tra quyền chuyên ngành.
 
-ClamAV quét trước khi lưu tệp; scanner lỗi thì từ chối upload. Đây là quét theo cơ sở chữ ký, không bảo đảm phát hiện mọi mã độc. Phản ánh mới dùng Flowable qua API cũ; hồ sơ JSON cũ tiếp tục hoạt động. Nhật ký hiện là dữ liệu trong database, chưa phải sổ cái chống sửa bằng hash-chain.
+ClamAV quét trước khi lưu tệp; scanner lỗi thì từ chối upload. Đây là quét theo cơ sở chữ ký, không bảo đảm phát hiện mọi mã độc. Phản ánh mới dùng Flowable qua API cũ; hồ sơ JSON cũ tiếp tục hoạt động. Core ghi audit theo chuỗi băm, có checkpoint ký Ed25519 và hỗ trợ xuất Parquet/truy vấn DuckDB. Cần lưu checkpoint bên ngoài để tăng khả năng phát hiện sửa lại toàn bộ chuỗi; đây không phải bảo đảm bất biến tuyệt đối trước quản trị viên DB.
 
 Việc định tuyến thêm upstream không tự tạo role, schema, UI hay tích hợp nghiệp vụ. Tenant cách ly trong code hiện có; mỗi endpoint mới vẫn cần kiểm tra quyền và test cách ly.
+
+Tra cứu mọi trường và ví dụ cài gói tại [Sổ tay lập trình Core](../developers/index.md).

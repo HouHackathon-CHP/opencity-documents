@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FieldSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Choices"
+        },
+        "max_length": {
+          "default": 2000,
+          "maximum": 20000,
+          "minimum": 1,
+          "title": "Max Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "label"
+      ],
+      "title": "FieldSpec",
+      "type": "object"
+    },
+    "Form": {
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "maxProperties": 100,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/FieldSpec"
+            }
+          },
+          "title": "Fields",
+          "type": "object"
+        }
+      },
+      "required": [
+        "fields"
+      ],
+      "title": "Form",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "dxos.bizapp.v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 64,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "models": {
+          "maxProperties": 50,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/ModelSpec"
+            }
+          },
+          "title": "Models",
+          "type": "object"
+        }
+      },
+      "required": [
+        "format",
+        "id",
+        "version",
+        "name",
+        "models"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "ModelSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "workflow": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Workflow",
+          "type": "string"
+        },
+        "create_roles": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Create Roles",
+          "type": "array"
+        },
+        "read_roles": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Read Roles",
+          "type": "array"
+        },
+        "edit_roles": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Edit Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "workflow",
+        "create_roles"
+      ],
+      "title": "ModelSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "forms": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "$ref": "#/$defs/Form"
+        }
+      },
+      "title": "Forms",
+      "type": "object"
+    },
+    "workflows": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "title": "Workflows",
+      "type": "object"
+    }
+  },
+  "required": [
+    "manifest",
+    "forms",
+    "workflows"
+  ],
+  "title": "Bundle",
+  "type": "object"
+}

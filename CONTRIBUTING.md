@@ -21,6 +21,21 @@ Chúng tôi luôn chào đón mọi hình thức đóng góp, bao gồm báo l�
    - `.\.venv\Scripts\python.exe -m mkdocs build --strict` (Windows) hoặc `python -m mkdocs build --strict` (Linux/macOS)
 6. Push lên fork cá nhân và tạo Pull Request kèm mô tả rõ các trang tài liệu hoặc giao diện bị ảnh hưởng.
 
+## Kiểm chứng đặc tả Core
+
+Hướng dẫn lập trình ghim Core 1.4.0 tại commit `6320b96c3c6173ce0817eaa5da9f717f51df894c`.
+Đặt checkout `dxos-core` bên cạnh repo tài liệu (hoặc truyền `--core-source`), rồi chạy:
+
+```powershell
+python -m pip install -r requirements.txt -r requirements-contract.txt
+python scripts/check_examples.py --core-source ../dxos-core
+python -m mkdocs build --strict
+```
+
+Khi sửa file mẫu, chạy `check_examples.py --write` để ghép lại bundle và sinh schema, sau đó chạy lại chế độ kiểm tra bình thường.
+Không chỉnh schema bằng tay. Khi nâng phiên bản Core, review thay đổi validator, cập nhật pin trong script và workflow `reference.yml`, rà soát cả VI/EN và kiểm thử lại.
+CI kiểm tra dữ liệu mẫu/luồng JSON bằng DB tạm; không thay thế kiểm thử tích hợp Gateway, Keycloak và Flowable.
+
 ## Tiêu chuẩn Nội dung & Giấy phép
 
 - Tài liệu tuân thủ giấy phép **Apache License 2.0** ([LICENSE](LICENSE)).

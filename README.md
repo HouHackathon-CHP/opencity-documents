@@ -46,6 +46,7 @@ Tài liệu được xây dựng bằng **MkDocs** và **Material for MkDocs**, 
 | --- | --- | --- |
 | **Tổng quan** | [docs/index.md](docs/index.md) | Giới thiệu hệ sinh thái OpenCity & DX-OS, tầm nhìn và bản đồ phân hệ. |
 | **Bắt đầu nhanh** | [Khởi chạy Local Stack](docs/getting-started/local-setup.md) | Hướng dẫn dựng toàn bộ Docker stack, smoke test và chạy Web/Mobile cục bộ. |
+| **Lập trình với Core** | [Sổ tay tích hợp](docs/developers/index.md) · [English](docs/en/developers/index.md)<br>[Đặc tả gói](docs/developers/package-reference.md) · [BPMN](docs/developers/bpmn-reference.md) · [Connection](docs/developers/connections.md) | Hướng dẫn từ A–Z, bảng mọi trường/kiểu/giới hạn, JSON Schema và bundle tải về; kiểm chứng theo Core 1.4.0. |
 | **Kiến trúc & Bảo mật** | [Kiến trúc 3 tầng & AI](docs/architecture/overview.md)<br>[Xác thực OIDC & Phân quyền RBAC](docs/architecture/auth-rbac.md)<br>[Lõi DX-OS Core](docs/core/dxos-core.md) | Mô hình 3 tầng Headless, luồng OIDC + PKCE qua Keycloak, Gateway, Data, Workflow & Object Store. |
 | **Các Phân hệ OpenCity** | [Backend Domain API](docs/modules/backend-api.md)<br>[Dịch vụ AI (E5, PhoWhisper & VieNeu)](docs/modules/ai-service.md)<br>[Web Portal (React 19)](docs/modules/frontend-web.md)<br>[Ứng dụng Android (Kotlin)](docs/modules/mobile-app.md) | Đặc tả API, mô hình AI tiếng Việt, kiến trúc giao diện Web & ứng dụng Android bản địa. |
 | **Vận hành & Cộng đồng** | [Kiểm thử & CI/CD](docs/operations/testing-cicd.md)<br>[Đóng góp, Bảo mật & Liên hệ](docs/operations/community.md) | Quy trình kiểm thử tự động, GitHub Actions, chính sách bảo mật và hướng dẫn đóng góp. |
@@ -74,6 +75,9 @@ opencity-documents/
 │   ├── getting-started/   # Hướng dẫn cài đặt & khởi chạy Local Stack
 │   ├── architecture/      # Kiến trúc 3 tầng, AI & xác thực OIDC/RBAC
 │   ├── core/              # Tài liệu kỹ thuật DX-OS Core
+│   ├── developers/        # Tutorial và đặc tả ngôn ngữ gói/kết nối
+│   ├── examples/          # Mã mẫu, bundle và BPMN được kiểm tra theo Core
+│   ├── schemas/           # JSON Schema sinh từ model Core đã ghim
 │   ├── modules/           # Tài liệu Backend, AI Service, Web Portal & Mobile App
 │   ├── operations/        # Kiểm thử, CI/CD & cộng đồng
 │   ├── assets/            # Hình ảnh và sơ đồ minh họa

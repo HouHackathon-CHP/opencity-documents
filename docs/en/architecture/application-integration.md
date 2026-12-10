@@ -1,45 +1,30 @@
 <!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-SPDX-License-Identifier: Apache-2.0 -->
+     SPDX-License-Identifier: Apache-2.0 -->
+# Integrating applications with DX-OS
 
-# Integrating an application with DX-OS
+Core offers two API contracts, independent of any UI. The **[developer handbook](../developers/index.md)** documents files, every property and working examples.
 
-## Two supported approaches
+| Requirement | Integration | Reference |
+| --- | --- | --- |
+| Forms, cases, roles and approvals | `dxos.bizapp.v1` executed by Core | [Tutorial](../developers/quickstart.md), [package reference](../developers/package-reference.md) |
+| Branches, parallel work and timers | Declarative package with Flowable BPMN | [BPMN reference](../developers/bpmn-reference.md) |
+| Maps, simulation, calculations, specialized persistence | Own backend registered with `dxos.connection.v1` | [Connection reference](../developers/connections.md) |
+| Both | Connected backend with scoped access to package cases | [Runtime API](../developers/runtime-api.md) |
 
-- Use declarative packages and `/apps` for forms, cases, roles and approval tasks.
-- Build a separate backend/UI for maps, simulation, payments, custom algorithms or specialized persistence. Reuse the core APIs as needed.
+## Package lifecycle
 
-Both approaches can coexist. The application is not required to express every feature in a manifest.
+1. Write `manifest.json`, `forms.json`, `workflows.json` and BPMN resources if needed.
+2. The loader assembles a bundle with embedded XML; validate at `POST /api/apps/packages/validate`.
+3. A tenant administrator installs at `POST /api/apps/packages`.
+4. Clients retrieve forms, create cases and execute actions. Core checks schema, tenant and workflow policy.
+5. Cases pin their revision. Disable blocks new cases while preserving existing records/history.
 
-## Existing equipment-repair example
+Headless Core does not require OpenCity's installer screen. A CLI, ProcureFlow's own UI or an administration client calls the same APIs. Installation does not generate a complete website or provision Keycloak users/roles. The [ProcureFlow walkthrough](../developers/procureflow.md) explains four declaration files and a separate UI.
 
-`dxos-core/packages/equipment-repair-bpmn/` contains `manifest.json` (identity, version, models, roles), `forms.json` (equipment and problem), `workflows.json` (task policy and XML reference), and `repair.bpmn`.
+## Connected backend lifecycle
 
-The process assigns work, splits technical and safety reviews, joins them and starts repair. Its 30-second demonstration timer escalates repair to a supervisor. The leave-request package demonstrates approval/rejection and no-self-approval.
+Dynamic Registry **is implemented** in Core 1.4.0. Enable `CONNECTION_REGISTRY_ENABLED`, deploy a backend with DNS `{id}-backend`, register its manifest and issue scoped credentials. Gateway resolves `/api/{id}/...` for the tenant without adding business routes to Core source.
 
-From `dxos-core`, with the isolated stack running and a tenant administrator access token in `DXOS_TOKEN`:
+The backend authenticates inbound Gateway requests with its upstream secret and uses a separate credential for Data/Workflow/AI calls. `EXTRA_UPSTREAMS` remains a legacy option. Registration does not deploy containers, configure OIDC origins or implement domain logic.
 
-```powershell
-python scripts/packages.py --url http://localhost:18000/api/apps validate packages/equipment-repair-bpmn
-python scripts/packages.py --url http://localhost:18000/api/apps install packages/equipment-repair-bpmn
-python scripts/packages.py --url http://localhost:18000/api/apps list
-```
-
-The CLI embeds XML in the API bundle. Administrators can also select the JSON and BPMN files in the `/apps` installer, validate and install. Provision/assign roles separately in Keycloak; installation does not grant account permissions.
-
-Create cases through `POST /api/apps/packages/{id}/models/{model}/cases` with `{"payload": {...}}`. The runtime validates fields, roles and tenant and starts the process. Use `Idempotency-Key` for creation retries. Cases pin the installed package version. Changed package content requires a new version. Disabling stops new cases and preserves existing work; full uninstall/data deletion is not implemented.
-
-Forms support string, integer, number, boolean and string choices. Arbitrary relational schemas, a visual modeler, file-upload fields in the generic form, and executable plugins are not implemented. BPMN uses a restricted grammar and rejects arbitrary scripts, service tasks and extensions. A separate backend can still use the Data API for attachments.
-
-## Coded traffic application
-
-Keep simulation, maps, domain rules and specialized persistence in a separate application. Deploy its backend inside the trusted network, provision identity/roles, validate the internal secret and enforce tenant/role checks at each endpoint. Reuse Data/Workflow APIs where appropriate.
-
-Add an upstream mapping while preserving existing services:
-
-```yaml
-EXTRA_UPSTREAMS: '{"opencity":"http://opencity-backend:8000","traffic":"http://traffic-backend:8000"}'
-```
-
-Apply the new Gateway configuration; `/api/traffic/...` routes to the new backend. `apps`, `data` and `workflow` are reserved. Add a UI route or reviewed catalog link and build/deploy that application. This is deployment-time registration, not automatic service discovery. An SDK, runtime service registry and event/service-task connectors are future work.
-
-See [Architecture](overview.md) and [Local setup](../getting-started/local-setup.md).
+See the [handbook](../developers/index.md) for grammar/API boundaries and [troubleshooting](../developers/troubleshooting.md) for failures.

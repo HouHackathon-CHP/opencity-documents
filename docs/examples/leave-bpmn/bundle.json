@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "format": "dxos.bizapp.v1",
+    "id": "leave-request-bpmn",
+    "version": "1.0.0",
+    "name": "Leave request BPMN",
+    "models": {
+      "request": {
+        "name": "Leave application",
+        "workflow": "leave",
+        "create_roles": [
+          "citizen"
+        ],
+        "read_roles": [
+          "leave_approver"
+        ],
+        "edit_roles": [
+          "leave_approver"
+        ]
+      }
+    }
+  },
+  "forms": {
+    "request": {
+      "fields": {
+        "reason": {
+          "type": "string",
+          "label": "Reason",
+          "required": true
+        },
+        "days": {
+          "type": "integer",
+          "label": "Number of days",
+          "required": true
+        }
+      }
+    }
+  },
+  "workflows": {
+    "leave": {
+      "engine": "flowable",
+      "tasks": {
+        "approval": {
+          "state": "submitted",
+          "roles": [
+            "leave_approver"
+          ],
+          "actions": {
+            "approve": "approved",
+            "reject": "rejected"
+          },
+          "different_from_starter": true
+        }
+      },
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP\n     SPDX-License-Identifier: Apache-2.0 -->\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" targetNamespace=\"urn:dxos:leave\">\n  <process id=\"leave\" name=\"Leave approval\" isExecutable=\"true\">\n    <startEvent id=\"start\"/>\n    <userTask id=\"approval\" name=\"Approve or reject leave\"/>\n    <exclusiveGateway id=\"decision\"/>\n    <endEvent id=\"approved\"/><endEvent id=\"rejected\"/>\n    <sequenceFlow id=\"f1\" sourceRef=\"start\" targetRef=\"approval\"/>\n    <sequenceFlow id=\"f2\" sourceRef=\"approval\" targetRef=\"decision\"/>\n    <sequenceFlow id=\"f3\" sourceRef=\"decision\" targetRef=\"approved\"><conditionExpression>${decision == 'approve'}</conditionExpression></sequenceFlow>\n    <sequenceFlow id=\"f4\" sourceRef=\"decision\" targetRef=\"rejected\"><conditionExpression>${decision == 'reject'}</conditionExpression></sequenceFlow>\n  </process>\n</definitions>\n"
+    }
+  }
+}

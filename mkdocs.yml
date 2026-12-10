@@ -68,6 +68,9 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: docs
+      check_paths: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -87,6 +90,15 @@ nav:
       - Xác thực OIDC & Phân quyền RBAC: architecture/auth-rbac.md
       - Lõi DX-OS Core: core/dxos-core.md
       - Tích hợp ứng dụng và gói nghiệp vụ: architecture/application-integration.md
+  - Lập trình với Core:
+      - Chọn cách tích hợp: developers/index.md
+      - Gói đầu tiên từ A–Z: developers/quickstart.md
+      - Manifest, form & JSON workflow: developers/package-reference.md
+      - BPMN & task policy: developers/bpmn-reference.md
+      - API & vòng đời gói: developers/runtime-api.md
+      - Backend riêng & connection: developers/connections.md
+      - Đọc gói ProcureFlow: developers/procureflow.md
+      - Lỗi & giới hạn v1: developers/troubleshooting.md
   - Các Phân hệ OpenCity:
       - Backend Domain API: modules/backend-api.md
       - Dịch vụ AI (E5 & PhoWhisper): modules/ai-service.md
