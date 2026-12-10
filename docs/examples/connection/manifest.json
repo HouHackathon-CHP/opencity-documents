@@ -1,0 +1,25 @@
+{
+  "format": "dxos.connection.v1",
+  "id": "library",
+  "name": "Library service",
+  "version": "1.0.0",
+  "backend_port": 8000,
+  "entrypoint": "/library",
+  "scopes": [
+    "records.read",
+    "records.write",
+    "objects.read",
+    "objects.write",
+    "objects.scan"
+  ],
+  "record_kinds": [
+    "library-book"
+  ],
+  "workflow_keys": [],
+  "package_ids": [],
+  "delegation_roles": [],
+  "public_get": [
+    "catalog",
+    "catalog/{id}"
+  ]
+}

@@ -30,3 +30,7 @@ Core metadata and Flowable commit separately. Business keys, creation idempotenc
 The backend validates photos and calls `/objects/scan` before creating a report with a photo. Data scans again before writing to SeaweedFS. Later storage/workflow failures may still retain a record with warnings; preflight does not make the entire operation atomic. Scanning is signature-based and cannot detect all malware.
 
 Database history is not a hash-chain ledger. Core scripts cover backup/restore drills, outage smoke tests and source packaging. See [Operations](../operations/testing-cicd.md) and the [source README](https://github.com/HouHackathon-CHP/dxos-core#readme) for commands and SBOM scope.
+
+## Build an integration
+
+Use the [developer handbook](../developers/index.md) for tutorials, package/connection field references, BPMN, runtime APIs and downloadable examples.

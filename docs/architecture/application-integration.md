@@ -1,60 +1,30 @@
 <!-- SPDX-FileCopyrightText: 2026 HouHackathon-CHP
-SPDX-License-Identifier: Apache-2.0 -->
+     SPDX-License-Identifier: Apache-2.0 -->
+# Tích hợp ứng dụng vào DX-OS
 
-# Thêm ứng dụng vào DX-OS
+Core có hai hợp đồng mở rộng qua API, tách khỏi giao diện. Xem **[Sổ tay lập trình DX-OS Core](../developers/index.md)** để viết tệp, tra cứu mọi trường và chạy ví dụ từ đầu.
 
-## Chọn cách phù hợp
+| Nhu cầu | Cách kết nối | Tài liệu |
+| --- | --- | --- |
+| Form, hồ sơ, role, phê duyệt | Gói `dxos.bizapp.v1`, runtime Core thực thi | [Bài đầu tiên](../developers/quickstart.md), [đặc tả gói](../developers/package-reference.md) |
+| Gateway, song song, timer | Gói khai báo + BPMN qua Flowable | [Đặc tả BPMN](../developers/bpmn-reference.md) |
+| Bản đồ, mô phỏng, phép tính, database chuyên biệt | Backend riêng đăng ký `dxos.connection.v1` vào Registry | [Connection](../developers/connections.md) |
+| Cần cả hai | Backend kết nối gọi scope hồ sơ/gói được cấp | [API và vòng đời](../developers/runtime-api.md) |
 
-| Nhu cầu | Cách triển khai |
-| --- | --- |
-| Form, hồ sơ, phân quyền, phê duyệt | Gói khai báo + giao diện `/apps` |
-| Bản đồ, mô phỏng, tính phí, thuật toán hoặc database riêng | Backend/frontend riêng + API core |
-| Cần cả hai | Giữ phần chuyên biệt riêng, tái sử dụng API hồ sơ/quy trình khi phù hợp; phải viết phần tích hợp |
+## Một gói khai báo đi qua những bước nào?
 
-Core quy định giao tiếp và kiểm tra quyền; không giới hạn toàn bộ chức năng của ứng dụng vào các trường manifest.
+1. Viết `manifest.json`, `forms.json`, `workflows.json`; thêm `.bpmn` nếu dùng Flowable.
+2. Loader ghép bundle và nhúng XML; kiểm tra bằng `POST /api/apps/packages/validate`.
+3. Admin cùng tenant cài bằng `POST /api/apps/packages`.
+4. Client lấy form, tạo case và xử lý action theo role. Core kiểm schema, tenant và workflow policy.
+5. Case ghim revision; disable chặn tạo mới và giữ dữ liệu/lịch sử cũ.
 
-## Ví dụ gói sửa chữa thiết bị đã có
+Core headless không yêu cầu màn hình cài đặt của OpenCity. CLI, UI riêng như ProcureFlow hoặc công cụ quản trị đều có thể gọi cùng API. Cài gói không tự sinh website và không tự cấp role/tài khoản Keycloak. [ProcureFlow](../developers/procureflow.md) giải thích bốn file thực tế và phần giao diện riêng.
 
-Nguồn ở `dxos-core/packages/equipment-repair-bpmn/`:
+## Backend riêng được kết nối thế nào?
 
-```text
-equipment-repair-bpmn/
-├── manifest.json    # format dxos.bizapp.v1, id/version, model và role
-├── forms.json       # thiết bị và mô tả sự cố
-├── workflows.json   # liên kết XML, quyền và hành động cho từng task
-└── repair.bpmn      # phân công, duyệt song song, hội tụ và timer
-```
+Registry động **đã có** trong Core 1.4.0. Bật `CONNECTION_REGISTRY_ENABLED`, triển khai backend với DNS `{id}-backend`, đăng ký manifest và cấp credential có scope. Gateway phân giải route `/api/{id}/...` theo tenant mà không cần thêm route nghiệp vụ vào mã nguồn Core.
 
-Luồng mẫu: phân công → đánh giá kỹ thuật và an toàn song song → xử lý → hoàn tất. Timer mẫu 30 giây ở bước xử lý chuyển sang giám sát; đây là thời gian demo. Gói xin nghỉ ở `packages/leave-request-bpmn` minh họa duyệt/từ chối và cấm người lập tự duyệt.
+Backend kiểm tra upstream secret khi nhận request Gateway, và dùng credential riêng khi gọi Data/Workflow/AI Core. `EXTRA_UPSTREAMS` còn là cấu hình tương thích cũ, không phải cách duy nhất thêm ứng dụng. Đăng ký không tự deploy container, cấu hình origin OIDC hay viết logic nghiệp vụ.
 
-Trong thư mục `dxos-core`, sau khi dựng [stack kiểm thử](../getting-started/local-setup.md#stack-kiem-thu-bpmn-va-apps):
-
-```powershell
-# DXOS_TOKEN là access token của quản trị viên tenant.
-python scripts/packages.py --url http://localhost:18000/api/apps validate packages/equipment-repair-bpmn
-python scripts/packages.py --url http://localhost:18000/api/apps install packages/equipment-repair-bpmn
-python scripts/packages.py --url http://localhost:18000/api/apps list
-```
-
-CLI ghép nội dung `.bpmn` vào bundle trước khi gửi. Qua Web, admin mở `/apps`, chọn manifest, forms, workflows và tệp BPMN rồi **Kiểm tra gói → Cài đặt**. Role cần được tạo/gán trong Keycloak; cài manifest không tự cấp quyền cho tài khoản.
-
-Người dùng tạo hồ sơ bằng `POST /api/apps/packages/{id}/models/{model}/cases` với body `{"payload": {...}}`. Core kiểm tra form, role và tenant rồi tạo process. `Idempotency-Key` giúp retry tạo cùng hồ sơ. Mỗi hồ sơ giữ phiên bản gói lúc tạo; thay nội dung phải tăng version. Disable chỉ chặn tạo mới, giữ hồ sơ đang xử lý. Chưa có gỡ/xóa toàn bộ gói và dữ liệu.
-
-Form hiện hỗ trợ string, integer, number, boolean và lựa chọn chuỗi. Chưa có quan hệ bảng tùy ý, trình thiết kế trực quan, upload field trong generic form hay chạy code plugin. BPMN cho phép tập phần tử hạn chế (user task, gateway, timer); chặn script/service task và extension tùy ý. Backend chuyên biệt vẫn có thể dùng Data API để quản lý tệp.
-
-## Ví dụ ứng dụng chuyên biệt: quản lý giao thông
-
-Ứng dụng giữ backend xử lý mô phỏng, database và trang bản đồ riêng. Để kết nối:
-
-1. Triển khai backend trong mạng nội bộ, cấu hình secret nội bộ, role và tenant trong Keycloak.
-2. Bổ sung mapping vào `EXTRA_UPSTREAMS` của Gateway, giữ các mapping đang dùng; không dùng tên dành riêng `apps`, `data`, `workflow`.
-3. Backend kiểm tra secret/context danh tính, quyền và tenant ở từng endpoint. Dùng API core khi cần dữ liệu, quét/lưu tệp hoặc quy trình.
-4. Thêm route UI hoặc liên kết đã duyệt trong service catalog; build/deploy ứng dụng và áp dụng lại cấu hình Gateway.
-
-Ví dụ mapping triển khai (backend vẫn cần được viết và triển khai riêng):
-
-```yaml
-EXTRA_UPSTREAMS: '{"opencity":"http://opencity-backend:8000","traffic":"http://traffic-backend:8000"}'
-```
-
-`/api/traffic/...` được chuyển đến backend traffic. Mapping không tự tạo tích hợp tự động giữa cảm biến và workflow. Registry động, SDK và connector sự kiện/service task là hướng phát triển, chưa có trong bản hiện tại. [Kiến trúc tổng thể](overview.md) phân định trách nhiệm ba tầng.
+Giới hạn form/BPMN và API được ghi rõ trong [sổ tay](../developers/index.md) và [bảng lỗi](../developers/troubleshooting.md).

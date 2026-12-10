@@ -36,3 +36,7 @@ Backend truyền `due_at` lúc giao việc; phân công lại cập nhật timer
 Backend kiểm tra ảnh và gọi `/objects/scan` trước khi tạo phản ánh có ảnh. Data service quét lại trước khi ghi SeaweedFS. Lỗi upload/storage/workflow sau khi đã tạo record vẫn có thể giữ hồ sơ với cảnh báo; preflight không biến toàn luồng thành transaction nguyên tử.
 
 Nhật ký PostgreSQL chưa có hash-chain, không được gọi là sổ cái chống sửa. Các script backup/restore, smoke sự cố và đóng gói release nằm trong repo core; xem [vận hành](../operations/testing-cicd.md) và [README nguồn](https://github.com/HouHackathon-CHP/dxos-core#readme) để biết lệnh, phạm vi và giới hạn SBOM.
+
+## Dành cho người tích hợp
+
+[Sổ tay lập trình Core](../developers/index.md) có hướng dẫn từ A–Z, đặc tả từng trường của gói/kết nối, BPMN, API runtime và ví dụ tải về.

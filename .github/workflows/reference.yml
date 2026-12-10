@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 HouHackathon-CHP
+# SPDX-License-Identifier: Apache-2.0
+name: Developer reference
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: documents
+      - uses: actions/checkout@v4
+        with:
+          repository: HouHackathon-CHP/dxos-core
+          ref: 6320b96c3c6173ce0817eaa5da9f717f51df894c
+          path: dxos-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-contract.txt
+        working-directory: documents
+      - run: python scripts/check_examples.py --core-source ../dxos-core
+        working-directory: documents
+      - run: python -m mkdocs build --strict
+        working-directory: documents

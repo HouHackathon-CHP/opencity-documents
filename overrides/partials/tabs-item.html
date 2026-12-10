@@ -8,6 +8,7 @@
   'Bắt đầu nhanh': 'Quick Start',
   'Đọc hệ thống dễ hiểu': 'Read the system, simply',
   'Kiến trúc & Bảo mật': 'Architecture & Security',
+  'Lập trình với Core': 'Develop with Core',
   'Các Phân hệ OpenCity': 'OpenCity Modules',
   'Vận hành & Cộng đồng': 'Operations & Community'
 } %}
@@ -36,6 +37,8 @@
     {% elif ref.title == 'Kiến trúc & Bảo mật' and (page.url.startswith('en/architecture/') or page.url.startswith('en/core/')) %}
       {% set en_active = true %}
     {% elif ref.title == 'Các Phân hệ OpenCity' and page.url.startswith('en/modules/') %}
+      {% set en_active = true %}
+    {% elif ref.title == 'Lập trình với Core' and page.url.startswith('en/developers/') %}
       {% set en_active = true %}
     {% elif ref.title == 'Vận hành & Cộng đồng' and page.url.startswith('en/operations/') %}
       {% set en_active = true %}
